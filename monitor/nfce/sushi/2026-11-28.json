@@ -1,0 +1,366 @@
+{
+ "data": "2026-11-28",
+ "loja": 155,
+ "automatica": true,
+ "lista": {
+  "gerada_em": "2026-11-29T02:09:56-03:00",
+  "pedidos": [
+   {
+    "id": 398158,
+    "codigo": "M-3",
+    "hora": "18:28",
+    "valor": 98.73,
+    "pagamento": "Dinheiro: 98.73",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 398252,
+    "codigo": "M-5",
+    "hora": "18:40",
+    "valor": 99.27,
+    "pagamento": "Dinheiro (Troco -> R$ 0.73): 99.27",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 398887,
+    "codigo": "M-28",
+    "hora": "19:32",
+    "valor": 103.2,
+    "pagamento": "Dinheiro (Troco -> R$ 16.80): 103.20",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 398926,
+    "codigo": "iF-3326",
+    "hora": "19:34",
+    "valor": 87.24,
+    "pagamento": "iFood Online (Visa)",
+    "loja": "iFood Tili Sushi",
+    "merchant": "dbd7d924-506d-403f-8107-85cdf49d17ab",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 398940,
+    "codigo": "M-31",
+    "hora": "19:35",
+    "valor": 49.85,
+    "pagamento": "Dinheiro: 49.85",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 399012,
+    "codigo": "M-33",
+    "hora": "19:39",
+    "valor": 50.71,
+    "pagamento": "Dinheiro (Troco -> R$ 49.29): 50.71",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 399627,
+    "codigo": "M-58",
+    "hora": "20:10",
+    "valor": 47.86,
+    "pagamento": "Dinheiro (Troco -> R$ 2.14): 47.86",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 399767,
+    "codigo": "iF-4289",
+    "hora": "20:17",
+    "valor": 27.52,
+    "pagamento": "iFood Online (Visa)",
+    "loja": "iFood Tili Sushi",
+    "merchant": "dbd7d924-506d-403f-8107-85cdf49d17ab",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 399818,
+    "codigo": "iF-4451",
+    "hora": "20:19",
+    "valor": 32.42,
+    "pagamento": "iFood Online (Visa)",
+    "loja": "iFood Tili Sushi",
+    "merchant": "dbd7d924-506d-403f-8107-85cdf49d17ab",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 399876,
+    "codigo": "M-69",
+    "hora": "20:22",
+    "valor": 128.72,
+    "pagamento": "Dinheiro (Troco -> R$ 1.28): 128.72",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 400076,
+    "codigo": "M-77",
+    "hora": "20:31",
+    "valor": 55.36,
+    "pagamento": "Dinheiro (Troco -> R$ 4.64): 55.36",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 400458,
+    "codigo": "M-88",
+    "hora": "20:49",
+    "valor": 53.83,
+    "pagamento": "Dinheiro (Troco -> R$ 46.17): 53.83",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 400572,
+    "codigo": "iF-2327",
+    "hora": "20:56",
+    "valor": 97.57,
+    "pagamento": "Dinheiro: 97.57",
+    "loja": "iFood Tili Sushi",
+    "merchant": "dbd7d924-506d-403f-8107-85cdf49d17ab",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 400944,
+    "codigo": "M-102",
+    "hora": "21:15",
+    "valor": 77.78,
+    "pagamento": "Dinheiro (Troco -> R$ 22.22): 77.78",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 400964,
+    "codigo": "M-103",
+    "hora": "21:16",
+    "valor": 54.33,
+    "pagamento": "Dinheiro (Troco -> R$ 5.67): 54.33",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 401243,
+    "codigo": "M-112",
+    "hora": "21:37",
+    "valor": 39.89,
+    "pagamento": "Dinheiro (Troco -> R$ 10.11): 39.89",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 401258,
+    "codigo": "iF-2566",
+    "hora": "21:38",
+    "valor": 58.98,
+    "pagamento": "iFood Online (Nubank)",
+    "loja": "iFood Tili Sushi",
+    "merchant": "dbd7d924-506d-403f-8107-85cdf49d17ab",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 401422,
+    "codigo": "M-117",
+    "hora": "21:50",
+    "valor": 50.0,
+    "pagamento": "Dinheiro: 50.00",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 401573,
+    "codigo": "M-124",
+    "hora": "22:01",
+    "valor": 129.6,
+    "pagamento": "Dinheiro (Troco -> R$ 0.40): 129.60",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 401932,
+    "codigo": "M-137",
+    "hora": "22:31",
+    "valor": 92.73,
+    "pagamento": "Pix: 92.73",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   }
+  ],
+  "contagem": {
+   "cancelados": 1,
+   "abertos": 0,
+   "ja_emitidos": 139,
+   "outra_loja": 0,
+   "outro_dia": 0
+  }
+ },
+ "emissoes": [
+  {
+   "executada_em": "2026-11-29T02:10:32-03:00",
+   "dry_run": false,
+   "resultados": [
+    {
+     "id": 398926,
+     "codigo": "iF-3326",
+     "hora": "19:34",
+     "valor": 87.24,
+     "pagamento": "iFood Online (Visa)",
+     "loja": "iFood Tili Sushi",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 399767,
+     "codigo": "iF-4289",
+     "hora": "20:17",
+     "valor": 27.52,
+     "pagamento": "iFood Online (Visa)",
+     "loja": "iFood Tili Sushi",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 399818,
+     "codigo": "iF-4451",
+     "hora": "20:19",
+     "valor": 32.42,
+     "pagamento": "iFood Online (Visa)",
+     "loja": "iFood Tili Sushi",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 401258,
+     "codigo": "iF-2566",
+     "hora": "21:38",
+     "valor": 58.98,
+     "pagamento": "iFood Online (Nubank)",
+     "loja": "iFood Tili Sushi",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 401932,
+     "codigo": "M-137",
+     "hora": "22:31",
+     "valor": 92.73,
+     "pagamento": "Pix: 92.73",
+     "loja": "Sushi (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ do Sushi",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ do Sushi"
+    }
+   ],
+   "avisos": []
+  }
+ ]
+}

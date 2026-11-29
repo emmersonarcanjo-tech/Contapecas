@@ -1,12 +1,16 @@
 // Stories do Instagram (1080x1920) com as fotos do buffet, nas cores da Tili (preto, vermelho C8102E, dourado D4A017), com logo e WhatsApp.
 // Nenhum texto nos 266 px de cima e nos 276 px de baixo (ficam atrás dos botões do Instagram); a foto pode ocupar a tela toda.
 // Uso: node story_buffet.js <spec.json> <pasta de saída> [--video]
-//   gera um JPG por tela ("<arquivo> - story 1.jpg", 2, 3...) e, com --video, um MP4 de ~15 s sem som ("<arquivo> - video.mp4").
+//   gera um JPG por tela ("<arquivo> - story 1.jpg", 2, 3...) e, com --video, um MP4 sem som ("<arquivo> - video.mp4").
+//   Precisa do playwright, do ffmpeg (só para o vídeo) e da fonte Inter instalada (sem ela a arte sai em Arial).
 // spec (caminhos relativos ao spec): { "logo", "whatsapp", "assinatura", "arquivo", "telas": [
 //   { "tipo": "capa",    "foto", "olho", "titulo", "selo", "chamada", "preco", "un", "frase" },
-//   { "tipo": "mosaico", "olho", "titulo", "sub", "itens": [ { "foto", "nome", "preco", "un" } x4 ] },
+//   { "tipo": "mosaico", "olho", "titulo", "sub" (aceita <b>), "itens": [ { "foto", "nome", "preco", "un" } x4 ] },   (a grade só cabe com 4 itens)
 //   { "tipo": "final",   "foto", "olho", "titulo", "selo", "sub", "chamada", "preco", "un", "cta" } ] }
-// No vídeo, cada item do mosaico vira uma cena de tela cheia (foto + nome + preço).
+//   Em qualquer foto: "zoom" (ex.: 1.6 aproxima) e "pos" (ex.: "40% 90%", que parte da foto aparece). Preço sempre como texto "2,99".
+// A foto de fundo de uma tela com preço grande deve mostrar uma peça DAQUELE preço (para ninguém entender que a peça da foto custa aquilo).
+// No vídeo, cada item do mosaico vira uma cena de tela cheia (foto + nome + preço): 3,6 s de capa + 1,9 s por item + 3,8 s de final (15 s com 4 itens).
+// Se algum texto sair da área segura, o programa avisa com "ATENÇÃO" e termina com erro.
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path'); const { execFileSync } = require('child_process');
 const VERM = '#C8102E', OURO = '#D4A017', W = 1080, H = 1920, TOPO = 266, BASE = 276;
 const specPath = path.resolve(process.argv[2]), outDir = path.resolve(process.argv[3]), VIDEO = process.argv.includes('--video');
@@ -14,14 +18,15 @@ const spec = JSON.parse(fs.readFileSync(specPath, 'utf8')); const dir = path.dir
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const cache = {}; const uri = f => cache[f] || (cache[f] = `data:image/${/\.png$/i.test(f) ? 'png' : /\.webp$/i.test(f) ? 'webp' : 'jpeg'};base64,` + fs.readFileSync(path.resolve(dir, f)).toString('base64'));
 const LOGO = uri(spec.logo);
-const preco = (p, cls = '') => { const [i, c] = String(p).split(','); return `<div class="preco ${cls}"><i>R$</i><b>${esc(i)}</b><u>,${esc(c)}</u></div>`; };
+const preco = (p, cls = '') => { if (p == null || p === '') throw new Error('falta o preço em alguma tela do spec'); const [i, c = ''] = String(p).replace('.', ',').split(',');
+  return `<div class="preco ${cls}"><i>R$</i><b>${esc(i)}</b><u>,${esc(c.padEnd(2, '0'))}</u></div>`; };
 const FONE = '<svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>';
 const zap = d => `<div class="zap an" data-d="${d}"><div class="ic">${FONE}</div><div><div class="zl">WhatsApp</div><div class="zn">${esc(spec.whatsapp)}</div></div></div>`;
 const CSS = `
   * { box-sizing: border-box; margin: 0; padding: 0 }
   html, body { width: ${W}px; height: ${H}px; background: #0c0c0c; overflow: hidden }
   body { font-family: Inter, Arial, sans-serif; color: #fff; position: relative }
-  .tela { position: absolute; inset: 0; overflow: hidden; background: #0c0c0c }
+  .tela { position: absolute; inset: 0; overflow: hidden; background: #0c0c0c; isolation: isolate }
   .bg { position: absolute; inset: -2%; background-size: cover; background-position: center; transform-origin: 50% 55%; filter: saturate(1.12) brightness(1.08) contrast(1.03) }
   .ov { position: absolute; inset: 0 }
   .logo { background: #fff; border-radius: 18%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 28px rgba(0,0,0,.6); flex: none }
@@ -78,7 +83,7 @@ const CSS = `
   .mosaico .zap { margin-top: 16px } .mosaico .zap .ic { width: 64px; height: 64px } .mosaico .zap .ic svg { width: 36px; height: 36px } .mosaico .zap .zl { font-size: 26px } .mosaico .zap .zn { font-size: 42px }
 
   /* final */
-  .final .ov { background: linear-gradient(to bottom, rgba(8,8,8,.86) 0%, rgba(8,8,8,.66) 22%, rgba(8,8,8,.42) 42%, rgba(8,8,8,.06) 54%, rgba(8,8,8,.45) 66%, rgba(8,8,8,.84) 82%, rgba(8,8,8,.96) 100%) }
+  .final .ov { background: linear-gradient(to bottom, rgba(8,8,8,.86) 0%, rgba(8,8,8,.68) 22%, rgba(8,8,8,.58) 46%, rgba(8,8,8,.1) 56%, rgba(8,8,8,.45) 66%, rgba(8,8,8,.84) 82%, rgba(8,8,8,.96) 100%) }
   .final .topo { top: ${TOPO}px }
   .final .logo { width: 128px; height: 128px }
   .final .olho { font-size: 36px; letter-spacing: 8px; margin-top: 26px }
@@ -108,24 +113,24 @@ const CSS = `
   .item .preco i { font-size: 54px; margin: 26px 10px 0 0 } .item .preco b { font-size: 168px; letter-spacing: -4px } .item .preco u { font-size: 84px; margin-top: 20px }
   .item .un { font-size: 50px; color: ${OURO} }
 `;
-const img = f => `style="background-image:url(${uri(f)})"`;
+const img = (f, o = {}) => `style="background-image:url(${uri(f)})${o.zoom ? `;background-size:${o.zoom * 100}% auto` : ''}${o.pos ? `;background-position:${o.pos}` : ''}"`;
 const telas = {
-  capa: t => `<div class="bg" ${img(t.foto)}></div><div class="ov"></div>
+  capa: t => `<div class="bg" ${img(t.foto, t)}></div><div class="ov"></div>
     <div class="col topo"><div class="logo an" data-d="0"><img src="${LOGO}"></div><div class="olho an" data-d=".12">${esc(t.olho)}</div>
       <div class="tit an" data-d=".25">${esc(t.titulo)}</div><div class="selo an" data-d=".45">${esc(t.selo)}</div></div>
     <div class="col base"><div class="cham an" data-d=".85">${esc(t.chamada)}</div><div class="an" data-d="1">${preco(t.preco)}</div><div class="un an" data-d="1.1">${esc(t.un)}</div>
       <div class="frase an" data-d="1.35">${esc(t.frase)}</div>${zap(1.55)}</div>`,
   mosaico: t => `<div class="glow"></div>
     <div class="cab"><div class="logo"><img src="${LOGO}"></div><div><div class="olho">${esc(t.olho)}</div><div class="tit">${esc(t.titulo)}</div></div></div>
-    <div class="grade">${t.itens.map(i => `<div class="card"><div class="bg" ${img(i.foto)}></div><div class="ov"></div>
+    <div class="grade">${t.itens.map(i => `<div class="card"><div class="bg" ${img(i.foto, i)}></div><div class="ov"></div>
       <div class="inf"><div class="nm">${esc(i.nome)}</div><div class="pc">${preco(i.preco)}<div class="un">${esc(i.un)}</div></div></div></div>`).join('')}</div>
     <div class="col rod"><div class="frase">${t.sub}</div>${zap(0)}</div>`,
-  final: t => `<div class="bg" ${img(t.foto)}></div><div class="ov"></div>
+  final: t => `<div class="bg" ${img(t.foto, t)}></div><div class="ov"></div>
     <div class="col topo"><div class="logo an" data-d="0"><img src="${LOGO}"></div><div class="olho an" data-d=".12">${esc(t.olho)}</div>
       <div class="tit an" data-d=".25">${esc(t.titulo)}</div><div class="selo an" data-d=".45">${esc(t.selo)}</div><div class="frase an" data-d=".7">${esc(t.sub)}</div></div>
-    <div class="col base"><div class="cham an" data-d="1">${esc(t.chamada)}</div><div class="linha an" data-d="1.1">${preco(t.preco)}<div class="un">${esc(t.un)}</div></div>
-      <div class="cta an" data-d="1.4">${esc(t.cta)}</div>${zap(1.55)}<div class="ass an" data-d="1.7">${esc(spec.assinatura)}</div></div>`,
-  item: t => `<div class="bg" ${img(t.foto)}></div><div class="ov"></div>
+    <div class="col base"><div class="cham an" data-d=".7">${esc(t.chamada)}</div><div class="linha an" data-d=".8">${preco(t.preco)}<div class="un">${esc(t.un)}</div></div>
+      <div class="cta an" data-d="1">${esc(t.cta)}</div>${zap(1.15)}<div class="ass an" data-d="1.3">${esc(spec.assinatura)}</div></div>`,
+  item: t => `<div class="bg" ${img(t.foto, t)}></div><div class="ov"></div>
     <div class="cab"><div class="logo"><img src="${LOGO}"></div><div><div class="olho">${esc(t.olho)}</div><div class="tit2">${esc(t.cab)}</div></div></div>
     <div class="col base"><div class="tit an" data-d=".1">${esc(t.nome)}</div><div class="linha an" data-d=".28">${preco(t.preco)}<div class="un">${esc(t.un)}</div></div></div>`,
 };
@@ -137,13 +142,15 @@ const conferir = p => p.evaluate(([topo, base, W, H]) => { const r = [];
   for (const c of document.querySelectorAll('.card')) { const a = c.getBoundingClientRect(), n = c.querySelector('.nm').getBoundingClientRect(), pc = c.querySelector('.pc').getBoundingClientRect();
     if (n.right > pc.left - 4) r.push(`ATENÇÃO nome encosta no preço no card "${c.querySelector('.nm').textContent}"`); if (pc.right > a.right - 8) r.push('ATENÇÃO preço sai do card'); }
   return r; }, [TOPO, BASE, W, H]);
+const avisos = (onde, r) => r.forEach(a => { console.log(`${onde}:`, a); process.exitCode = 1; });
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
+  const b = await chromium.launch(); let tmp = null;
+  try { const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   let n = 0;
   for (const t of spec.telas) { n++;
     await p.setContent(pagina(`<div class="tela ${t.tipo}">${telas[t.tipo](t)}</div>`)); await p.waitForTimeout(350);
-    (await conferir(p)).forEach(a => console.log(`story ${n}:`, a));
+    avisos(`story ${n}`, await conferir(p));
     const out = path.join(outDir, `${spec.arquivo} - story ${n}.jpg`); await p.screenshot({ path: out, type: 'jpeg', quality: 93 }); console.log('ok', out);
   }
   if (VIDEO) {
@@ -153,6 +160,8 @@ const conferir = p => p.evaluate(([topo, base, W, H]) => { const r = [];
       if (t.tipo === 'mosaico') t.itens.forEach(i => cenas.push({ tipo: 'item', dur: 1.9, t: { ...i, olho: capa ? capa.olho : t.olho, cab: capa ? `${capa.titulo} ${capa.selo}` : t.titulo } }));
       else cenas.push({ tipo: t.tipo, dur: t.tipo === 'capa' ? 3.6 : 3.8, t });
     }
+    for (const c of cenas.filter(c => c.tipo === 'item')) {             // as cenas de tela cheia só existem no vídeo: confere cada uma parada
+      await p.setContent(pagina(`<div class="tela item">${telas.item(c.t)}</div>`)); await p.waitForTimeout(150); avisos(`vídeo, cena ${c.t.nome}`, await conferir(p)); }
     let ini = 0; for (const c of cenas) { c.ini = ini; ini += c.dur; } const total = ini, FPS = 30, X = 0.4;
     const corpo = cenas.map((c, i) => `<div class="tela ${c.tipo} cena" data-ini="${c.ini}" data-fim="${c.ini + c.dur}" data-i="${i}">${telas[c.tipo](c.t)}</div>`).join('') +
       `<script>const cl = v => Math.max(0, Math.min(1, v)), ease = v => 1 - Math.pow(1 - v, 3); const cenas = [...document.querySelectorAll('.cena')];
@@ -163,12 +172,12 @@ const conferir = p => p.evaluate(([topo, base, W, H]) => { const r = [];
           c.querySelectorAll('.an').forEach(e => { const q = ease(cl((t - a - (+e.dataset.d || 0)) / .5)); e.style.opacity = q; e.style.transform = 'translateY(' + (38 * (1 - q)) + 'px)'; }); }); };
         window.setT(0);</script>`;
     await p.setContent(pagina(corpo)); await p.waitForTimeout(600);
-    const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'story-')); const N = Math.round(total * FPS);
+    tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'story-')); const N = Math.round(total * FPS);
     for (let k = 0; k < N; k++) { await p.evaluate(t => window.setT(t), k / FPS); await p.screenshot({ path: path.join(tmp, `f${String(k).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 92 }); }
     const out = path.join(outDir, `${spec.arquivo} - video.mp4`);
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(tmp, 'f%04d.jpg'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p',
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(tmp, 'f%04d.jpg'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p',
       '-movflags', '+faststart', '-r', String(FPS), out]);
-    fs.rmSync(tmp, { recursive: true, force: true }); console.log('ok', out, `${total.toFixed(1)} s, ${N} quadros`);
+    console.log('ok', out, `${total.toFixed(1)} s, ${N} quadros`);
   }
-  await b.close();
+  } finally { if (tmp) fs.rmSync(tmp, { recursive: true, force: true }); await b.close(); }
 })();

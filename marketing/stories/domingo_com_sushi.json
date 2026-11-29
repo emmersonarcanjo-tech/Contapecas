@@ -4,17 +4,62 @@
   "whatsapp": "(73) 99942-6241",
   "assinatura": "Tili Sushi · Porto Seguro – BA",
   "telas": [
-    { "tipo": "capa", "foto": "../fotos/buffet/buffet-linha-joy.jpg", "olho": "Hoje no salão", "titulo": "Domingo", "selo": "com sushi",
-      "chamada": "Buffet a partir de", "preco": "2,99", "un": "a peça", "frase": "Monte seu prato do seu jeito" },
-    { "tipo": "mosaico", "olho": "Domingo com sushi", "titulo": "Monte seu prato", "sub": "Buffet no salão: você escolhe <b>peça por peça</b>",
+    {
+      "tipo": "capa",
+      "foto": "../fotos/buffet/buffet-linha-hot.jpg",
+      "olho": "Hoje no salão",
+      "titulo": "Domingo",
+      "selo": "com sushi",
+      "chamada": "Buffet a partir de",
+      "preco": "2,99",
+      "un": "a peça",
+      "frase": "Monte seu prato do seu jeito"
+    },
+    {
+      "tipo": "mosaico",
+      "olho": "Domingo com sushi",
+      "titulo": "Monte seu prato",
+      "sub": "Buffet no salão: você escolhe <b>peça por peça</b>",
       "itens": [
-        { "foto": "../fotos/buffet/buffet-linha-hot.jpg", "nome": "Hot Roll", "preco": "2,99", "un": "a peça" },
-        { "foto": "../fotos/buffet/ura-tartare.jpg", "nome": "Uramaki", "preco": "2,99", "un": "a peça" },
-        { "foto": "../fotos/buffet/niguiri.jpg", "nome": "Niguiri", "preco": "3,49", "un": "a peça" },
-        { "foto": "../fotos/buffet/joy-macaricado.jpg", "nome": "Joy", "preco": "4,99", "un": "a peça" }
-      ] },
-    { "tipo": "final", "foto": "../fotos/buffet/niguiri-selado.jpg", "olho": "Hoje no salão", "titulo": "Tem pra", "selo": "todo gosto",
+        {
+          "foto": "../fotos/buffet/buffet-linha-hot.jpg",
+          "nome": "Hot Roll",
+          "preco": "2,99",
+          "un": "a peça",
+          "zoom": 1.7,
+          "pos": "45% 88%"
+        },
+        {
+          "foto": "../fotos/buffet/ura-crispy.jpg",
+          "nome": "Uramaki",
+          "preco": "2,99",
+          "un": "a peça"
+        },
+        {
+          "foto": "../fotos/buffet/niguiri.jpg",
+          "nome": "Niguiri",
+          "preco": "3,49",
+          "un": "a peça"
+        },
+        {
+          "foto": "../fotos/buffet/joy-macaricado.jpg",
+          "nome": "Joy",
+          "preco": "4,99",
+          "un": "a peça"
+        }
+      ]
+    },
+    {
+      "tipo": "final",
+      "foto": "../fotos/buffet/ura-tartare.jpg",
+      "olho": "Hoje no salão",
+      "titulo": "Tem pra",
+      "selo": "todo gosto",
       "sub": "Hot roll, uramaki, hossomaki, niguiri, joy e muito mais",
-      "chamada": "Buffet a partir de", "preco": "2,99", "un": "a peça", "cta": "Vem pro Domingo com Sushi!" }
+      "chamada": "Buffet a partir de",
+      "preco": "2,99",
+      "un": "a peça",
+      "cta": "Vem pro Domingo com Sushi!"
+    }
   ]
 }

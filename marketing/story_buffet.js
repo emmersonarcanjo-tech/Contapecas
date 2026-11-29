@@ -5,11 +5,11 @@
 //   Precisa do playwright, do ffmpeg (só para o vídeo) e da fonte Inter instalada (sem ela a arte sai em Arial).
 // spec (caminhos relativos ao spec): { "logo", "whatsapp", "assinatura", "arquivo", "telas": [
 //   { "tipo": "capa",    "foto", "olho", "titulo", "selo", "chamada", "preco", "un", "frase" },
-//   { "tipo": "mosaico", "olho", "titulo", "sub" (aceita <b>), "itens": [ { "foto", "nome", "preco", "un" } x4 ] },   (a grade só cabe com 4 itens)
+//   { "tipo": "mosaico", "olho", "titulo", "sub" (aceita <b>), "itens": [ { "foto", "nome", "preco", "un" } ] },   (de 4 a 6 itens; com 5, o último ocupa a largura toda)
 //   { "tipo": "final",   "foto", "olho", "titulo", "selo", "sub", "chamada", "preco", "un", "cta" } ] }
 //   Em qualquer foto: "zoom" (ex.: 1.6 aproxima) e "pos" (ex.: "40% 90%", que parte da foto aparece). Preço sempre como texto "2,99".
 // A foto de fundo de uma tela com preço grande deve mostrar uma peça DAQUELE preço (para ninguém entender que a peça da foto custa aquilo).
-// No vídeo, cada item do mosaico vira uma cena de tela cheia (foto + nome + preço): 3,6 s de capa + 1,9 s por item + 3,8 s de final (15 s com 4 itens).
+// No vídeo, cada item do mosaico vira uma cena de tela cheia (foto + nome + preço): 3,6 s de capa + 1,9 s por item + 3,8 s de final (15 s com 4 itens, 16,9 s com 5).
 // Se algum texto sair da área segura, o programa avisa com "ATENÇÃO" e termina com erro.
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path'); const { execFileSync } = require('child_process');
 const VERM = '#C8102E', OURO = '#D4A017', W = 1080, H = 1920, TOPO = 266, BASE = 276;
@@ -69,7 +69,8 @@ const CSS = `
   .mosaico .olho { font-size: 30px; letter-spacing: 5px }
   .mosaico .tit { font-size: 80px; line-height: 1; letter-spacing: -2.5px; margin-top: 6px }
   .mosaico .grade { position: absolute; left: 54px; right: 54px; top: ${TOPO + 162}px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px }
-  .card { position: relative; height: 508px; border-radius: 30px; overflow: hidden; border: 3px solid rgba(212,160,23,.75); box-shadow: 0 12px 30px rgba(0,0,0,.5); background: #151515 }
+  .card { position: relative; height: var(--h, 508px); border-radius: 30px; overflow: hidden; border: 3px solid rgba(212,160,23,.75); box-shadow: 0 12px 30px rgba(0,0,0,.5); background: #151515 }
+  .card.larga { grid-column: 1 / -1 }
   .card .bg { inset: 0 }
   .card .ov { background: linear-gradient(to bottom, rgba(0,0,0,0) 46%, rgba(0,0,0,.6) 68%, rgba(0,0,0,.92) 100%) }
   .card .inf { position: absolute; left: 22px; right: 18px; bottom: 20px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px }
@@ -122,8 +123,8 @@ const telas = {
       <div class="frase an" data-d="1.35">${esc(t.frase)}</div>${zap(1.55)}</div>`,
   mosaico: t => `<div class="glow"></div>
     <div class="cab"><div class="logo"><img src="${LOGO}"></div><div><div class="olho">${esc(t.olho)}</div><div class="tit">${esc(t.titulo)}</div></div></div>
-    <div class="grade">${t.itens.map(i => `<div class="card"><div class="bg" ${img(i.foto, i)}></div><div class="ov"></div>
-      <div class="inf"><div class="nm">${esc(i.nome)}</div><div class="pc">${preco(i.preco)}<div class="un">${esc(i.un)}</div></div></div></div>`).join('')}</div>
+    <div class="grade" style="--h:${t.itens.length <= 4 ? 508 : 331}px">${t.itens.map((i, k) => `<div class="card${t.itens.length % 2 && k === t.itens.length - 1 ? ' larga' : ''}"><div class="bg" ${img(i.foto, i)}></div><div class="ov"></div>
+      <div class="inf"><div class="nm"${String(i.nome).length > 8 ? ' style="font-size:38px"' : ''}>${esc(i.nome)}</div><div class="pc">${preco(i.preco)}<div class="un">${esc(i.un)}</div></div></div></div>`).join('')}</div>
     <div class="col rod"><div class="frase">${t.sub}</div>${zap(0)}</div>`,
   final: t => `<div class="bg" ${img(t.foto, t)}></div><div class="ov"></div>
     <div class="col topo"><div class="logo an" data-d="0"><img src="${LOGO}"></div><div class="olho an" data-d=".12">${esc(t.olho)}</div>

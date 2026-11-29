@@ -36,16 +36,24 @@
           "un": "a peça"
         },
         {
+          "foto": "../fotos/buffet/acarajapa.jpg",
+          "nome": "Acarajapa",
+          "preco": "2,99",
+          "un": "a unidade"
+        },
+        {
           "foto": "../fotos/buffet/niguiri.jpg",
           "nome": "Niguiri",
           "preco": "3,49",
-          "un": "a peça"
+          "un": "a peça",
+          "pos": "50% 62%"
         },
         {
           "foto": "../fotos/buffet/joy-macaricado.jpg",
           "nome": "Joy",
           "preco": "4,99",
-          "un": "a peça"
+          "un": "a peça",
+          "pos": "50% 42%"
         }
       ]
     },
@@ -55,7 +63,7 @@
       "olho": "Hoje no salão",
       "titulo": "Tem pra",
       "selo": "todo gosto",
-      "sub": "Hot roll, uramaki, hossomaki, niguiri, joy e muito mais",
+      "sub": "Hot roll, uramaki, acarajapa, niguiri, joy e muito mais",
       "chamada": "Buffet a partir de",
       "preco": "2,99",
       "un": "a peça",

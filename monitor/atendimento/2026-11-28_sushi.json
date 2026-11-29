@@ -1,0 +1,35 @@
+{
+ "dia": "2026-11-28",
+ "loja": "Sushi",
+ "resumo": {
+  "conversas": 31,
+  "pedidos": 11,
+  "pedidos_ia": 1,
+  "abandonadas": 20,
+  "conversao": 0.355,
+  "abandono": 0.645,
+  "tempo_medio_min": 0.6,
+  "tempo_mediana_min": 0.0,
+  "sem_resposta": 8,
+  "cancelados_ia": 0,
+  "pedidos_link": 10,
+  "pedidos_outro": 0,
+  "receberam_link": 26,
+  "abandono_com_link": 20,
+  "abandono_sem_link": 0,
+  "problemas": {
+   "item_preco": 4,
+   "repetiu": 5,
+   "demora": 1
+  }
+ },
+ "pares": [],
+ "regras": [
+  "Não repetir pergunta já respondida (endereço, pagamento, tamanho): conferir o histórico da conversa."
+ ],
+ "itens_faltando": [
+  "Boa noite, [nome] como ver se meu pedido está em rota de entrega no app não est…",
+  "Tem alguma promoção hoje?"
+ ],
+ "pedidos_ia_sem_chat": 0
+}

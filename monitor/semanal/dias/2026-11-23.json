@@ -1,0 +1,113 @@
+{
+ "v": 1,
+ "dia": "2026-11-23",
+ "lojas": {
+  "piz": {
+   "pedidos": 151,
+   "cancelados": 2,
+   "vendas": 9161.87,
+   "receita": 9800.59,
+   "desc_loja": 1002.32,
+   "desc_plataforma": 769.55,
+   "desc_manual": 10.98,
+   "comissao_ifood": 669.99,
+   "desc_loja_ifood": 991.34,
+   "receita_ifood": 5211.34,
+   "proprios": 4589.25,
+   "entregas_delivery": 119,
+   "canais": {
+    "iFood": [
+     88,
+     4572.62,
+     0
+    ],
+    "App": [
+     36,
+     2797.51,
+     0
+    ],
+    "Salão": [
+     25,
+     1653.75,
+     0
+    ],
+    "PDV delivery": [
+     2,
+     137.99,
+     0
+    ]
+   },
+   "ifood_lojas": {
+    "Burguer": [
+     32,
+     1267.06
+    ],
+    "Pizzaria 2.0": [
+     15,
+     1225.64
+    ],
+    "Pizzaria": [
+     41,
+     2079.92
+    ]
+   },
+   "motoboys": {
+    "Rodrigo Santana Massaranduba Filho": 18,
+    "Luis Matheus Timotio dos santos": 13,
+    "Adriano Santos de Assis Junior": 17,
+    "Ian Mendes dos Santos": 20,
+    "Carlos Silva Dos Santos Junior": 22,
+    "Matheus Emilio Ferreira": 22
+   },
+   "tempos": {
+    "prod": [
+     12.0,
+     57
+    ],
+    "rua": [
+     15.0,
+     119
+    ],
+    "vida": [
+     36.0,
+     57
+    ]
+   },
+   "atrasos": 16
+  },
+  "sushi": {
+   "pedidos": 0,
+   "cancelados": 0,
+   "vendas": 0.0,
+   "receita": 0.0,
+   "desc_loja": 0.0,
+   "desc_plataforma": 0.0,
+   "desc_manual": 0.0,
+   "comissao_ifood": 0.0,
+   "desc_loja_ifood": 0.0,
+   "receita_ifood": 0.0,
+   "proprios": 0.0,
+   "entregas_delivery": 0,
+   "pecas": 0,
+   "temakis": 0,
+   "canais": {},
+   "ifood_lojas": {},
+   "motoboys": {},
+   "tempos": {
+    "prod": [
+     0.0,
+     0
+    ],
+    "rua": [
+     0.0,
+     0
+    ],
+    "vida": [
+     0.0,
+     0
+    ]
+   },
+   "atrasos": 0
+  }
+ }
+}

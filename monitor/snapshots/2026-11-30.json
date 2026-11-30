@@ -23,6 +23,17 @@
    "sushi_pedidos": 0,
    "sushi_vendas": 0.0,
    "sushi_pecas": 0
+  },
+  {
+   "hora": "2026-11-30T19:56-03:00",
+   "pedidos": 0,
+   "vendas": 0.0,
+   "ids": [],
+   "motoboys_online": 0,
+   "entregas_live": 0,
+   "sushi_pedidos": 0,
+   "sushi_vendas": 0.0,
+   "sushi_pecas": 0
   }
  ]
 }

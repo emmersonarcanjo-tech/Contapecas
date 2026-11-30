@@ -1,0 +1,71 @@
+{
+ "dia": "2026-11-29",
+ "loja": "Pizzaria",
+ "resumo": {
+  "conversas": 156,
+  "pedidos": 106,
+  "pedidos_ia": 54,
+  "abandonadas": 48,
+  "conversao": 0.679,
+  "abandono": 0.308,
+  "tempo_medio_min": 1.7,
+  "tempo_mediana_min": 0.0,
+  "sem_resposta": 43,
+  "cancelados_ia": 2,
+  "pedidos_link": 38,
+  "pedidos_outro": 14,
+  "receberam_link": 123,
+  "abandono_com_link": 43,
+  "abandono_sem_link": 5,
+  "problemas": {
+   "demora": 15,
+   "repetiu": 22,
+   "item_preco": 10,
+   "cancelado": 2,
+   "reclamou_humano": 2,
+   "nao_entendeu": 5,
+   "nao_soube": 3
+  }
+ },
+ "pares": [
+  {
+   "tema": "horário",
+   "user": "Vocês estão funcionando agora?",
+   "assistant": "Estamos sim! 🍕 Nosso horário é das 16:30 às 23:45, todos os dias. Me fala o que vai querer que eu já anoto 🛵",
+   "exemplo_cliente": "Hj esta aberto?",
+   "ja_existe_parecido": 1,
+   "falta_preencher": false
+  },
+  {
+   "tema": "nao_entendeu",
+   "user": "Não foi isso que eu pedi",
+   "assistant": "Desculpa! 🙏 Me fala de novo o item, o tamanho e o sabor que eu corrijo agora no seu pedido.",
+   "exemplo_cliente": null,
+   "ja_existe_parecido": null,
+   "falta_preencher": false
+  },
+  {
+   "tema": "reclamou_humano",
+   "user": "Quero falar com um atendente",
+   "assistant": "Claro! 🙏 Já chamei alguém da equipe pra falar com você aqui mesmo. Enquanto isso, me conta o que aconteceu que eu já adianto.",
+   "exemplo_cliente": null,
+   "ja_existe_parecido": null,
+   "falta_preencher": false
+  }
+ ],
+ "regras": [
+  "Quando o cliente pedir atendente ou reclamar, chamar a equipe na hora e não insistir no pedido.",
+  "Não repetir pergunta já respondida (endereço, pagamento, tamanho): conferir o histórico da conversa."
+ ],
+ "itens_faltando": [
+  "Meia Calabresa, Meia Bacon 1 Coca Zero 1 litro",
+  "Quero uma pizza calabresa e carne seca com banana nordestina média",
+  "Promoções hoje ?",
+  "Onde fica o site",
+  "Tem sushi por aqui também ?",
+  "Comida japonesa",
+  "Vcs tem carne seca ?",
+  "A promoção da pizza é só terça?"
+ ],
+ "pedidos_ia_sem_chat": 0
+}

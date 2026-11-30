@@ -1,0 +1,65 @@
+{
+ "dia": "2026-11-29",
+ "loja": "Sushi",
+ "resumo": {
+  "conversas": 22,
+  "pedidos": 15,
+  "pedidos_ia": 1,
+  "abandonadas": 7,
+  "conversao": 0.682,
+  "abandono": 0.318,
+  "tempo_medio_min": 0.7,
+  "tempo_mediana_min": 0.0,
+  "sem_resposta": 2,
+  "cancelados_ia": 0,
+  "pedidos_link": 14,
+  "pedidos_outro": 0,
+  "receberam_link": 15,
+  "abandono_com_link": 7,
+  "abandono_sem_link": 0,
+  "problemas": {
+   "nao_soube": 2,
+   "item_preco": 3,
+   "demora": 1,
+   "repetiu": 2,
+   "reclamou_humano": 1
+  }
+ },
+ "pares": [
+  {
+   "tema": "pagamento",
+   "user": "Vocês aceitam cartão ou pix?",
+   "assistant": "Aceitamos Dinheiro, Pix, Cartão Crédito, Cartão Débito, Pluxee Refeição / Alimentação, Alelo Refeição, Vr Refeição / Alimentação, Ticket 💳 Na entrega o motoboy leva a maquininha. Se for dinheiro, me avisa o troco 😉",
+   "exemplo_cliente": "Não consegui pagar pelo link, consegue me manda a chave Pix ?",
+   "ja_existe_parecido": null,
+   "falta_preencher": false
+  },
+  {
+   "tema": "tempo de entrega",
+   "user": "Quanto tempo demora pra chegar?",
+   "assistant": "Hoje está saindo em média em [XX] a [YY] minutos 🛵 Assim que sair pra entrega eu te aviso aqui!",
+   "exemplo_cliente": "Já saiu?",
+   "ja_existe_parecido": null,
+   "falta_preencher": true
+  },
+  {
+   "tema": "reclamou_humano",
+   "user": "Quero falar com um atendente",
+   "assistant": "Claro! 🙏 Já chamei alguém da equipe pra falar com você aqui mesmo. Enquanto isso, me conta o que aconteceu que eu já adianto.",
+   "exemplo_cliente": null,
+   "ja_existe_parecido": null,
+   "falta_preencher": false
+  }
+ ],
+ "regras": [
+  "Informar um tempo médio de entrega (ex.: 40–50 min) e avisar quando o pedido sair.",
+  "Formas de pagamento aceitas na entrega: Dinheiro, Pix, Cartão Crédito, Cartão Débito, Pluxee Refeição / Alimentação, Alelo Refeição, Vr Refeição / Alimentação, Ticket.",
+  "Quando o cliente pedir atendente ou reclamar, chamar a equipe na hora e não insistir no pedido.",
+  "Não repetir pergunta já respondida (endereço, pagamento, tamanho): conferir o histórico da conversa."
+ ],
+ "itens_faltando": [
+  "Boa noite",
+  "[Áudio do cliente]: Beleza, os fritinhos, esse Hot Camarão, Hot Califórnia, dá…"
+ ],
+ "pedidos_ia_sem_chat": 0
+}

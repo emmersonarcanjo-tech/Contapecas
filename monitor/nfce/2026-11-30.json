@@ -1,0 +1,24 @@
+{
+ "data": "2026-11-30",
+ "loja": 150,
+ "automatica": true,
+ "lista": {
+  "gerada_em": "2026-11-30T23:51:23-03:00",
+  "pedidos": [],
+  "contagem": {
+   "cancelados": 0,
+   "abertos": 0,
+   "ja_emitidos": 0,
+   "outra_loja": 0,
+   "outro_dia": 0
+  }
+ },
+ "emissoes": [
+  {
+   "executada_em": "2026-11-30T23:51:25-03:00",
+   "dry_run": false,
+   "resultados": [],
+   "avisos": []
+  }
+ ]
+}

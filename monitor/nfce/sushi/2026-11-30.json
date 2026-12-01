@@ -1,0 +1,38 @@
+{
+ "data": "2026-11-30",
+ "loja": 155,
+ "automatica": true,
+ "lista": {
+  "gerada_em": "2026-11-30T23:51:29-03:00",
+  "pedidos": [
+   {
+    "id": 407009,
+    "codigo": "M-162",
+    "hora": "00:04",
+    "valor": 10.0,
+    "pagamento": "Dinheiro: 10.00",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   }
+  ],
+  "contagem": {
+   "cancelados": 0,
+   "abertos": 0,
+   "ja_emitidos": 0,
+   "outra_loja": 0,
+   "outro_dia": 0
+  }
+ },
+ "emissoes": [
+  {
+   "executada_em": "2026-11-30T23:51:35-03:00",
+   "dry_run": false,
+   "resultados": [],
+   "avisos": []
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 // Etiquetas de preço para o buffet, em folhas A4 para imprimir e recortar (8 por folha, 95 x 66,5 mm cada), nas cores da Tili.
 // Uso: node etiquetas.js <spec.json> <saida.pdf> [previa.png]
 // spec: { "logo", "whatsapp" (opcional; padrão = marca_tili_sushi.json),
-//         "etiquetas": [ { "tipo": "black" | "normal", "nome", "preco": "1,99", "de": "2,99" (opcional), "un": "a peça", "qtd": 2,
+//         "etiquetas": [ { "tipo": "black" | "normal", "nome", "sub" (opcional: segunda linha menor, ex.: "com salmão"), "preco": "1,99", "de": "2,99" (opcional), "un": "a peça", "qtd": 2,
 //                          "foto": "arquivo" (opcional; só fotos da própria Tili), "encaixe": "contain" (para figura com fundo branco) } ] }
 // "black" = fundo preto com selo Black Friday; "normal" = fundo branco (gasta menos tinta).
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
@@ -15,10 +15,10 @@ const VERM = '#C8102E', OURO = '#D4A017', PRETO = '#1A1A1A';
   const uri = f => { const q = path.resolve(base, f); const m = /\.webp$/i.test(q) ? 'image/webp' : /\.png$/i.test(q) ? 'image/png' : 'image/jpeg'; return `data:${m};base64,${fs.readFileSync(q).toString('base64')}`; };
   const lista = spec.etiquetas.flatMap(e => Array.from({ length: e.qtd || 1 }, () => e));
   const tag = e => { const [r, c] = String(e.preco).split(','); const bl = e.tipo === 'black';
-    return `<div class="tag ${bl ? 'bl' : 'nm'}">
+    return `<div class="tag ${bl ? 'bl' : 'nm'}${e.sub ? ' cs' : ''}">
       ${e.foto ? `<div class="foto${e.encaixe === 'contain' ? ' ct' : ''}"><img src="${uri(e.foto)}"></div>` : ''}
       <div class="topo${e.foto ? ' cf' : ''}">${e.foto ? `<span class="logo"><img src="${logo}"></span>` : ''}${bl ? '<span class="selo">Black Friday</span>' : '<span class="marca">Tili Sushi</span>'}${e.foto ? '' : `<span class="logo"><img src="${logo}"></span>`}</div>
-      <div class="nome">${esc(e.nome)}</div>
+      <div class="nome"><span>${esc(e.nome)}</span></div>${e.sub ? `<div class="sub">${esc(e.sub)}</div>` : ''}
       <div class="linha"><div class="esq">${e.de ? `<div class="de">de <s>R$ ${esc(e.de)}</s> por</div>` : ''}<div class="un">${esc(e.un || 'a peça')}</div></div>
         <div class="preco"><span class="rs">R$</span><span class="v">${esc(r)}</span><span class="c">,${esc(c)}</span></div></div>
       <div class="rod">${esc(marca.assinatura)} · WhatsApp ${esc(zap)}</div></div>`; };
@@ -43,6 +43,9 @@ const VERM = '#C8102E', OURO = '#D4A017', PRETO = '#1A1A1A';
     .foto img { width: 100%; height: 100%; object-fit: cover; display: block }
     .foto.ct img { object-fit: contain; padding: 2.2mm }
     .nome { font-weight: 900; font-size: 27pt; line-height: 1; letter-spacing: -0.8px; text-transform: uppercase; margin-top: 2.5mm; white-space: nowrap; flex: none }
+    .sub { font-weight: 900; font-size: 17pt; line-height: 1.05; letter-spacing: .4px; text-transform: uppercase; margin-top: 1.2mm; white-space: nowrap; flex: none; color: ${VERM} }
+    .bl .sub { color: ${OURO} }
+    .cs .nome { margin-top: 1.2mm } .cs .preco .v { font-size: 45pt } .cs .preco .rs { margin-top: 6mm } .cs .preco .c { font-size: 20pt; margin-top: 2.6mm } .cs .rod { margin-top: 1mm }
     .linha { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 3mm; min-height: 0 }
     .de { font-weight: 700; font-size: 11.5pt; line-height: 1.1 }
     .bl .de { color: rgba(255,255,255,.9) } .nm .de { color: #444 }
@@ -58,7 +61,12 @@ const VERM = '#C8102E', OURO = '#D4A017', PRETO = '#1A1A1A';
   </style></head><body>${paginas.map(pg => `<div class="folha">${pg.map(tag).join('')}</div>`).join('')}</body></html>`;
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: 2 });
   await p.setContent(html); await p.waitForTimeout(500);
-  const av = await p.evaluate(() => [...document.querySelectorAll('.tag')].map((t, i) => { const n = t.querySelector('.nome'); const l = t.querySelector('.linha'); return (n.scrollWidth > n.clientWidth + 1 || l.scrollWidth > l.clientWidth + 1 || t.scrollHeight > t.clientHeight + 1) ? `ATENÇÃO etiqueta ${i + 1} (${n.textContent}) estourou` : null; }).filter(Boolean));
+  const av = await p.evaluate(() => [...document.querySelectorAll('.tag')].flatMap((t, i) => { const n = t.querySelector('.nome'), l = t.querySelector('.linha'), sb = t.querySelector('.sub'), f = t.querySelector('.foto'); const r = [];
+    const rot = `etiqueta ${i + 1} (${n.textContent}${sb ? ' ' + sb.textContent : ''})`;
+    if (n.scrollWidth > n.clientWidth + 1 || l.scrollWidth > l.clientWidth + 1 || t.scrollHeight > t.clientHeight + 1 || (sb && sb.scrollWidth > sb.clientWidth + 1)) r.push(`ATENÇÃO ${rot} estourou`);
+    if (f) { const q = f.getBoundingClientRect(); for (const e of [n.querySelector('span'), sb]) { if (!e) continue; const rg = document.createRange(); rg.selectNodeContents(e); const a = rg.getBoundingClientRect();
+      if (a.right > q.left - 3 && a.bottom > q.top && a.top < q.bottom) r.push(`ATENÇÃO ${rot}: o texto passa por baixo da foto`); } }
+    return r; }));
   av.forEach(a => console.log(a));
   if (prev) await p.screenshot({ path: prev, fullPage: true });
   await p.pdf({ path: out, width: '210mm', height: '297mm', printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });

@@ -1,0 +1,23 @@
+{
+  "logo": "../../monitor/assets/logo_tili.png",
+  "etiquetas": [
+    {
+      "tipo": "normal",
+      "nome": "Acarajapa",
+      "sub": "com salmão",
+      "preco": "2,99",
+      "un": "a unidade",
+      "qtd": 4,
+      "foto": "../fotos/buffet/acarajapa.jpg"
+    },
+    {
+      "tipo": "normal",
+      "nome": "Acarajapa",
+      "sub": "com camarão",
+      "preco": "2,99",
+      "un": "a unidade",
+      "qtd": 4,
+      "foto": "../fotos/buffet/acarajapa.jpg"
+    }
+  ]
+}

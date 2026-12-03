@@ -49,7 +49,8 @@ BASE = Path(__file__).resolve().parent
 PASTA = BASE / "prestadores"
 PIX_ARQ = BASE / "assets" / "pix_prestadores.json"   # {"<CNPJ só dígitos>": "chave"}; sem entrada = CNPJ
 # Valores combinados com o Emerson por motoboy e dia (ex.: moto quebrou → só R$ 20, sem diária).
-# Lista de {"id", "data": "AAAA-MM-DD", "total": valor do dia, "motivo"}; vale sobre qualquer outra regra.
+# Lista de {"id", "data": "AAAA-MM-DD", "total": valor fechado do dia OU "diaria": só a diária, "motivo"};
+# vale sobre qualquer outra regra.
 AJUSTES_ARQ = BASE / "assets" / "ajustes_prestadores.json"
 
 # ---------------------------------------------------------------- parâmetros
@@ -176,6 +177,17 @@ def carrega_ajustes() -> dict:
     return {(int(a["id"]), date.fromisoformat(a["data"])): a for a in itens if "id" in a and "data" in a}
 
 
+def excluidos_da_semana(seg: date) -> dict:
+    """{id: motivo} de quem não entra nesta semana (ex.: era diarista e já foi pago no relatório diário).
+    Entrada em ajustes_prestadores.json: {"id", "semana": "AAAA-MM-DD" (a segunda), "excluir": true, "motivo"}."""
+    try:
+        itens = json.loads(AJUSTES_ARQ.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {int(a["id"]): a.get("motivo", "fora desta semana") for a in itens
+            if a.get("excluir") and a.get("semana") == f"{seg}"}
+
+
 def carrega_pix() -> dict:
     try:
         return {re.sub(r"\D", "", k): v for k, v in json.loads(PIX_ARQ.read_text(encoding="utf-8")).items()}
@@ -207,8 +219,9 @@ def coletar(api: Aliv, seg: date, agora: datetime) -> list[Prestador]:
     pix = carrega_pix()
     ajustes = carrega_ajustes()
     prest = []
+    fora = excluidos_da_semana(seg)
     for i, n in nomes.items():
-        if not eh_prestador(n):
+        if not eh_prestador(n) or i in fora:
             continue
         base, dig = dados_nome(n.strip())
         nome = separa_nome(base)
@@ -305,13 +318,20 @@ def coletar(api: Aliv, seg: date, agora: datetime) -> list[Prestador]:
             x.sushi_pedidos.sort(key=lambda i: i["ordem"])
             calcula_dia(x)
             aj = ajustes.get((p.id, x.data))
-            if aj is not None:
+            dd = f"{dm(x.data)} ({DIAS_CURTO[x.data.weekday()]})"
+            if aj is not None and "total" in aj:      # valor fechado do dia (substitui tudo)
                 antes, x.correto, x.combinado = x.correto, round(float(aj["total"]), 2), aj.get("motivo", "valor combinado")
                 x.rotulo = aj.get("rotulo", "valor combinado")
                 x.diaria = x.correto
-                x.correcoes = [(f"{dm(x.data)} ({DIAS_CURTO[x.data.weekday()]}): valor combinado {brl(x.correto)} — "
-                                f"{x.combinado}", x.correto - antes)]
+                x.correcoes = [(f"{dd}: valor combinado {brl(x.correto)} — {x.combinado}", x.correto - antes)]
                 x.avisos = [a for a in x.avisos if "diária padrão não aplicada" not in a]
+            elif aj is not None and "diaria" in aj:   # só a diária muda; entregas continuam a R$ 2
+                antes, x.diaria = x.correto, round(float(aj["diaria"]), 2)
+                x.correto = round(x.diaria + POR_ENTREGA * (len(x.pizzaria) + x.sushi) + x.extra, 2)
+                x.correcoes = [(f"{dd}: diária {brl(x.diaria)} (ALIV gravou "
+                                f"{brl(x.diaria_gravada or 0)}) — {aj.get('motivo', 'diária combinada')}", x.correto - antes)]
+                x.avisos = [a for a in x.avisos if "diária padrão não aplicada" not in a]
+                x.avisos.append(f"{dd}: diária ajustada para {brl(x.diaria)} — {aj.get('motivo', 'diária combinada')}")
                 x.avisos.append(f"{dm(x.data)}: valor combinado {brl(x.correto)} (cálculo daria {brl(antes)}) — "
                                 f"{x.combinado}")
         p.dias = {d: x for d, x in p.dias.items() if x.turnos or x.pizzaria or x.fechamento}

@@ -1,0 +1,63 @@
+{
+ "dia": "2026-12-02",
+ "loja": "Sushi",
+ "resumo": {
+  "conversas": 62,
+  "pedidos": 5,
+  "pedidos_ia": 1,
+  "abandonadas": 57,
+  "conversao": 0.081,
+  "abandono": 0.919,
+  "tempo_medio_min": 0.5,
+  "tempo_mediana_min": 0.0,
+  "sem_resposta": 2,
+  "cancelados_ia": 0,
+  "pedidos_link": 4,
+  "pedidos_outro": 0,
+  "receberam_link": 59,
+  "abandono_com_link": 56,
+  "abandono_sem_link": 1,
+  "problemas": {
+   "reclamou_humano": 2,
+   "demora": 1,
+   "nao_soube": 1,
+   "repetiu": 3,
+   "item_preco": 11
+  }
+ },
+ "pares": [
+  {
+   "tema": "horário",
+   "user": "Vocês estão funcionando agora?",
+   "assistant": "Estamos sim! 🍣 Nosso horário é das 18:00 às 23:30, menos segunda. Me fala o que vai querer que eu já anoto 🛵",
+   "exemplo_cliente": "A loja está aberta?",
+   "ja_existe_parecido": null,
+   "falta_preencher": false
+  },
+  {
+   "tema": "reclamou_humano",
+   "user": "Quero falar com um atendente",
+   "assistant": "Claro! 🙏 Já chamei alguém da equipe pra falar com você aqui mesmo. Enquanto isso, me conta o que aconteceu que eu já adianto.",
+   "exemplo_cliente": null,
+   "ja_existe_parecido": null,
+   "falta_preencher": false
+  }
+ ],
+ "regras": [
+  "Quando o cliente pedir atendente ou reclamar, chamar a equipe na hora e não insistir no pedido.",
+  "Não repetir pergunta já respondida (endereço, pagamento, tamanho): conferir o histórico da conversa."
+ ],
+ "itens_faltando": [
+  "Dois temaki Filadélfia e 10 peças de hot roll Philadelphia",
+  "Olá, [nome] de saber como funciona a promoção de sushi 1,99 Delivery. A partir…",
+  "Essa oferta da quarta maluca vcs entregam",
+  "Hoje tem promoção?",
+  "A promoção serve para delivery tbm ?",
+  "Aí na loja ?",
+  "a promoção de hoje é delivery também?",
+  "Tem promoção hoje?",
+  "Vi no Instagram que vcs hj estão em promoção",
+  "Certo"
+ ],
+ "pedidos_ia_sem_chat": 0
+}

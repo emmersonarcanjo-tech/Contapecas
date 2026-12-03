@@ -226,6 +226,8 @@ python3 monitor/prestadores.py                                  # rodada normal:
 - **Valor combinado:** fica em `monitor/assets/ajustes_prestadores.json`, com uma entrada por motoboy e dia (`id`, `data`, `total`, `motivo`). Ele vale sobre qualquer regra.
   - No PDF, o valor aparece na coluna da diária como "valor combinado". Na mensagem, entra nas correções.
   - Exemplo: Lohran em 22/11/2026 ficou com R$ 20,00 sem diária, porque a moto quebrou no início da noite.
+  - Só a diária: `{"id", "data", "diaria": 120, "motivo"}`. As entregas continuam a R$ 2. Exemplo: Samuel, em 28/11/2026, ficou com R$ 120 (o ALIV gravou R$ 100).
+  - Fora da semana: `{"id", "semana": "AAAA-MM-DD" (a segunda), "excluir": true, "motivo"}`. Exemplo: Crisley na semana 23/11, porque foi pago como diarista e o CNPJ só entrou no nome depois.
 - **PDF completo e PDFs individuais:** só resumo, turnos, códigos e recibo. **Nenhuma correção, divergência ou aviso aparece para o motoboy.**
 - **Folha de conferência (uso interno):** fica em `Conferencia_interna_semana_DD-MM_a_DD-MM.pdf`, à parte. Mostra, por prestador, o fechamento do ALIV × o valor pago e o motivo de cada dia diferente: taxa gravada ≠ R$ 2, ou o fechamento pagou Sushi a mais ou a menos do que foi entregue. Também traz os alertas e as correções.
 - **Turno de domingo aberto:** o script espera 10 minutos e lê de novo. Se continuar aberto, gera alerta e o dia é pago pelo cálculo.

@@ -3,8 +3,22 @@
     "id": 1360,
     "nome": "Lohran Alcântara Rodrigues",
     "data": "2026-11-22",
-    "total": 20.00,
+    "total": 20.0,
     "rotulo": "ajuda de custo",
     "motivo": "moto quebrou no início da noite — só a ajuda de custo de R$ 20,00, sem diária nem taxas"
+  },
+  {
+    "id": 2325,
+    "nome": "Samuel Victor de matos barros",
+    "data": "2026-11-28",
+    "diaria": 120.0,
+    "motivo": "sábado = diária de R$ 120 (ALIV gravou R$ 100) — pedido do Emerson em 03/12"
+  },
+  {
+    "id": 2093,
+    "nome": "Crisley Junio do nascimento",
+    "semana": "2026-11-23",
+    "excluir": true,
+    "motivo": "27, 28 e 29/11 já pagos no relatório dos diaristas; o CNPJ entrou no nome depois"
   }
 ]

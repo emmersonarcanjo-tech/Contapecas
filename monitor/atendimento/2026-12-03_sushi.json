@@ -1,0 +1,41 @@
+{
+ "dia": "2026-12-03",
+ "loja": "Sushi",
+ "resumo": {
+  "conversas": 16,
+  "pedidos": 9,
+  "pedidos_ia": 2,
+  "abandonadas": 7,
+  "conversao": 0.562,
+  "abandono": 0.438,
+  "tempo_medio_min": 0.5,
+  "tempo_mediana_min": 0.0,
+  "sem_resposta": 0,
+  "cancelados_ia": 0,
+  "pedidos_link": 7,
+  "pedidos_outro": 0,
+  "receberam_link": 13,
+  "abandono_com_link": 7,
+  "abandono_sem_link": 0,
+  "problemas": {
+   "reclamou_humano": 2,
+   "repetiu": 2
+  }
+ },
+ "pares": [
+  {
+   "tema": "reclamou_humano",
+   "user": "Quero falar com um atendente",
+   "assistant": "Claro! 🙏 Já chamei alguém da equipe pra falar com você aqui mesmo. Enquanto isso, me conta o que aconteceu que eu já adianto.",
+   "exemplo_cliente": null,
+   "ja_existe_parecido": null,
+   "falta_preencher": false
+  }
+ ],
+ "regras": [
+  "Quando o cliente pedir atendente ou reclamar, chamar a equipe na hora e não insistir no pedido.",
+  "Não repetir pergunta já respondida (endereço, pagamento, tamanho): conferir o histórico da conversa."
+ ],
+ "itens_faltando": [],
+ "pedidos_ia_sem_chat": 0
+}

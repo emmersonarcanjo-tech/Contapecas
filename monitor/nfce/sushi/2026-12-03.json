@@ -1,0 +1,155 @@
+{
+ "data": "2026-12-03",
+ "loja": 155,
+ "automatica": true,
+ "lista": {
+  "gerada_em": "2026-12-04T02:10:25-03:00",
+  "pedidos": [
+   {
+    "id": 414694,
+    "codigo": "M-407",
+    "hora": "00:00",
+    "valor": 10.0,
+    "pagamento": "Dinheiro: 10.00",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 415292,
+    "codigo": "APP-1",
+    "hora": "18:01",
+    "valor": 46.89,
+    "pagamento": "Dinheiro (Troco -> R$ 3.11): 46.89",
+    "loja": "Sushi (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 415997,
+    "codigo": "M-50",
+    "hora": "19:53",
+    "valor": 68.77,
+    "pagamento": "Dinheiro: 68.77",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 416176,
+    "codigo": "M-60",
+    "hora": "20:12",
+    "valor": 23.0,
+    "pagamento": "Dinheiro (Troco -> R$ 2.00): 23.00",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 416786,
+    "codigo": "M-93",
+    "hora": "21:15",
+    "valor": 5.0,
+    "pagamento": "Dinheiro: 5.00",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 416848,
+    "codigo": "APP-101",
+    "hora": "21:21",
+    "valor": 40.89,
+    "pagamento": "Dinheiro (Troco -> R$ 9.11)",
+    "loja": "Sushi (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 417097,
+    "codigo": "APP-113",
+    "hora": "21:48",
+    "valor": 112.79,
+    "pagamento": "Dinheiro (Troco -> R$ 7.21)",
+    "loja": "Sushi (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 417228,
+    "codigo": "APP-119",
+    "hora": "22:06",
+    "valor": 70.79,
+    "pagamento": "Dinheiro",
+    "loja": "Sushi (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 417355,
+    "codigo": "iF-7719",
+    "hora": "22:21",
+    "valor": 84.07,
+    "pagamento": "Dinheiro (Troco -> R$ 15.93): 84.07",
+    "loja": "iFood Tili Sushi",
+    "merchant": "dbd7d924-506d-403f-8107-85cdf49d17ab",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 417482,
+    "codigo": "APP-127",
+    "hora": "22:48",
+    "valor": 100.79,
+    "pagamento": "Dinheiro",
+    "loja": "Sushi (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   }
+  ],
+  "contagem": {
+   "cancelados": 0,
+   "abertos": 0,
+   "ja_emitidos": 129,
+   "outra_loja": 0,
+   "outro_dia": 0
+  }
+ },
+ "emissoes": [
+  {
+   "executada_em": "2026-12-04T02:10:45-03:00",
+   "dry_run": false,
+   "resultados": [],
+   "avisos": []
+  }
+ ]
+}

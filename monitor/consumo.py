@@ -20,7 +20,17 @@ Com --fechamento: relatório do ciclo que FECHOU (26 a 25), com todos os
 funcionários que consumiram, em texto + PDF. Com --whatsapp manda os dois para
 WHATSAPP_EMERSON e WHATSAPP_ADMIN (Rotina do dia 26).
 
-Códigos de saída: 0 ok · 1 erro no ALIV · 2 faltam ALIV_USER/ALIV_PASS · 3 WhatsApp falhou.
+Com --descontar-folha (a partir do ciclo 26/11–25/12/2026): fecha a lista do que cada
+funcionário tem de consumo para descontar na folha. O ALIV já faz o desconto sozinho: o
+consumo fica como dívida na Carteira da Equipe e o saldo do dia 5 (folha_clt.py) abate essa
+dívida do líquido. Por isso esta opção NÃO lança um segundo desconto (seria cobrar duas
+vezes): ela confere a carteira de cada um, separa o que a folha desconta do que fica de fora
+(fiado no nome do funcionário, quem não é registrado) e, com --confirmar, grava a lista em
+monitor/consumo/descontos/AAAA-MM.json e (com --whatsapp) manda para o Emerson e o
+administrativo. Sem --confirmar é teste: só mostra, não grava e não envia nada.
+
+Códigos de saída: 0 ok · 1 erro no ALIV · 2 faltam ALIV_USER/ALIV_PASS · 3 WhatsApp falhou
+· 4 ciclo anterior ao desconto em folha.
 """
 
 from __future__ import annotations
@@ -30,14 +40,19 @@ import os
 import re
 import sys
 import unicodedata
+import json
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from monitor import TZ, Aliv, AlivError, brl
+from monitor import TZ, Aliv, AlivError, brl, num
 
 LIMITE = 200.0
 AVISO = 160.0
 FONES = ("WHATSAPP_EMERSON", "WHATSAPP_ADMIN")
+# Desconto em folha (Emerson, 05/12/2026): vale a partir do ciclo que fecha em 25/12/2026.
+# Os ciclos anteriores já foram acertados (baixa de 15/11 e folha paga em 05/12).
+PRIMEIRO_CICLO_FOLHA = date(2026, 12, 25)
+DIR_DESCONTOS = Path(__file__).resolve().parent / "consumo" / "descontos"
 RE_FIADO = re.compile(r"Fiado[^:]*:\s*([\d.,]+)", re.I)
 
 
@@ -88,7 +103,9 @@ def calcular(api: Aliv, hoje: date) -> dict:
             c += abs(float(x.get("value") or 0))
             if x.get("related_order_id"):
                 ja_na_carteira.add(str(x["related_order_id"]))
-        total[f["id"]] = {"nome": f.get("name", "?"), "carteira": c, "fiado": 0.0}
+        total[f["id"]] = {"nome": f.get("name", "?"), "carteira": c, "fiado": 0.0,
+                          "registrado": bool(f.get("is_registered") and f.get("clt")),
+                          "saldo": num(f["saldo"]) if f.get("saldo") is not None else None}
 
     pedidos, page, more = [], 1, True
     while more and page < 60:
@@ -193,6 +210,84 @@ no nome dele, no ciclo. Motoboys e donos ficam de fora.<br><b>Excedente total:</
     return html_para_pdf(html, destino)
 
 
+def plano_desconto(r: dict) -> dict:
+    """Separa o consumo do ciclo em: o que a folha desconta, o que já saiu e o que fica de fora.
+
+    Na folha do ALIV o líquido do registrado é salário + carteira − vales: a dívida de consumo
+    que está na carteira sai sozinha no saldo do dia 5. Então:
+      - na_folha  = consumo do ciclo ainda em aberto na carteira (limitado à dívida atual);
+      - ja_saiu   = consumo do ciclo que uma folha anterior (ou um acerto) já quitou;
+      - fora      = o que a folha não enxerga: fiado no nome dele, ou quem não é registrado.
+    """
+    itens = []
+    for t in r["todos"]:
+        if t["soma"] <= 0.009:
+            continue
+        cart, fiado = round(t["carteira"], 2), round(t["fiado"], 2)
+        divida = cart if t.get("saldo") is None else round(max(0.0, -t["saldo"]), 2)
+        aberto = min(cart, divida)
+        if t.get("registrado"):
+            na_folha, ja_saiu, fora = aberto, round(cart - aberto, 2), fiado
+            motivo = "fiado no nome dele (não está na carteira)" if fiado > 0.009 else ""
+        else:
+            na_folha, ja_saiu, fora = 0.0, round(cart - aberto, 2), round(aberto + fiado, 2)
+            motivo = "não está na folha CLT" if fora > 0.009 else ""
+        itens.append({"nome": t["nome"], "consumo_ciclo": t["soma"], "na_folha": round(na_folha, 2),
+                      "ja_descontado": ja_saiu, "fora_da_folha": round(fora, 2), "motivo": motivo})
+    fim = r["fim"]
+    a, m = (fim.year, fim.month + 1) if fim.month < 12 else (fim.year + 1, 1)
+    return {"ini": r["ini"], "fim": fim, "desconto_em": date(a, m, 5), "itens": itens,
+            "total_folha": round(sum(i["na_folha"] for i in itens), 2),
+            "total_fora": round(sum(i["fora_da_folha"] for i in itens), 2)}
+
+
+def texto_desconto(p: dict, teste: bool) -> str:
+    d = lambda x: x.strftime("%d/%m")
+    linhas = [f"🧾 Consumo → desconto na folha — ciclo {d(p['ini'])} a {d(p['fim'])}"
+              + (" — TESTE, nada gravado" if teste else ""),
+              f"Desconta no saldo do dia {d(p['desconto_em'])}: {brl(p['total_folha'])} "
+              "(o ALIV abate sozinho da carteira; não é lançado de novo)"]
+    for i in p["itens"]:
+        if i["na_folha"] > 0.009:
+            extra = f" · {brl(i['ja_descontado'])} já saiu em folha anterior" if i["ja_descontado"] > 0.009 else ""
+            linhas.append(f"• {i['nome']} — {brl(i['na_folha'])}{extra}")
+    fora = [i for i in p["itens"] if i["fora_da_folha"] > 0.009]
+    if fora:
+        linhas.append(f"Fora da folha — acertar à mão ({brl(p['total_fora'])}):")
+        linhas += [f"• {i['nome']} — {brl(i['fora_da_folha'])} ({i['motivo']})" for i in fora]
+    so_ja = [i for i in p["itens"] if i["na_folha"] <= 0.009 and i["fora_da_folha"] <= 0.009]
+    if so_ja:
+        linhas.append("Já descontado antes: " + ", ".join(f"{i['nome']} ({brl(i['ja_descontado'])})" for i in so_ja))
+    if not p["itens"]:
+        linhas.append("Ninguém consumiu no ciclo.")
+    return "\n".join(linhas)
+
+
+def descontar_folha(api: Aliv, r: dict, confirmar: bool, whatsapp: bool) -> int:
+    if r["fim"] < PRIMEIRO_CICLO_FOLHA:
+        print(f"\nDesconto em folha: só a partir do ciclo que fecha em {PRIMEIRO_CICLO_FOLHA:%d/%m/%Y}. "
+              f"O ciclo {r['ini']:%d/%m} a {r['fim']:%d/%m} já foi acertado — nada feito.")
+        return 4
+    p = plano_desconto(r)
+    arq = DIR_DESCONTOS / f"{p['fim']:%Y-%m}.json"
+    print("\n" + texto_desconto(p, teste=not confirmar))
+    if not confirmar:
+        print(f"\n(teste: não gravei {arq.name} nem enviei WhatsApp — use --confirmar)")
+        return 0
+    if arq.exists():
+        print(f"\nJá registrado antes em {arq.name} — não gravei nem enviei de novo.")
+        return 0
+    arq.parent.mkdir(parents=True, exist_ok=True)
+    arq.write_text(json.dumps({"ciclo": [p["ini"].isoformat(), p["fim"].isoformat()],
+                               "desconto_em": p["desconto_em"].isoformat(),
+                               "total_na_folha": p["total_folha"], "total_fora_da_folha": p["total_fora"],
+                               "funcionarios": p["itens"]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Gravado: {arq}")
+    if whatsapp and enviar(api, texto_desconto(p, teste=False)):
+        return 3
+    return 0
+
+
 def enviar(api: Aliv, texto: str, pdf: Path | None = None, legenda: str = "") -> int:
     falhas = 0
     for var in FONES:
@@ -218,6 +313,10 @@ def main() -> int:
     ap.add_argument("--whatsapp", action="store_true", help="envia o alerta (sem isso, só mostra)")
     ap.add_argument("--fechamento", action="store_true", help="relatório (texto + PDF) do ciclo que fechou no dia 25")
     ap.add_argument("--pdf", metavar="ARQ.pdf", help="onde salvar o PDF do fechamento")
+    ap.add_argument("--descontar-folha", action="store_true",
+                    help="lista do consumo do ciclo fechado para o desconto na folha (teste, sem --confirmar)")
+    ap.add_argument("--confirmar", action="store_true",
+                    help="com --descontar-folha: grava a lista (e envia, com --whatsapp)")
     a = ap.parse_args()
 
     user, pwd = os.environ.get("ALIV_USER"), os.environ.get("ALIV_PASS")
@@ -228,7 +327,7 @@ def main() -> int:
         hoje = date.fromisoformat(a.hoje)
     else:  # madrugada (antes das 08:00) ainda conta como a noite anterior
         hoje = (datetime.now(TZ) - timedelta(hours=8)).date()
-    if a.fechamento:
+    if a.fechamento or a.descontar_folha:
         hoje = fim_do_ultimo_ciclo(hoje if a.hoje else datetime.now(TZ).date())
     api = Aliv(user, pwd)
     try:
@@ -251,11 +350,16 @@ def main() -> int:
         except Exception as e:  # sem PDF ainda manda o texto
             print(f"PDF não gerado: {e}", file=sys.stderr)
             pdf = None
+        rc = 0
         if not a.whatsapp:
             print("\n(dry-run: WhatsApp não enviado)")
-            return 0
-        falhas = enviar(api, texto, pdf, f"Fechamento de consumo {r['ini']:%d/%m} a {r['fim']:%d/%m}")
-        return 3 if falhas or pdf is None else 0
+        elif enviar(api, texto, pdf, f"Fechamento de consumo {r['ini']:%d/%m} a {r['fim']:%d/%m}") or pdf is None:
+            rc = 3
+        if a.descontar_folha:
+            rc = max(rc, descontar_folha(api, r, a.confirmar, a.whatsapp))
+        return rc
+    if a.descontar_folha:
+        return descontar_folha(api, r, a.confirmar, a.whatsapp)
 
     msg = mensagem(r, hoje)
     if not msg:

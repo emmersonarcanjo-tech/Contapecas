@@ -1,0 +1,69 @@
+{
+ "dia": "2026-12-04",
+ "loja": "Pizzaria",
+ "resumo": {
+  "conversas": 84,
+  "pedidos": 49,
+  "pedidos_ia": 17,
+  "abandonadas": 35,
+  "conversao": 0.583,
+  "abandono": 0.417,
+  "tempo_medio_min": 0.9,
+  "tempo_mediana_min": 0.0,
+  "sem_resposta": 19,
+  "cancelados_ia": 0,
+  "pedidos_link": 22,
+  "pedidos_outro": 10,
+  "receberam_link": 71,
+  "abandono_com_link": 31,
+  "abandono_sem_link": 4,
+  "problemas": {
+   "item_preco": 11,
+   "reclamou_humano": 1,
+   "repetiu": 6,
+   "demora": 3,
+   "nao_entendeu": 1,
+   "nao_soube": 1
+  }
+ },
+ "pares": [
+  {
+   "tema": "pagamento",
+   "user": "Vocês aceitam cartão ou pix?",
+   "assistant": "Aceitamos Dinheiro, Pix, Cartão Crédito, Cartão Débito, Pluxee Refeição / Alimentação, Alelo Refeição, Vr Refeição / Alimentação, Ticket 💳 Na entrega o motoboy leva a maquininha. Se for dinheiro, me avisa o troco 😉",
+   "exemplo_cliente": "Troco",
+   "ja_existe_parecido": null,
+   "falta_preencher": false
+  },
+  {
+   "tema": "reclamou_humano",
+   "user": "Quero falar com um atendente",
+   "assistant": "Claro! 🙏 Já chamei alguém da equipe pra falar com você aqui mesmo. Enquanto isso, me conta o que aconteceu que eu já adianto.",
+   "exemplo_cliente": null,
+   "ja_existe_parecido": null,
+   "falta_preencher": false
+  },
+  {
+   "tema": "nao_entendeu",
+   "user": "Não foi isso que eu pedi",
+   "assistant": "Desculpa! 🙏 Me fala de novo o item, o tamanho e o sabor que eu corrijo agora no seu pedido.",
+   "exemplo_cliente": null,
+   "ja_existe_parecido": null,
+   "falta_preencher": false
+  }
+ ],
+ "regras": [
+  "Formas de pagamento aceitas na entrega: Dinheiro, Pix, Cartão Crédito, Cartão Débito, Pluxee Refeição / Alimentação, Alelo Refeição, Vr Refeição / Alimentação, Ticket.",
+  "Quando o cliente pedir atendente ou reclamar, chamar a equipe na hora e não insistir no pedido.",
+  "Não repetir pergunta já respondida (endereço, pagamento, tamanho): conferir o histórico da conversa."
+ ],
+ "itens_faltando": [
+  "Boa noite! Queremos 1 pizza G, sendo meia mista e meia nordestina. Borda de cat…",
+  "Tem opção do suco de laranja hoje ?",
+  "Vai ser entregue ??",
+  "O temaki não estar no cardápio",
+  "Hj temos promoção?",
+  "2 frango catup 1 carne seca 1 portuguesa 1 bacon"
+ ],
+ "pedidos_ia_sem_chat": 0
+}

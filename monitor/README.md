@@ -395,6 +395,8 @@ Regra do Emerson (26/10/2026): **R$ 200 por funcionário por ciclo**. O ciclo va
 
 Consumo = lançamentos CONSUMO na carteira + pedidos pagos como "Fiado / Carteira" no nome do funcionário. Um pedido que já virou CONSUMO na carteira não é contado de novo.
 
+**Pizzaria e Sushi** (05/12/2026): com `ALIV_USER_SUSHI`/`ALIV_PASS_SUSHI` o script soma o consumo das duas lojas por funcionário (mesmo nome = mesma pessoa; quem só está no Sushi sai com "· Sushi"). Sem essas variáveis, ou se o ALIV do Sushi falhar, segue só com a Pizzaria e avisa no texto.
+
 ```bash
 python3 monitor/consumo.py                 # só mostra (dry-run)
 python3 monitor/consumo.py --whatsapp      # envia para WHATSAPP_EMERSON e WHATSAPP_ADMIN
@@ -405,6 +407,20 @@ python3 monitor/consumo.py --fechamento --whatsapp   # dia 26: ciclo que fechou,
 Rotina **Tili — Fechamento de consumo (dia 26, 08:40)**: roda com `--fechamento --whatsapp` e manda o resumo e o PDF do ciclo que fechou no dia 25 para o Emerson e o administrativo, mesmo que ninguém tenha estourado.
 
 Só manda mensagem se alguém estiver perto ou estourado. Códigos de saída: `0` ok · `1` erro no ALIV · `2` faltam ALIV_USER/ALIV_PASS · `3` WhatsApp falhou.
+
+### Desconto do consumo na folha (`--descontar-folha`)
+
+Como o ALIV dá baixa no consumo (conferido em 05/12/2026): o pedido pago como **Funcionário** vira dívida na **Carteira da Equipe**. Na Folha, o líquido do registrado é salário + carteira − vales; quando o **saldo do dia 5** é pago (`folha_clt.py`), o ALIV abate o consumo do mês da folha e zera a carteira. O vale do dia 20 não mexe na carteira. Foi o que aconteceu em 05/12: a folha de novembro quitou o consumo até 30/11.
+
+Por isso `--descontar-folha` **não lança um segundo desconto** (cobraria duas vezes). Ele fecha a lista do ciclo: quanto a folha do dia 5 vai descontar de cada um (dívida ainda na carteira), quanto já saiu em folha anterior e o que fica de fora (fiado no nome do funcionário, quem não é registrado), para acertar à mão. Vale a partir do ciclo 26/11–25/12/2026.
+
+```bash
+python3 monitor/consumo.py --descontar-folha                          # teste: só mostra, não grava nem envia
+python3 monitor/consumo.py --descontar-folha --confirmar --whatsapp   # grava monitor/consumo/descontos/AAAA-MM.json e envia
+python3 monitor/consumo.py --fechamento --whatsapp --descontar-folha --confirmar   # dia 26: fechamento + lista do desconto
+```
+
+Rodar de novo com `--confirmar` no mesmo ciclo não grava nem envia outra vez. Código `4` = ciclo anterior a dezembro/2026.
 
 # Previsão de motoboys do dia (`previsao_motoboys.py`)
 

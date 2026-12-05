@@ -395,6 +395,8 @@ Regra do Emerson (26/10/2026): **R$ 200 por funcionário por ciclo**. O ciclo va
 
 Consumo = lançamentos CONSUMO na carteira + pedidos pagos como "Fiado / Carteira" no nome do funcionário. Um pedido que já virou CONSUMO na carteira não é contado de novo.
 
+**Pizzaria e Sushi** (05/12/2026): com `ALIV_USER_SUSHI`/`ALIV_PASS_SUSHI` o script soma o consumo das duas lojas por funcionário (mesmo nome = mesma pessoa; quem só está no Sushi sai com "· Sushi"). Sem essas variáveis, ou se o ALIV do Sushi falhar, segue só com a Pizzaria e avisa no texto.
+
 ```bash
 python3 monitor/consumo.py                 # só mostra (dry-run)
 python3 monitor/consumo.py --whatsapp      # envia para WHATSAPP_EMERSON e WHATSAPP_ADMIN

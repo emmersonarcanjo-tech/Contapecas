@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Alerta de limite de consumo dos funcionários — Tili Pizzaria (ALIV loja 150).
+"""Alerta de limite de consumo dos funcionários — Tili Pizzaria (ALIV loja 150) e Tili Sushi (loja 155).
+
+Sushi (Emerson, 05/12/2026): mesma lógica, com ALIV_USER_SUSHI/ALIV_PASS_SUSHI. O consumo das duas
+lojas é somado por funcionário (mesmo nome = mesma pessoa); quem só aparece no Sushi sai com
+"· Sushi" no nome. Sem as variáveis do Sushi, ou se o ALIV do Sushi falhar, segue só com a
+Pizzaria e avisa no texto. O WhatsApp sai sempre pelo login da Pizzaria.
 
 Regra do Emerson (26/10/2026): R$ 200,00 por funcionário por CICLO.
 Ciclo = dia 26 de um mês até dia 25 do mês seguinte (zera no dia 26).
@@ -136,6 +141,29 @@ def calcular(api: Aliv, hoje: date) -> dict:
             "perto": [t for t in lista if AVISO <= t["soma"] < LIMITE]}
 
 
+def juntar(pizzaria: dict, sushi: dict) -> dict:
+    """Soma o consumo das duas lojas por funcionário (mesmo nome normalizado = mesma pessoa)."""
+    por = {}
+    for t in pizzaria["todos"]:
+        por[norm(t["nome"])] = dict(t)
+    for t in sushi["todos"]:
+        k = norm(t["nome"])
+        if k not in por:
+            por[k] = {**t, "nome": f"{t['nome']} · Sushi"}
+            continue
+        a = por[k]
+        a["carteira"] += t["carteira"]
+        a["fiado"] += t["fiado"]
+        a["soma"] = round(a["carteira"] + a["fiado"], 2)
+        a["registrado"] = a.get("registrado") or t.get("registrado")
+        if t.get("saldo") is not None:
+            a["saldo"] = (a.get("saldo") or 0.0) + t["saldo"]
+    lista = sorted(por.values(), key=lambda t: -t["soma"])
+    return {**pizzaria, "todos": lista,
+            "estourou": [t for t in lista if t["soma"] >= LIMITE],
+            "perto": [t for t in lista if AVISO <= t["soma"] < LIMITE]}
+
+
 def mensagem(r: dict, hoje: date) -> str | None:
     if not (r["estourou"] or r["perto"]):
         return None
@@ -144,7 +172,7 @@ def mensagem(r: dict, hoje: date) -> str | None:
     linhas += [f"• {t['nome']} — {brl(t['soma'])} (estourou)" for t in r["estourou"]]
     linhas += [f"• {t['nome']} — {brl(t['soma'])} (perto)" for t in r["perto"]]
     linhas.append("Caixa: não lançar mais consumo para quem estourou neste ciclo.")
-    return "\n".join(linhas)
+    return "\n".join(linhas + [r["aviso"]] * bool(r.get("aviso")))
 
 
 def fim_do_ultimo_ciclo(hoje: date) -> date:
@@ -169,7 +197,7 @@ def texto_fechamento(r: dict) -> str:
         linhas.append("Perto do limite: " + ", ".join(f"{t['nome']} ({brl(t['soma'])})" for t in r["perto"]))
     prox = r["fim"] + timedelta(days=1)
     linhas.append(f"Novo ciclo: {d(prox)} a 25/{(prox.replace(day=28) + timedelta(days=4)).strftime('%m')}.")
-    return "\n".join(linhas)
+    return "\n".join(linhas + [r["aviso"]] * bool(r.get("aviso")))
 
 
 def pdf_fechamento(r: dict, destino: Path) -> Path:
@@ -199,13 +227,13 @@ table{{width:100%;border-collapse:collapse}} th{{background:#F2B705;text-align:l
 .box{{border:1px solid #F2B705;background:#fffbea;padding:8px 10px;margin-top:12px;line-height:1.5}}
 </style></head><body>
 <div class=top>{img}<div><h1>Fechamento de consumo dos funcionários</h1>
-<div class=sub>Tili Pizzaria · ciclo {d(r['ini'])} a {d(r['fim'])} · limite {brl(LIMITE)} por funcionário</div></div></div>
+<div class=sub>Tili Pizzaria e Sushi · ciclo {d(r['ini'])} a {d(r['fim'])} · limite {brl(LIMITE)} por funcionário</div></div></div>
 <div class=cards><div class=card>Consumo total do ciclo<b>{brl(sum(t['soma'] for t in usaram))}</b></div>
 <div class=card>Funcionários que consumiram<b>{len(usaram)}</b></div><div class=card>Estouraram o limite<b>{len(r['estourou'])}</b></div></div>
 <h2>Consumo por funcionário</h2>
 <table><tr><th>Funcionário</th><th class=n>Consumo no ciclo</th><th class=n>Acima do limite</th><th>Situação</th></tr>{linhas}</table>
 <div class=box><b>Como foi calculado:</b> consumo lançado na conta do funcionário + pedidos pagos em "Fiado / Carteira"
-no nome dele, no ciclo. Motoboys e donos ficam de fora.<br><b>Excedente total:</b> {brl(exc)} acima do limite, somando quem estourou.</div>
+no nome dele, no ciclo, nas duas lojas. Motoboys e donos ficam de fora.{"<br>" + r["aviso"] if r.get("aviso") else ""}<br><b>Excedente total:</b> {brl(exc)} acima do limite, somando quem estourou.</div>
 </body></html>"""
     return html_para_pdf(html, destino)
 
@@ -236,7 +264,7 @@ def plano_desconto(r: dict) -> dict:
                       "ja_descontado": ja_saiu, "fora_da_folha": round(fora, 2), "motivo": motivo})
     fim = r["fim"]
     a, m = (fim.year, fim.month + 1) if fim.month < 12 else (fim.year + 1, 1)
-    return {"ini": r["ini"], "fim": fim, "desconto_em": date(a, m, 5), "itens": itens,
+    return {"ini": r["ini"], "fim": fim, "desconto_em": date(a, m, 5), "itens": itens, "aviso": r.get("aviso", ""),
             "total_folha": round(sum(i["na_folha"] for i in itens), 2),
             "total_fora": round(sum(i["fora_da_folha"] for i in itens), 2)}
 
@@ -260,7 +288,7 @@ def texto_desconto(p: dict, teste: bool) -> str:
         linhas.append("Já descontado antes: " + ", ".join(f"{i['nome']} ({brl(i['ja_descontado'])})" for i in so_ja))
     if not p["itens"]:
         linhas.append("Ninguém consumiu no ciclo.")
-    return "\n".join(linhas)
+    return "\n".join(linhas + [p["aviso"]] * bool(p.get("aviso")))
 
 
 def descontar_folha(api: Aliv, r: dict, confirmar: bool, whatsapp: bool) -> int:
@@ -335,6 +363,18 @@ def main() -> int:
     except (AlivError, OSError) as e:
         print(f"ERRO ALIV: {e}", file=sys.stderr)
         return 1
+    aviso = ""
+    us, ps = os.environ.get("ALIV_USER_SUSHI"), os.environ.get("ALIV_PASS_SUSHI")
+    if us and ps:
+        try:
+            r = juntar(r, calcular(Aliv(us, ps), hoje))
+        except (AlivError, OSError) as e:
+            aviso = f"⚠️ Sushi não entrou na conta (ALIV do Sushi falhou: {str(e)[:80]})."
+    else:
+        aviso = "⚠️ Sushi não entrou na conta (faltam ALIV_USER_SUSHI/ALIV_PASS_SUSHI)."
+    if aviso:
+        print(aviso, file=sys.stderr)
+    r["aviso"] = aviso
 
     print(f"Ciclo {r['ini']:%d/%m} a {r['fim']:%d/%m} — {len(r['todos'])} funcionários")
     for t in r["todos"]:

@@ -46,10 +46,12 @@ O Emerson conectou no ALIV um segundo WhatsApp da loja 150, **só para relatóri
 Palavras do Emerson: "Todo e qualquer relatório de agora em diante vai sair pelo número novo. Não vai ser mais pelo ALIV, então vai ser pela Evolution, que é para poder a gente ter o controle."
 - **Toda Rotina, atual ou futura, que mande relatório por WhatsApp usa `monitor.Aliv.enviar_whatsapp`** (texto, PDF ou imagem). Não criar envio por outro caminho (nada de `/admin/api/chat/send` direto).
 - O envio sai pela Evolution própria: `https://whatsapp.tilipizzaria.com.br`, instância `TiliGerencial` (número final 3203), configurada no bloco `evolution` de `monitor/whatsapp_canal.json`.
+- **Nada por e-mail (Emerson, 06/12/2026):** relatórios, alertas e avisos de erro saem só pelo WhatsApp, pelo 3203. Nenhuma Rotina manda e-mail de reserva. Se o script falhar (erro no ALIV), a Rotina avisa o Emerson pelo WhatsApp com `Aliv('-','-').enviar_whatsapp(...)`; se o próprio WhatsApp falhar, a Rotina só registra a falha no resultado dela. As 9 Rotinas que tinham e-mail de reserva (monitor, motoboys, diaristas, prestadores, consumo, NFC-e das 02:00 e das 23:50, atendimento da IA e fechamento semanal) foram ajustadas em 06/12.
 - **Sem volta para o ALIV:** se a Evolution não confirmar, o relatório não é enviado; a função levanta erro e a Rotina registra a falha. Conferir os registros da Rotina quando "algo não chegou".
 - A chave vai no header `apikey` e fica só no ambiente Contapecas (segredo de rede do host ou `EVOLUTION_API_KEY`); nunca no código, log ou commit.
 - `ativo: false` no bloco `evolution` (volta ao caminho antigo do ALIV) só com ordem do Emerson.
-- Teste de 05/12: texto e PDF chegaram ao Emerson pelo 3203. A conexão "Suporte gerencial" do ALIV da Pizzaria só é removida depois de um envio real de Rotina confirmado. A leitura de mensagens (grupo Tili Despesas, comprovantes) continua pelo ALIV.
+- Teste de 05/12: texto e PDF chegaram ao Emerson pelo 3203. Em 06/12 as Rotinas de consumo, NFC-e e diaristas saíram por ele, e o Emerson confirmou o recebimento.
+- **06/12/2026: a conexão "Suporte gerencial" (3203) foi removida do ALIV da Pizzaria** a pedido do Emerson, para sair do chat dos atendentes. No ALIV ficaram só a API oficial (Meta) e o número principal. O 3203 continua conectado na Evolution própria (`TiliGerencial`). O bloco antigo de `whatsapp_canal.json` ficou com `ativo: false`. A leitura de mensagens (grupo Tili Despesas, comprovantes) continua pelo ALIV, pelo número principal.
 
 ## Regras de segurança
 - ALIV: **só leitura**, exceto o que o script já faz.

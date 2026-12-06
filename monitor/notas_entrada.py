@@ -14,8 +14,8 @@ Para a Tili Pizzaria e a Tili Sushi, lê a fila "Notas pendentes" do ALIV
      - boletos/duplicatas: uma conta a pagar por parcela, na data de vencimento;
        parcela já vencida entra como PAGA na data do vencimento (sem mexer em
        caixa/banco);
-     - Norsa sem data no boleto: vence 4 dias depois da nota (só para as notas
-       emitidas até NORSA_ATE; as novas vão para a lista para o Emerson dizer);
+     - Norsa sem data no boleto: vence 4 dias depois da nota para as emitidas até
+       NORSA_ATE (15/11/2026) e 11 dias depois para as novas (Emerson, 06/12/2026);
      - sem forma de pagamento (bonificação, troca, pago na entrega): entra no
        estoque com o custo real e a conta fica PAGA na data da nota, sem mexer em
        caixa/banco (o ALIV sempre cria a conta);
@@ -49,6 +49,7 @@ BOLETO = "Boleto via DDA"
 FORMA_TPAG = {"01": "Dinheiro", "03": "Cartão Crédito", "04": "Cartão Débito", "17": "Pix"}
 NORSA_DIAS = 4
 NORSA_ATE = date(2026, 11, 15)   # notas da Norsa sem data de boleto emitidas até aqui: +4 dias
+NORSA_DIAS_NOVO = 11             # depois disso: 11 dias de prazo (Emerson, 06/12/2026)
 FATOR_OK = {"memorizado", "preco"}  # "conferir" = o ALIV não tem certeza do fator → Emerson confere
 DEPARA = Path(__file__).resolve().parent / "notas_entrada" / "depara.json"
 
@@ -129,8 +130,9 @@ def pagamento(xml: ET.Element | None, fornecedor: str, emissao: date, total: flo
             return "conferir", None, f"boletos somam {brl(soma)} e a nota {brl(total)}"
         return "parcelas", sorted(dups), None
     if "15" in tpags or "14" in tpags:     # boleto sem data no XML
-        if "NORSA" in fornecedor.upper() and emissao <= NORSA_ATE:
-            return "parcelas", [(emissao + timedelta(days=NORSA_DIAS), total)], None
+        if "NORSA" in fornecedor.upper():
+            dias = NORSA_DIAS if emissao <= NORSA_ATE else NORSA_DIAS_NOVO
+            return "parcelas", [(emissao + timedelta(days=dias), total)], None
         return "conferir", None, "boleto sem data de vencimento na nota"
     forma = next((FORMA_TPAG[t] for t in tpags if t in FORMA_TPAG), None)
     if forma:

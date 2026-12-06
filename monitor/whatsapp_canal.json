@@ -1,6 +1,6 @@
 {
- "_leia": "Número exclusivo dos relatórios e da leitura de mensagens (Emerson, 16/11/2026). Instância Evolution extra da loja 150 no ALIV ('Suporte gerencial'). ativo=false volta tudo para o número da Pizzaria.",
- "ativo": true,
+ "_leia": "Conexão antiga do 3203 dentro do ALIV ('Suporte gerencial'): REMOVIDA do ALIV em 06/12/2026 a pedido do Emerson. ativo=false para o caminho antigo não procurar um canal que não existe mais. Os relatórios saem só pelo bloco 'evolution' abaixo.",
+ "ativo": false,
  "loja": 150,
  "nome": "Suporte gerencial",
  "instancia": "aliv_extra_150_dc8cd814",

@@ -49,7 +49,8 @@ Palavras do Emerson: "Todo e qualquer relatório de agora em diante vai sair pel
 - **Sem volta para o ALIV:** se a Evolution não confirmar, o relatório não é enviado; a função levanta erro e a Rotina registra a falha. Conferir os registros da Rotina quando "algo não chegou".
 - A chave vai no header `apikey` e fica só no ambiente Contapecas (segredo de rede do host ou `EVOLUTION_API_KEY`); nunca no código, log ou commit.
 - `ativo: false` no bloco `evolution` (volta ao caminho antigo do ALIV) só com ordem do Emerson.
-- Teste de 05/12: texto e PDF chegaram ao Emerson pelo 3203. A conexão "Suporte gerencial" do ALIV da Pizzaria só é removida depois de um envio real de Rotina confirmado. A leitura de mensagens (grupo Tili Despesas, comprovantes) continua pelo ALIV.
+- Teste de 05/12: texto e PDF chegaram ao Emerson pelo 3203. Em 06/12 as Rotinas de consumo, NFC-e e diaristas saíram por ele, e o Emerson confirmou o recebimento.
+- **06/12/2026: a conexão "Suporte gerencial" (3203) foi removida do ALIV da Pizzaria** a pedido do Emerson, para sair do chat dos atendentes. No ALIV ficaram só a API oficial (Meta) e o número principal. O 3203 continua conectado na Evolution própria (`TiliGerencial`). O bloco antigo de `whatsapp_canal.json` ficou com `ativo: false`. A leitura de mensagens (grupo Tili Despesas, comprovantes) continua pelo ALIV, pelo número principal.
 
 ## Regras de segurança
 - ALIV: **só leitura**, exceto o que o script já faz.

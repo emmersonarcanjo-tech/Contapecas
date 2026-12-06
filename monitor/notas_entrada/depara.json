@@ -69,6 +69,21 @@
    "despesa": true,
    "categoria": 200,
    "obs": "manutenção"
+  },
+  "OVO BRANCO MEDIO 360 UN C/ 12BJ": {
+   "id": 6547,
+   "fator": 360,
+   "obs": "caixa de 360 ovos → insumo OVO (unidade); fechamento de estoque 30/11"
+  },
+  "FARINHA PIZZA DONA BENTA PROF. 5KG 5X5KG QTD": {
+   "id": 5887,
+   "fator": 5000,
+   "obs": "nota da Conquista vem em sacos de 5 kg (SC); insumo em gramas"
+  },
+  "SALMAO PREMIUM FRESCO EVISC 16-18 LB ISP": {
+   "id": 6751,
+   "fator": 1,
+   "obs": "mesmo salmão da Prime, outro calibre; entra no insumo do salmão 12-14"
   }
  },
  "Sushi": {
@@ -132,6 +147,11 @@
    "despesa": true,
    "categoria": 204,
    "obs": "higiene"
+  },
+  "SALMAO PREMIUM FRESCO EVISC": {
+   "id": 23889,
+   "fator": 1,
+   "obs": "Emerson, 06/12/2026: um cadastro só de salmão no Sushi — toda compra de salmão fresco da Prime entra em 'Salmão Premium Fresco' (o das fichas)"
   }
  }
 }

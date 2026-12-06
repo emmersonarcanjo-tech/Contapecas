@@ -28,7 +28,7 @@ Uso:
   python3 monitor/fechamento_semanal.py --whatsapp            # envia para WHATSAPP_EMERSON
 
 Códigos de saída: 0 ok · 1 erro no ALIV · 2 faltam ALIV_USER/ALIV_PASS ·
-3 relatório ok, mas o WhatsApp não aceitou (a Rotina manda por e-mail).
+3 relatório ok, mas o WhatsApp não aceitou (a Rotina só registra a falha; nada vai por e-mail).
 """
 
 from __future__ import annotations

@@ -884,7 +884,7 @@ def main() -> int:
     ap.add_argument("--sem-painel", action="store_true", help="não gera nem envia o painel em PNG")
     ap.add_argument("--whatsapp", action="store_true",
                     help="envia o relatório pelo WhatsApp da loja para WHATSAPP_EMERSON "
-                         "(sai com código 3 se não enviar, para a Rotina usar o e-mail)")
+                         "(sai com código 3 se não enviar; a Rotina só registra a falha)")
     args = ap.parse_args()
 
     user, pwd = os.environ.get("ALIV_USER"), os.environ.get("ALIV_PASS")

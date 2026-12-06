@@ -1,0 +1,297 @@
+#!/usr/bin/env python3
+"""Lista de compras da semana — Tili Pizzaria e Tili Sushi (só leitura no ALIV).
+
+Pedido do Emerson (06/12/2026): toda segunda, montar o estoque mínimo da semana pelo que girou
+nas últimas semanas e mandar, em PDF, a lista do que pedir, para ele e para o Josué.
+
+Como calcula, por loja:
+  • Giro semanal de cada insumo = média das últimas 4 semanas de saída por venda e por consumo
+    (tela "consumo por período" do ALIV). Ajuste de balanço e perda NÃO entram.
+  • Estoque mínimo da semana = giro semanal × 1,30 (30% de margem de segurança).
+  • Pedir = mínimo − estoque atual, arredondado para cima na unidade do cadastro.
+    Estoque negativo no ALIV conta como zero e o item sai marcado "conferir".
+  • Fornecedor = o do último lote que entrou por nota. Valor = quantidade × custo atual do cadastro.
+  • Ficam fora: preparos (receitas), insumos pausados e insumos sem saída (ou quase) nas 4 semanas.
+
+Uso:
+  python3 monitor/lista_compras_semanal.py                       # calcula e mostra, NÃO envia
+  python3 monitor/lista_compras_semanal.py --pdf lista.pdf       # também salva o PDF
+  python3 monitor/lista_compras_semanal.py --whatsapp            # envia o PDF para EMERSON e JOSUE
+  python3 monitor/lista_compras_semanal.py --whatsapp --so-emerson
+
+Códigos de saída: 0 ok · 1 erro no ALIV · 2 faltam variáveis · 3 lista ok, mas nada enviado.
+O envio sai só por monitor.Aliv.enviar_whatsapp (Evolution da Tili). Não grava nada no ALIV.
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import math
+import os
+import re
+import sys
+import tempfile
+from dataclasses import dataclass
+from datetime import datetime, timedelta
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from monitor import Aliv, AlivError, TZ  # noqa: E402
+
+LOJAS = {"Pizzaria": ("ALIV_USER", "ALIV_PASS"), "Sushi": ("ALIV_USER_SUSHI", "ALIV_PASS_SUSHI")}
+SEMANAS = 4                    # semanas de histórico para o giro
+MARGEM = 0.30                  # margem de segurança sobre o giro semanal
+GIRO_MIN = 0.1                 # giro semanal abaixo disso (na unidade do cadastro) não entra
+SAIDAS = ("sales", "consumption")   # o que conta como giro (ajuste de balanço e perda ficam fora)
+DESTINOS = ("WHATSAPP_EMERSON", "WHATSAPP_JOSUE")
+VERMELHO, DOURADO, PRETO = "#C8102E", "#D4A017", "#1A1A1A"
+
+
+@dataclass
+class Item:
+    nome: str
+    categoria: str
+    unidade: str
+    giro: float                # média semanal
+    semanas: list[float]
+    minimo: float
+    estoque: float
+    pedir: float
+    custo: float
+    fornecedor: str = ""
+    conferir: str = ""
+
+    @property
+    def valor(self) -> float:
+        return self.pedir * self.custo
+
+
+def num(v) -> float:
+    try:
+        return float(v or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def arredonda(q: float, unidade: str) -> float:
+    """Para cima, na unidade do cadastro: peso e volume com 1 casa; o resto, inteiro."""
+    u = unidade.upper()
+    if u in ("G", "ML"):
+        return math.ceil(q / 100) * 100.0          # de 100 em 100 g/ml
+    if u in ("KG", "L", "LT"):
+        return math.ceil(q * 10 - 1e-9) / 10
+    return float(math.ceil(q - 1e-9))
+
+
+def qtd(q: float, unidade: str) -> str:
+    u = unidade.upper()
+    if u == "G":
+        q, unidade = q / 1000, "kg"
+    elif u == "ML":
+        q, unidade = q / 1000, "L"
+    txt = f"{q:,.1f}" if abs(q - round(q)) > 0.049 else f"{q:,.0f}"
+    return txt.replace(",", "X").replace(".", ",").replace("X", ".") + " " + unidade.lower()
+
+
+def brl(v: float) -> str:
+    return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def janelas(agora: datetime) -> list[tuple[datetime, datetime]]:
+    """As últimas SEMANAS semanas completas, terminando hoje às 04:00 (fim do último dia operacional)."""
+    fim = agora.replace(hour=4, minute=0, second=0, microsecond=0)
+    if fim > agora:
+        fim -= timedelta(days=1)
+    return [(fim - timedelta(weeks=i + 1), fim - timedelta(weeks=i)) for i in range(SEMANAS)]
+
+
+def coletar(api: Aliv, agora: datetime) -> list[Item]:
+    f = "%Y-%m-%dT%H:%M:%S"
+    semanas: list[dict] = []
+    for ini, fim in janelas(agora):
+        r = api.get("/admin/inventory/consumption-by-period", {"start_dt": ini.strftime(f), "end_dt": fim.strftime(f)})
+        if not isinstance(r, dict) or r.get("error"):
+            raise AlivError(f"consumo por período indisponível: {str(r)[:120]}")
+        semanas.append({str(k): sum(num((v or {}).get(c)) for c in SAIDAS)
+                        for k, v in (r.get("breakdown_by_ingredient_id") or {}).items()})
+    ing = (api.get("/admin/inventory/api/ingredients") or {}).get("ingredients") or []
+    forn = api.get("/admin/suppliers/list") or []
+    forn = {int(s["id"]): str(s.get("name") or "") for s in (forn if isinstance(forn, list) else forn.get("suppliers", []))}
+    out = []
+    for i in ing:
+        if i.get("is_recipe") or i.get("is_paused"):
+            continue
+        por_sem = [s.get(str(i["id"]), 0.0) for s in semanas]
+        giro = sum(por_sem) / SEMANAS
+        if giro < GIRO_MIN:                        # saída quase nula: não vale um pedido
+            continue
+        un = str(i.get("unit") or "")
+        estoque = num(i.get("current"))
+        minimo = giro * (1 + MARGEM)
+        falta = minimo - max(estoque, 0.0)
+        pedir = arredonda(falta, un) if falta > 0 else 0.0
+        out.append(Item(nome=str(i.get("display_name") or i.get("name") or "?"), categoria=str(i.get("category_name") or "Sem categoria"),
+                        unidade=un, giro=giro, semanas=por_sem, minimo=minimo, estoque=estoque, pedir=pedir,
+                        custo=num(i.get("cost")),
+                        conferir="estoque negativo no ALIV" if estoque < -0.001 else ""))
+        out[-1]._id = int(i["id"])                 # type: ignore[attr-defined]
+    for x in out:                                   # fornecedor: só de quem entra na lista
+        if x.pedir <= 0:
+            continue
+        try:
+            lotes = (api.get(f"/admin/inventory/ingredient/{x._id}/batches") or {}).get("batches") or []   # type: ignore[attr-defined]
+        except AlivError:
+            lotes = []
+        com = [b for b in lotes if b.get("supplier_id")]
+        if com:
+            x.fornecedor = forn.get(int(max(com, key=lambda b: int(b.get("id") or 0))["supplier_id"]), "")
+    return sorted(out, key=lambda x: (x.categoria.lower(), x.nome.lower()))
+
+
+# ---------------------------------------------------------------- texto e PDF
+def resumo(lojas: dict[str, list[Item]], agora: datetime) -> str:
+    L = [f"🛒 *Tili — Lista de compras da semana* ({agora:%d/%m})"]
+    for nome, itens in lojas.items():
+        ped = [x for x in itens if x.pedir > 0]
+        L.append(f"{nome}: {len(ped)} itens para pedir, ~{brl(sum(x.valor for x in ped))} "
+                 f"({len(itens)} insumos com giro)")
+    L.append(f"Mínimo = giro médio das últimas {SEMANAS} semanas + {MARGEM:.0%} de margem. Detalhe no PDF.")
+    return "\n".join(L)
+
+
+CSS = f"""
+@page {{ size: A4; margin: 0 }} * {{ box-sizing: border-box }}
+body {{ font-family: "Liberation Sans", Arial, Helvetica, sans-serif; color: {PRETO}; margin: 0; font-size: 10pt }}
+.pg {{ padding: 12mm 11mm 14mm; page-break-after: always; position: relative; min-height: 297mm }}
+.topo {{ display: flex; align-items: center; gap: 4mm; border-bottom: 2.5px solid {VERMELHO}; padding-bottom: 3mm; margin-bottom: 4mm }}
+.topo img {{ height: 15mm }} .topo .nome {{ color: {VERMELHO}; font-weight: bold; font-size: 17pt; line-height: 1.05 }}
+.topo .sub {{ font-size: 9.5pt; color: #444 }} .topo .dir {{ margin-left: auto; text-align: right; font-size: 9pt; color: #444; line-height: 2 }}
+.tag {{ background: {PRETO}; color: {DOURADO}; padding: 1.2mm 3mm; border-radius: 1.5mm; font-size: 9pt; font-weight: bold; letter-spacing: .4px }}
+.cards {{ display: flex; gap: 3mm; margin-bottom: 4mm }}
+.c {{ flex: 1; border: 1px solid #ddd; border-left: 2mm solid {DOURADO}; border-radius: 2mm; padding: 2.5mm 3mm; background: #fafafa }}
+.c .v {{ font-size: 16pt; font-weight: bold }} .c .l {{ font-size: 8.5pt; color: #555 }}
+h2 {{ font-size: 11pt; color: {VERMELHO}; margin: 4mm 0 1.5mm }}
+table {{ width: 100%; border-collapse: collapse; font-size: 9.2pt }}
+th {{ background: {PRETO}; color: #fff; text-align: left; padding: 1.6mm 2mm; font-size: 8.4pt }}
+td {{ padding: 1.5mm 2mm; border-bottom: 1px solid #e3e3e3; vertical-align: top }}
+td.n, th.n {{ text-align: right; white-space: nowrap }} td.p {{ font-weight: bold; background: #fff4d6 }}
+tr.cat td {{ background: #f0f0f0; font-weight: bold; color: #333; font-size: 8.6pt }}
+.obs {{ font-size: 8.6pt; color: #555; margin-top: 3mm; line-height: 1.35 }} .al {{ color: {VERMELHO}; font-weight: bold }}
+.rod {{ position: absolute; left: 0; right: 0; bottom: 0; background: {PRETO}; color: #fff; font-size: 8pt; padding: 2mm 11mm; border-top: 1mm solid {VERMELHO} }}
+.rod b {{ color: {DOURADO} }}
+"""
+
+
+def _logo() -> str:
+    try:
+        from diaristas import _logo_src
+        return _logo_src()
+    except Exception:
+        return ""
+
+
+def html_lista(lojas: dict[str, list[Item]], agora: datetime) -> str:
+    e, logo, pgs = html.escape, _logo(), []
+    for nome, itens in lojas.items():
+        ped = [x for x in itens if x.pedir > 0]
+        conf = [x for x in itens if x.conferir]
+        linhas, cat = [], None
+        for x in ped:
+            if x.categoria != cat:
+                cat = x.categoria
+                linhas.append(f'<tr class="cat"><td colspan="7">{e(cat)}</td></tr>')
+            linhas.append(
+                f"<tr><td>{e(x.nome[:52])}{' <span class=al>⚠</span>' if x.conferir else ''}</td>"
+                f'<td class="n">{qtd(x.giro, x.unidade)}</td><td class="n">{qtd(x.minimo, x.unidade)}</td>'
+                f'<td class="n">{qtd(x.estoque, x.unidade)}</td><td class="n p">{qtd(x.pedir, x.unidade)}</td>'
+                f"<td>{e(x.fornecedor[:26]) or '—'}</td><td class=\"n\">{brl(x.valor)}</td></tr>")
+        tabela = ("<table><tr><th>Item</th><th class=n>Giro/semana</th><th class=n>Mínimo</th><th class=n>Estoque</th>"
+                  "<th class=n>PEDIR</th><th>Fornecedor (última nota)</th><th class=n>Valor</th></tr>"
+                  + "".join(linhas) + "</table>") if ped else "<p>Nada para pedir: o estoque cobre o mínimo da semana.</p>"
+        obs = (f"Giro = média das últimas {SEMANAS} semanas de saída por venda e consumo (ajuste de balanço e perda não entram). "
+               f"Mínimo = giro × {1 + MARGEM:.2f} ({MARGEM:.0%} de margem). Pedir = mínimo − estoque, arredondado para cima. "
+               "Valor = quantidade × custo atual do cadastro. Só entram insumos com ficha técnica e saída no período.")
+        if conf:
+            obs += (f' <span class="al">⚠ {len(conf)} item(ns) com estoque negativo no ALIV</span> '
+                    "(contados como zero): " + e(", ".join(x.nome[:30] for x in conf[:12])) + ("…" if len(conf) > 12 else "") + ".")
+        pgs.append(f"""<div class="pg"><div class="topo">{f'<img src="{logo}">' if logo else ''}
+<div><div class="nome">Tili {e(nome)}</div><div class="sub">Lista de compras da semana</div></div>
+<div class="dir"><span class="tag">SEMANA DE {agora:%d/%m/%Y}</span><br>gerado em {agora:%d/%m %H:%M}</div></div>
+<div class="cards"><div class="c"><div class="v">{len(ped)}</div><div class="l">itens para pedir</div></div>
+<div class="c"><div class="v">{brl(sum(x.valor for x in ped))}</div><div class="l">valor estimado do pedido</div></div>
+<div class="c"><div class="v">{len(itens)}</div><div class="l">insumos com giro nas {SEMANAS} semanas</div></div></div>
+<h2>O que pedir</h2>{tabela}<div class="obs">{obs}</div>
+<div class="rod"><b>Tili</b> · lista de compras · {e(nome)} · {agora:%d/%m/%Y}</div></div>""")
+    return f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Lista de compras {agora:%d-%m-%Y}</title><style>{CSS}</style></head><body>{"".join(pgs)}</body></html>'
+
+
+def gerar_pdf(lojas: dict[str, list[Item]], agora: datetime, destino: Path) -> Path:
+    from diaristas import html_para_pdf
+    return html_para_pdf(html_lista(lojas, agora), destino)
+
+
+# ---------------------------------------------------------------- main
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Lista de compras da semana (ALIV, só leitura)")
+    ap.add_argument("--pdf", metavar="ARQ.pdf", help="salva o PDF neste arquivo")
+    ap.add_argument("--whatsapp", action="store_true", help="envia o PDF para WHATSAPP_EMERSON e WHATSAPP_JOSUE")
+    ap.add_argument("--so-emerson", action="store_true", help="com --whatsapp: envia só para o Emerson (teste)")
+    ap.add_argument("--loja", choices=list(LOJAS), help="só uma loja")
+    a = ap.parse_args()
+
+    agora = datetime.now(TZ)
+    lojas: dict[str, list[Item]] = {}
+    envio = None
+    for nome in ([a.loja] if a.loja else list(LOJAS)):
+        u, p = LOJAS[nome]
+        if not os.environ.get(u) or not os.environ.get(p):
+            print(f"ERRO: defina {u} e {p} nas variáveis de ambiente.", file=sys.stderr)
+            return 2
+        try:
+            api = Aliv(os.environ[u], os.environ[p])
+            api.login()
+            lojas[nome] = coletar(api, agora)
+            envio = envio or api
+        except (AlivError, OSError) as e:
+            print(f"Tili — Lista de compras {agora:%d/%m} — ERRO no ALIV ({nome})\n\n{e}")
+            return 1
+
+    texto = resumo(lojas, agora)
+    print(texto)
+    for nome, itens in lojas.items():
+        print(f"\n== {nome}", file=sys.stderr)
+        for x in itens:
+            if x.pedir > 0:
+                print(f"  {x.nome[:40]:40} giro {qtd(x.giro, x.unidade):>10} · mín {qtd(x.minimo, x.unidade):>10} · "
+                      f"estoque {qtd(x.estoque, x.unidade):>10} · PEDIR {qtd(x.pedir, x.unidade):>10} · "
+                      f"{brl(x.valor):>12} · {x.fornecedor[:24]}{' ⚠ ' + x.conferir if x.conferir else ''}", file=sys.stderr)
+
+    pdf = None
+    if a.pdf or a.whatsapp:
+        destino = Path(a.pdf) if a.pdf else Path(tempfile.mkdtemp()) / f"Lista_compras_{agora:%Y-%m-%d}.pdf"
+        try:
+            pdf = gerar_pdf(lojas, agora, destino)
+            print(f"PDF: {pdf}", file=sys.stderr)
+        except Exception as e:
+            print(f"PDF: não gerado — {e}", file=sys.stderr)
+    if not a.whatsapp:
+        print("\nWHATSAPP: não enviado (sem --whatsapp).", file=sys.stderr)
+        return 0
+    enviados = 0
+    for var in (DESTINOS[:1] if a.so_emerson else DESTINOS):
+        fone = re.sub(r"\D", "", os.environ.get(var, ""))
+        if not fone:
+            print(f"WHATSAPP: {var} não definida — pulado.", file=sys.stderr)
+            continue
+        try:
+            envio.enviar_whatsapp(fone, texto, arquivo=pdf) if pdf else envio.enviar_whatsapp(fone, texto)
+            enviados += 1
+            print(f"WHATSAPP: enviado para {var}.", file=sys.stderr)
+        except (AlivError, OSError) as e:
+            print(f"WHATSAPP: {var} falhou — {e}", file=sys.stderr)
+    return 0 if enviados else 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())

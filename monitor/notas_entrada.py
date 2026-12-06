@@ -34,6 +34,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 import urllib.request
 import zipfile
 import xml.etree.ElementTree as ET
@@ -213,6 +214,59 @@ def pagar_vencidas(L: Loja, chave: str, vencidas: list[date]) -> str:
     return f" · {ok}/{len(vencidas)} vencida(s) baixada(s) como paga(s)"
 
 
+CUSTO_FORA = 3.0     # custo novo fora de 1/3 a 3× o do cadastro = provável unidade/fator errado: não grava, avisa
+
+
+def custos_da_nota(itens: list[dict]) -> dict[int, float]:
+    """Custo unitário de cada insumo na nota, na unidade do cadastro: valor do item ÷ (quantidade × fator).
+    Só itens que entram no estoque (despesa e bonificação ficam fora). Mesmo insumo em dois itens = média."""
+    soma: dict[int, list[float]] = {}
+    for i in itens:
+        if not i.get("mapped_id") or i.get("skip_stock") or i.get("is_bonus"):
+            continue
+        qtd = float(i.get("qty") or 0) * float(i.get("conversion_factor") or 1)
+        if qtd <= 0 or float(i.get("cost") or 0) <= 0:
+            continue
+        v = soma.setdefault(int(i["mapped_id"]), [0.0, 0.0])
+        v[0] += float(i["cost"])
+        v[1] += qtd
+    return {k: round(v / q, 6) for k, (v, q) in soma.items()}
+
+
+def custo_pela_nota(L: Loja, itens: list[dict], tag: str, conferir: list[str]) -> str:
+    """Regra do Emerson (06/12/2026): o custo do insumo no ALIV é o da ÚLTIMA nota. O ALIV, sozinho, usa a
+    média dos lotes em estoque; por isso, depois de lançar, grava o custo unitário desta nota em cada insumo.
+    Custo muito fora do cadastro (provável unidade errada) não é gravado: vai para a lista de conferir."""
+    novos = custos_da_nota(itens)
+    if not novos:
+        return ""
+    try:
+        ing = {int(i["id"]): i for i in (L.api.get("/admin/inventory/api/ingredients") or {}).get("ingredients") or []}
+    except AlivError:
+        return " · custo não atualizado (ALIV não respondeu)"
+    ok = 0
+    for iid, novo in novos.items():
+        atual = float((ing.get(iid) or {}).get("cost") or 0)
+        nome = str((ing.get(iid) or {}).get("name") or iid)[:40]
+        if atual > 0 and not (1 / CUSTO_FORA <= novo / atual <= CUSTO_FORA):
+            conferir.append(f"{tag}: custo de {nome} na nota ({brl(novo)}) muito diferente do cadastro "
+                            f"({brl(atual)}) — não alterei; conferir a unidade")
+            continue
+        if atual > 0 and abs(novo - atual) < 0.005:
+            ok += 1
+            continue
+        body = urllib.parse.urlencode({"ing_id": str(iid), "field": "cost", "value": str(novo)}).encode()
+        req = urllib.request.Request(BASE_URL + "/admin/inventory/ingredient/quick-update", data=body, method="POST",
+                                     headers={"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+                                              "Accept": "application/json"})
+        st, d = L.api._send(req)
+        if st == 200 and not (isinstance(d, dict) and d.get("success") is False):
+            ok += 1
+        else:
+            conferir.append(f"{tag}: não consegui gravar o custo de {nome} ({brl(novo)})")
+    return f" · custo de {ok}/{len(novos)} insumo(s) pela nota"
+
+
 def processar(L: Loja, hoje: date, confirmar: bool, so: set[int]) -> dict:
     pend = L.api.get("/admin/inventory/invoices/pending") or []
     if so:
@@ -281,6 +335,7 @@ def processar(L: Loja, hoje: date, confirmar: bool, so: set[int]) -> dict:
             res["erros"].append(f"{tag}: HTTP {st} {str(msg)[:180]}")
             continue
         linha += pagar_vencidas(L, nota.get("invoice_key") or "", vencidas)
+        linha += custo_pela_nota(L, itens, tag, res["conferir"])
         res["lancadas"].append(linha)
     return res
 

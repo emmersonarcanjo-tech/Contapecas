@@ -16,6 +16,10 @@ Como calcula, por loja:
     pelo número dos relatórios (Evolution) e mostra no PDF o que foi pedido nos últimos 7 dias, como foi
     escrito. O número entrou no grupo em 06/12/2026 e só guarda o que chegou depois disso; por isso
     ainda não há padrão (item × frequência × quantidade) — isso entra quando houver histórico.
+  • Conferência com as notas: mostra, por loja, o que chegou em nota de fornecedor (SEFAZ) nos últimos
+    7 dias — item, quantidade, fornecedor e em quantas notas. Fica ao lado dos pedidos do grupo para
+    conferir pedido × chegada. O cruzamento automático item a item (pedido e não chegou / chegou sem
+    pedido) depende do histórico do grupo e ainda não é feito.
 
 Uso:
   python3 monitor/lista_compras_semanal.py                       # calcula e mostra, NÃO envia
@@ -198,6 +202,31 @@ def solicitacoes(api: Aliv, agora: datetime) -> dict:
     return out
 
 
+def chegadas(api: Aliv, agora: datetime) -> list[tuple[str, str, float, str, int]] | None:
+    """O que chegou em nota de fornecedor nos últimos DIAS_GRUPO dias: (item, unidade, quantidade,
+    fornecedor, nº de notas). Só compra de verdade (notas de remessa, débito etc. ficam fora)."""
+    import types
+    import notas_entrada as ne
+    try:
+        xmls = ne.Loja.xmls(types.SimpleNamespace(api=api), (agora - timedelta(days=DIAS_GRUPO)).date(), agora.date())
+    except Exception as e:
+        print(f"aviso: notas da semana indisponíveis: {e}", file=sys.stderr)
+        return None
+    ns, soma = ne.NS, {}
+    for x in xmls.values():
+        if x.findtext(f".//{ns}finNFe") not in (None, "1") or x.findtext(f".//{ns}tpNF") == "0":
+            continue
+        forn = str(x.findtext(f".//{ns}emit/{ns}xNome") or "?")
+        for det in x.iter(f"{ns}det"):
+            pr = det.find(f"{ns}prod")
+            if pr is None or not str(pr.findtext(f"{ns}CFOP") or "").startswith(("51", "61", "54", "64")):
+                continue                              # só venda (compra para a loja)
+            k = (str(pr.findtext(f"{ns}xProd") or "?").strip(), str(pr.findtext(f"{ns}uCom") or "").strip(), forn)
+            q, n = soma.get(k, (0.0, 0))
+            soma[k] = (q + num(pr.findtext(f"{ns}qCom")), n + 1)
+    return sorted(((k[0], k[1], q, k[2], n) for k, (q, n) in soma.items()), key=lambda t: (t[3].lower(), t[0].lower()))
+
+
 # ---------------------------------------------------------------- texto e PDF
 def resumo(lojas: dict[str, list[Item]], agora: datetime, sol: dict | None = None) -> str:
     L = [f"🛒 *Tili — Lista de compras da semana* ({agora:%d/%m})"]
@@ -243,7 +272,8 @@ def _logo() -> str:
         return ""
 
 
-def html_lista(lojas: dict[str, list[Item]], agora: datetime, sol: dict | None = None) -> str:
+def html_lista(lojas: dict[str, list[Item]], agora: datetime, sol: dict | None = None,
+               notas: dict | None = None) -> str:
     e, logo, pgs = html.escape, _logo(), []
     for nome, itens in lojas.items():
         ped = [x for x in itens if x.pedir > 0]
@@ -297,12 +327,33 @@ def html_lista(lojas: dict[str, list[Item]], agora: datetime, sol: dict | None =
 <div class="dir"><span class="tag">SEMANA DE {agora:%d/%m/%Y}</span></div></div>
 <h2>O que a equipe pediu no grupo</h2>{corpo}
 <div class="rod"><b>Tili</b> · lista de compras · pedidos da equipe · {agora:%d/%m/%Y}</div></div>""")
+    for nome, ch in (notas or {}).items():
+        if ch is None:
+            corpo = "<p>Não deu para ler as notas desta semana no ALIV.</p>"
+        elif not ch:
+            corpo = f"<p>Nenhuma nota de compra emitida para esta loja nos últimos {DIAS_GRUPO} dias.</p>"
+        else:
+            linhas, f_ant = [], None
+            for item, un, q, forn, n in ch:
+                if forn != f_ant:
+                    f_ant = forn
+                    linhas.append(f'<tr class="cat"><td colspan="3">{e(forn[:60])}</td></tr>')
+                linhas.append(f'<tr><td>{e(item[:70])}</td><td class="n">{qtd(q, un)}</td><td class="n">{n}</td></tr>')
+            corpo = ("<table><tr><th>Item (como veio na nota)</th><th class=n>Quantidade</th><th class=n>Notas</th></tr>"
+                     + "".join(linhas) + "</table>")
+        pgs.append(f"""<div class="pg"><div class="topo">{f'<img src="{logo}">' if logo else ''}
+<div><div class="nome">Tili {e(nome)}</div><div class="sub">O que chegou em nota · últimos {DIAS_GRUPO} dias</div></div>
+<div class="dir"><span class="tag">CONFERÊNCIA</span></div></div>
+<h2>Chegou em nota de fornecedor</h2>{corpo}
+<div class="obs">Use junto com a página “Pedidos da equipe”: o que foi pedido e não aparece aqui não chegou; o que aparece aqui e não foi pedido chegou sem pedido. Esse cruzamento ainda é visual: o automático depende do histórico do grupo.</div>
+<div class="rod"><b>Tili</b> · lista de compras · conferência com as notas · {e(nome)} · {agora:%d/%m/%Y}</div></div>""")
     return f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Lista de compras {agora:%d-%m-%Y}</title><style>{CSS}</style></head><body>{"".join(pgs)}</body></html>'
 
 
-def gerar_pdf(lojas: dict[str, list[Item]], agora: datetime, destino: Path, sol: dict | None = None) -> Path:
+def gerar_pdf(lojas: dict[str, list[Item]], agora: datetime, destino: Path, sol: dict | None = None,
+              notas: dict | None = None) -> Path:
     from diaristas import html_para_pdf
-    return html_para_pdf(html_lista(lojas, agora, sol), destino)
+    return html_para_pdf(html_lista(lojas, agora, sol, notas), destino)
 
 
 # ---------------------------------------------------------------- main
@@ -316,6 +367,7 @@ def main() -> int:
 
     agora = datetime.now(TZ)
     lojas: dict[str, list[Item]] = {}
+    notas: dict = {}
     envio = None
     for nome in ([a.loja] if a.loja else list(LOJAS)):
         u, p = LOJAS[nome]
@@ -326,6 +378,7 @@ def main() -> int:
             api = Aliv(os.environ[u], os.environ[p])
             api.login()
             lojas[nome] = coletar(api, agora)
+            notas[nome] = chegadas(api, agora)
             envio = envio or api
         except (AlivError, OSError) as e:
             print(f"Tili — Lista de compras {agora:%d/%m} — ERRO no ALIV ({nome})\n\n{e}")
@@ -346,7 +399,7 @@ def main() -> int:
     if a.pdf or a.whatsapp:
         destino = Path(a.pdf) if a.pdf else Path(tempfile.mkdtemp()) / f"Lista_compras_{agora:%Y-%m-%d}.pdf"
         try:
-            pdf = gerar_pdf(lojas, agora, destino, sol)
+            pdf = gerar_pdf(lojas, agora, destino, sol, notas)
             print(f"PDF: {pdf}", file=sys.stderr)
         except Exception as e:
             print(f"PDF: não gerado — {e}", file=sys.stderr)

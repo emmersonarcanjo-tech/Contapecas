@@ -147,6 +147,11 @@
    "despesa": true,
    "categoria": 204,
    "obs": "higiene"
+  },
+  "SALMAO PREMIUM FRESCO EVISC": {
+   "id": 23889,
+   "fator": 1,
+   "obs": "Emerson, 06/12/2026: um cadastro só de salmão no Sushi — toda compra de salmão fresco da Prime entra em 'Salmão Premium Fresco' (o das fichas)"
   }
  }
 }

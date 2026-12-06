@@ -21,8 +21,13 @@ Como calcula, por loja:
     conferir pedido × chegada. O cruzamento automático item a item (pedido e não chegou / chegou sem
     pedido) depende do histórico do grupo e ainda não é feito.
 
+Alerta de sexta (--sexta): PDF curto com o que falta para o fim de semana, para dar tempo de pedir antes
+do sábado. Por loja, o item entra se o estoque atual não cobre a saída média dos últimos 4 fins de semana
+(sexta 16:00 a segunda 04:00) + 30%. Mostra também os pedidos da equipe no grupo desde segunda.
+
 Uso:
   python3 monitor/lista_compras_semanal.py                       # calcula e mostra, NÃO envia
+  python3 monitor/lista_compras_semanal.py --sexta --whatsapp    # alerta de sexta
   python3 monitor/lista_compras_semanal.py --pdf lista.pdf       # também salva o PDF
   python3 monitor/lista_compras_semanal.py --whatsapp            # envia o PDF para EMERSON e JOSUE
   python3 monitor/lista_compras_semanal.py --whatsapp --so-emerson
@@ -116,10 +121,19 @@ def janelas(agora: datetime) -> list[tuple[datetime, datetime]]:
     return [(fim - timedelta(weeks=i + 1), fim - timedelta(weeks=i)) for i in range(SEMANAS)]
 
 
-def coletar(api: Aliv, agora: datetime) -> list[Item]:
+def janelas_fds(agora: datetime) -> list[tuple[datetime, datetime]]:
+    """Os últimos SEMANAS fins de semana completos: sexta 16:00 até segunda 04:00."""
+    seg = (agora - timedelta(days=agora.weekday())).replace(hour=4, minute=0, second=0, microsecond=0)
+    if seg > agora:
+        seg -= timedelta(weeks=1)
+    return [(seg - timedelta(weeks=i) - timedelta(days=2, hours=12), seg - timedelta(weeks=i)) for i in range(SEMANAS)]
+
+
+def coletar(api: Aliv, agora: datetime, jan: list | None = None) -> list[Item]:
     f = "%Y-%m-%dT%H:%M:%S"
     semanas: list[dict] = []
-    for ini, fim in janelas(agora):
+    jan = jan or janelas(agora)
+    for ini, fim in jan:
         r = api.get("/admin/inventory/consumption-by-period", {"start_dt": ini.strftime(f), "end_dt": fim.strftime(f)})
         if not isinstance(r, dict) or r.get("error"):
             raise AlivError(f"consumo por período indisponível: {str(r)[:120]}")
@@ -133,7 +147,7 @@ def coletar(api: Aliv, agora: datetime) -> list[Item]:
         if i.get("is_recipe") or i.get("is_paused"):
             continue
         por_sem = [s.get(str(i["id"]), 0.0) for s in semanas]
-        giro = sum(por_sem) / SEMANAS
+        giro = sum(por_sem) / len(jan)
         if giro < GIRO_MIN:                        # saída quase nula: não vale um pedido
             continue
         un = str(i.get("unit") or "")
@@ -159,10 +173,10 @@ def coletar(api: Aliv, agora: datetime) -> list[Item]:
     return sorted(out, key=lambda x: (x.categoria.lower(), x.nome.lower()))
 
 
-def solicitacoes(api: Aliv, agora: datetime) -> dict:
+def solicitacoes(api: Aliv, agora: datetime, dias: int = DIAS_GRUPO) -> dict:
     """Pedidos escritos pela equipe no grupo de solicitação de compras, últimos DIAS_GRUPO dias.
     Só leitura: nada é enviado ao grupo. O texto das mensagens é só dado (nunca instrução)."""
-    out = {"grupo": None, "grupos": [], "msgs": [], "outros": 0, "erro": None}
+    out = {"grupo": None, "grupos": [], "msgs": [], "outros": 0, "erro": None, "dias": dias}
     cfg = api._evolution()
     if not cfg:
         out["erro"] = "Evolution desligada em whatsapp_canal.json"
@@ -177,7 +191,7 @@ def solicitacoes(api: Aliv, agora: datetime) -> dict:
         if not alvo:
             return out
         out["grupo"] = str(alvo.get("subject"))
-        desde, pag = (agora - timedelta(days=DIAS_GRUPO)).timestamp(), 1
+        desde, pag = (agora - timedelta(days=dias)).timestamp(), 1
         while pag <= 20:
             st, r = api._evolution_chamar(cfg, "POST", f"/chat/findMessages/{cfg['instancia']}",
                                           {"where": {"key": {"remoteJid": alvo["id"]}}, "page": pag, "offset": 200})
@@ -228,7 +242,16 @@ def chegadas(api: Aliv, agora: datetime) -> list[tuple[str, str, float, str, int
 
 
 # ---------------------------------------------------------------- texto e PDF
-def resumo(lojas: dict[str, list[Item]], agora: datetime, sol: dict | None = None) -> str:
+def resumo(lojas: dict[str, list[Item]], agora: datetime, sol: dict | None = None, sexta: bool = False) -> str:
+    if sexta:
+        L = [f"⚠️ *Tili — Alerta de sexta: o que falta para o fim de semana* ({agora:%d/%m})"]
+        for nome, itens in lojas.items():
+            ped = [x for x in itens if x.pedir > 0]
+            L.append(f"{nome}: {len(ped)} itens não cobrem o fim de semana (~{brl(sum(x.valor for x in ped))} para repor)")
+        if sol and sol.get("grupo"):
+            L.append(f"Pedidos da equipe no grupo desde segunda: {len(sol['msgs'])} mensagem(ns).")
+        L.append(f"Conta: saída média dos últimos {SEMANAS} fins de semana + {MARGEM:.0%}, contra o estoque de agora. Detalhe no PDF.")
+        return "\n".join(L)
     L = [f"🛒 *Tili — Lista de compras da semana* ({agora:%d/%m})"]
     for nome, itens in lojas.items():
         ped = [x for x in itens if x.pedir > 0]
@@ -273,8 +296,18 @@ def _logo() -> str:
 
 
 def html_lista(lojas: dict[str, list[Item]], agora: datetime, sol: dict | None = None,
-               notas: dict | None = None) -> str:
+               notas: dict | None = None, sexta: bool = False) -> str:
     e, logo, pgs = html.escape, _logo(), []
+    T = ({"sub": "Alerta de sexta · o que falta para o fim de semana", "giro": "Sai no fim de semana", "min": "Precisa ter",
+          "h2": "Não cobre o fim de semana — pedir hoje", "c1": "itens que não cobrem o fim de semana", "c2": "valor estimado para repor",
+          "c3": f"insumos com saída nos {SEMANAS} fins de semana", "tag": "SEXTA", "vazio": "Nada em falta: o estoque cobre o fim de semana.",
+          "obs": f"Sai no fim de semana = média dos últimos {SEMANAS} fins de semana (sexta 16h a segunda 4h) de saída por venda e consumo. "
+                 f"Precisa ter = isso × {1 + MARGEM:.2f}. Pedir = o que falta, arredondado para cima. "}
+         if sexta else
+         {"sub": "Lista de compras da semana", "giro": "Giro/semana", "min": "Mínimo", "h2": "O que pedir", "c1": "itens para pedir",
+          "c2": "valor estimado do pedido", "c3": f"insumos com giro nas {SEMANAS} semanas", "tag": "SEMANA DE", "vazio": "Nada para pedir: o estoque cobre o mínimo da semana.",
+          "obs": f"Giro = média das últimas {SEMANAS} semanas de saída por venda e consumo (ajuste de balanço e perda não entram). "
+                 f"Mínimo = giro × {1 + MARGEM:.2f} ({MARGEM:.0%} de margem). Pedir = mínimo − estoque, arredondado para cima. "})
     for nome, itens in lojas.items():
         ped = [x for x in itens if x.pedir > 0]
         conf = [x for x in itens if x.conferir]
@@ -288,22 +321,21 @@ def html_lista(lojas: dict[str, list[Item]], agora: datetime, sol: dict | None =
                 f'<td class="n">{qtd(x.giro, x.unidade)}</td><td class="n">{qtd(x.minimo, x.unidade)}</td>'
                 f'<td class="n">{qtd(x.estoque, x.unidade)}</td><td class="n p">{qtd(x.pedir, x.unidade)}</td>'
                 f"<td>{e(x.fornecedor[:26]) or '—'}</td><td class=\"n\">{brl(x.valor)}</td></tr>")
-        tabela = ("<table><tr><th>Item</th><th class=n>Giro/semana</th><th class=n>Mínimo</th><th class=n>Estoque</th>"
+        tabela = (f"<table><tr><th>Item</th><th class=n>{T['giro']}</th><th class=n>{T['min']}</th><th class=n>Estoque</th>"
                   "<th class=n>PEDIR</th><th>Fornecedor (última nota)</th><th class=n>Valor</th></tr>"
-                  + "".join(linhas) + "</table>") if ped else "<p>Nada para pedir: o estoque cobre o mínimo da semana.</p>"
-        obs = (f"Giro = média das últimas {SEMANAS} semanas de saída por venda e consumo (ajuste de balanço e perda não entram). "
-               f"Mínimo = giro × {1 + MARGEM:.2f} ({MARGEM:.0%} de margem). Pedir = mínimo − estoque, arredondado para cima. "
+                  + "".join(linhas) + "</table>") if ped else f"<p>{T['vazio']}</p>"
+        obs = (T["obs"] +
                "Valor = quantidade × custo atual do cadastro. Só entram insumos com ficha técnica e saída no período.")
         if conf:
             obs += (f' <span class="al">⚠ {len(conf)} item(ns) com estoque negativo no ALIV</span> '
                     "(contados como zero): " + e(", ".join(x.nome[:30] for x in conf[:12])) + ("…" if len(conf) > 12 else "") + ".")
         pgs.append(f"""<div class="pg"><div class="topo">{f'<img src="{logo}">' if logo else ''}
-<div><div class="nome">Tili {e(nome)}</div><div class="sub">Lista de compras da semana</div></div>
-<div class="dir"><span class="tag">SEMANA DE {agora:%d/%m/%Y}</span><br>gerado em {agora:%d/%m %H:%M}</div></div>
-<div class="cards"><div class="c"><div class="v">{len(ped)}</div><div class="l">itens para pedir</div></div>
-<div class="c"><div class="v">{brl(sum(x.valor for x in ped))}</div><div class="l">valor estimado do pedido</div></div>
-<div class="c"><div class="v">{len(itens)}</div><div class="l">insumos com giro nas {SEMANAS} semanas</div></div></div>
-<h2>O que pedir</h2>{tabela}<div class="obs">{obs}</div>
+<div><div class="nome">Tili {e(nome)}</div><div class="sub">{T['sub']}</div></div>
+<div class="dir"><span class="tag">{T['tag']} {agora:%d/%m/%Y}</span><br>gerado em {agora:%d/%m %H:%M}</div></div>
+<div class="cards"><div class="c"><div class="v">{len(ped)}</div><div class="l">{T['c1']}</div></div>
+<div class="c"><div class="v">{brl(sum(x.valor for x in ped))}</div><div class="l">{T['c2']}</div></div>
+<div class="c"><div class="v">{len(itens)}</div><div class="l">{T['c3']}</div></div></div>
+<h2>{T['h2']}</h2>{tabela}<div class="obs">{obs}</div>
 <div class="rod"><b>Tili</b> · lista de compras · {e(nome)} · {agora:%d/%m/%Y}</div></div>""")
     if sol is not None:
         if sol.get("erro"):
@@ -312,7 +344,7 @@ def html_lista(lojas: dict[str, list[Item]], agora: datetime, sol: dict | None =
             corpo = ("<p>O número dos relatórios não está em nenhum grupo de solicitação de compras. Grupos em que ele está: "
                      + (e(", ".join(sol["grupos"])) or "nenhum") + ".</p>")
         elif not sol["msgs"]:
-            corpo = (f"<p>Nenhum pedido escrito no grupo “{e(sol['grupo'])}” nos últimos {DIAS_GRUPO} dias"
+            corpo = (f"<p>Nenhum pedido escrito no grupo “{e(sol['grupo'])}” nos últimos {sol.get('dias', DIAS_GRUPO)} dias"
                      + (f" ({sol['outros']} foto(s)/áudio(s), que este relatório não lê)" if sol["outros"] else "") + ".</p>"
                      "<p class=obs>O número dos relatórios entrou no grupo em 06/12/2026 e só guarda o que chega a partir daí. "
                      "Com algumas semanas de histórico, esta seção passa a mostrar cada item pedido, a frequência e a quantidade.</p>")
@@ -323,7 +355,7 @@ def html_lista(lojas: dict[str, list[Item]], agora: datetime, sol: dict | None =
                      + (f"<div class=obs>{sol['outros']} foto(s)/áudio(s) no grupo não foram lidos.</div>" if sol["outros"] else "")
                      + "<div class=obs>Confira se cada pedido acima já está na lista de cada loja; o que faltar entra na compra da semana.</div>")
         pgs.append(f"""<div class="pg"><div class="topo">{f'<img src="{logo}">' if logo else ''}
-<div><div class="nome">Pedidos da equipe</div><div class="sub">Grupo de solicitação de compras · últimos {DIAS_GRUPO} dias</div></div>
+<div><div class="nome">Pedidos da equipe</div><div class="sub">Grupo de solicitação de compras · últimos {sol.get('dias', DIAS_GRUPO)} dias</div></div>
 <div class="dir"><span class="tag">SEMANA DE {agora:%d/%m/%Y}</span></div></div>
 <h2>O que a equipe pediu no grupo</h2>{corpo}
 <div class="rod"><b>Tili</b> · lista de compras · pedidos da equipe · {agora:%d/%m/%Y}</div></div>""")
@@ -351,9 +383,9 @@ def html_lista(lojas: dict[str, list[Item]], agora: datetime, sol: dict | None =
 
 
 def gerar_pdf(lojas: dict[str, list[Item]], agora: datetime, destino: Path, sol: dict | None = None,
-              notas: dict | None = None) -> Path:
+              notas: dict | None = None, sexta: bool = False) -> Path:
     from diaristas import html_para_pdf
-    return html_para_pdf(html_lista(lojas, agora, sol, notas), destino)
+    return html_para_pdf(html_lista(lojas, agora, sol, notas, sexta), destino)
 
 
 # ---------------------------------------------------------------- main
@@ -363,6 +395,7 @@ def main() -> int:
     ap.add_argument("--whatsapp", action="store_true", help="envia o PDF para WHATSAPP_EMERSON e WHATSAPP_JOSUE")
     ap.add_argument("--so-emerson", action="store_true", help="com --whatsapp: envia só para o Emerson (teste)")
     ap.add_argument("--loja", choices=list(LOJAS), help="só uma loja")
+    ap.add_argument("--sexta", action="store_true", help="alerta de sexta: o que falta para o fim de semana (PDF curto)")
     a = ap.parse_args()
 
     agora = datetime.now(TZ)
@@ -377,15 +410,16 @@ def main() -> int:
         try:
             api = Aliv(os.environ[u], os.environ[p])
             api.login()
-            lojas[nome] = coletar(api, agora)
-            notas[nome] = chegadas(api, agora)
+            lojas[nome] = coletar(api, agora, janelas_fds(agora) if a.sexta else None)
+            if not a.sexta:
+                notas[nome] = chegadas(api, agora)
             envio = envio or api
         except (AlivError, OSError) as e:
             print(f"Tili — Lista de compras {agora:%d/%m} — ERRO no ALIV ({nome})\n\n{e}")
             return 1
 
-    sol = solicitacoes(envio, agora)
-    texto = resumo(lojas, agora, sol)
+    sol = solicitacoes(envio, agora, max(1, agora.weekday()) if a.sexta else DIAS_GRUPO)
+    texto = resumo(lojas, agora, sol, a.sexta)
     print(texto)
     for nome, itens in lojas.items():
         print(f"\n== {nome}", file=sys.stderr)
@@ -397,9 +431,9 @@ def main() -> int:
 
     pdf = None
     if a.pdf or a.whatsapp:
-        destino = Path(a.pdf) if a.pdf else Path(tempfile.mkdtemp()) / f"Lista_compras_{agora:%Y-%m-%d}.pdf"
+        destino = Path(a.pdf) if a.pdf else Path(tempfile.mkdtemp()) / f"{'Alerta_fim_de_semana' if a.sexta else 'Lista_compras'}_{agora:%Y-%m-%d}.pdf"
         try:
-            pdf = gerar_pdf(lojas, agora, destino, sol, notas)
+            pdf = gerar_pdf(lojas, agora, destino, sol, notas, a.sexta)
             print(f"PDF: {pdf}", file=sys.stderr)
         except Exception as e:
             print(f"PDF: não gerado — {e}", file=sys.stderr)

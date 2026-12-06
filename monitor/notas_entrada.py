@@ -20,6 +20,9 @@ Para a Tili Pizzaria e a Tili Sushi, lê a fila "Notas pendentes" do ALIV
        estoque com o custo real e a conta fica PAGA na data da nota, sem mexer em
        caixa/banco (o ALIV sempre cria a conta);
      - cartão/Pix/dinheiro: conta PAGA na data da nota.
+  3b. Nota que não é compra (comodato, conserto, demonstração, nota de débito/crédito/
+     complementar — ex.: maquininha em comodato, multa e juros): NÃO lança; vai para a
+     lista "para conferir" pedindo para dispensar na tela do ALIV.
   4. Lança tudo numa chamada só: POST /admin/inventory/process-invoice-items-financial
      com pending_note_id, igual ao botão "Dar entrada" da tela "Conferência da Nota".
 
@@ -112,6 +115,32 @@ class Loja:
             if inf is not None:
                 out[inf.get("Id", "")[3:]] = raiz
         return out
+
+
+# Notas que chegam pela SEFAZ mas NÃO são compra de mercadoria (Emerson, 06/12/2026): comodato
+# (ex.: maquininha), remessa para conserto/demonstração e nota de débito/crédito/complementar
+# (ex.: multa e juros). A Rotina não lança; só avisa para dispensar na tela do ALIV.
+FINALIDADE_NAO_COMPRA = {"2": "nota complementar", "3": "nota de ajuste", "5": "nota de crédito",
+                         "6": "nota de débito (multa, juros ou diferença)"}
+CFOP_REMESSA = {"5908", "6908", "5909", "6909",      # comodato (remessa e retorno)
+                "5912", "6912", "5913", "6913",      # demonstração
+                "5915", "6915", "5916", "6916"}      # conserto
+
+
+def nao_e_compra(xml: ET.Element | None) -> str | None:
+    """Motivo, se a nota não é compra de mercadoria; None se é (ou se não há XML para saber)."""
+    if xml is None:
+        return None
+    fin = (xml.findtext(f".//{NS}finNFe") or "").strip()
+    if fin in FINALIDADE_NAO_COMPRA:
+        return FINALIDADE_NAO_COMPRA[fin]
+    nat = (xml.findtext(f".//{NS}natOp") or "").upper()
+    if "COMODATO" in nat:
+        return "remessa em comodato"
+    cfops = {(d.findtext(f"{NS}prod/{NS}CFOP") or "").strip() for d in xml.iter(f"{NS}det")}
+    if cfops and cfops <= CFOP_REMESSA:
+        return "remessa (comodato, conserto ou demonstração)"
+    return None
 
 
 def pagamento(xml: ET.Element | None, fornecedor: str, emissao: date, total: float, hoje: date):
@@ -235,6 +264,10 @@ def processar(L: Loja, hoje: date, confirmar: bool, so: set[int]) -> dict:
         total = dinheiro((nota.get("data") or {}).get("total_value") or total)
         if nota.get("duplicate_level") == "bloquear":
             res["conferir"].append(f"{tag}: ALIV diz que já foi lançada ({nota.get('warning')})")
+            continue
+        fora = nao_e_compra(xmls.get(p.get("key")))
+        if fora:
+            res["conferir"].append(f"{tag}: NÃO é compra de mercadoria ({fora}) — não lancei; dispense na tela do ALIV")
             continue
         itens, problemas = itens_payload(nota, total, L.cat_compras, depara.get(L.nome))
         modo, pg, aviso = pagamento(xmls.get(p.get("key")), forn, emissao, total, hoje)

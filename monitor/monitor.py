@@ -190,22 +190,20 @@ class Aliv:
                    for x in (c.get("contacts") if isinstance(c, dict) else c) or [])
 
     # ---- Evolution própria da Tili (Emerson, 05/12/2026) ------------------------------------
-    # O número dos relatórios (final 3203) passou a rodar numa Evolution da própria Tili
-    # (whatsapp_canal.json → "evolution"). Texto e arquivo saem direto por ela, sem depender do
-    # ALIV. A chave vai no header `apikey`: vem de EVOLUTION_API_KEY ou é colocada pela rede do
-    # ambiente (segredo de rede do host) — nunca fica no código. Se a Evolution falhar, o envio
-    # volta sozinho para o caminho do ALIV, abaixo.
+    # Regra do Emerson: TODO relatório sai pelo número novo (final 3203), que roda numa Evolution
+    # da própria Tili (whatsapp_canal.json → "evolution"), e NÃO pelo ALIV. Texto e arquivo saem
+    # direto por ela. Se a Evolution falhar, o relatório NÃO é enviado pelo ALIV: o envio levanta
+    # erro e fica registrado na execução da Rotina. A chave vai no header `apikey`: vem de
+    # EVOLUTION_API_KEY ou é colocada pela rede do ambiente (segredo de rede do host) — nunca
+    # fica no código.
     def _evolution(self) -> dict | None:
-        """Configuração da Evolution própria, se ativa e com a instância conectada."""
+        """Configuração da Evolution própria, se ativa em whatsapp_canal.json."""
         if not hasattr(self, "_evo"):
             self._evo = None
             try:
                 cfg = (json.loads(CANAL_RELATORIOS.read_text(encoding="utf-8")).get("evolution") or {})
                 if cfg.get("ativo") and cfg.get("url") and cfg.get("instancia"):
-                    cfg = {"url": str(cfg["url"]).rstrip("/"), "instancia": str(cfg["instancia"])}
-                    st, d = self._evolution_chamar(cfg, "GET", f"/instance/connectionState/{cfg['instancia']}")
-                    if st == 200 and isinstance(d, dict) and (d.get("instance") or {}).get("state") == "open":
-                        self._evo = cfg
+                    self._evo = {"url": str(cfg["url"]).rstrip("/"), "instancia": str(cfg["instancia"])}
             except (OSError, ValueError):
                 pass
         return self._evo
@@ -227,11 +225,8 @@ class Aliv:
         except ValueError:
             return status, {"_texto": raw[:300].decode("utf-8", "replace")}
 
-    def _evolution_enviar(self, telefone: str, texto: str, arquivo: Path | None) -> bool:
-        """Envia pela Evolution própria. True só se ela confirmar (devolve a chave da mensagem)."""
-        cfg = self._evolution()
-        if not cfg:
-            return False
+    def _evolution_enviar(self, cfg: dict, telefone: str, texto: str, arquivo: Path | None) -> None:
+        """Envia pela Evolution própria. Levanta AlivError se ela não confirmar (sem volta ao ALIV)."""
         numero = re.sub(r"\D", "", telefone)
         if len(numero) in (10, 11):               # sem o código do país
             numero = "55" + numero
@@ -245,23 +240,34 @@ class Aliv:
             corpo = {"number": numero, "mediatype": "image" if tipo.startswith("image/") else "document",
                      "mimetype": tipo, "caption": texto, "fileName": arquivo.name,
                      "media": base64.b64encode(arquivo.read_bytes()).decode()}
-        try:
-            st, d = self._evolution_chamar(cfg, "POST", caminho, corpo)
-        except OSError:
-            return False
-        ok = st in (200, 201) and isinstance(d, dict) and bool((d.get("key") or {}).get("id"))
-        if not ok:
-            print(f"WHATSAPP: Evolution própria não confirmou (HTTP {st}) — tentando pelo ALIV.", file=sys.stderr)
-        return ok
+        motivo = "sem resposta"
+        for tentativa in range(2):                # uma nova tentativa só para falha de conexão/servidor
+            try:
+                st, d = self._evolution_chamar(cfg, "POST", caminho, corpo)
+            except OSError as e:
+                motivo = f"conexão falhou: {e}"
+            else:
+                if st in (200, 201) and isinstance(d, dict) and (d.get("key") or {}).get("id"):
+                    return
+                motivo = f"HTTP {st}: {str(d)[:200]}"
+                if st not in (429, 500, 502, 503, 504):
+                    break
+            if tentativa == 0:
+                time.sleep(5)
+        raise AlivError(f"WhatsApp não enviado pela Evolution da Tili ({motivo}). "
+                        "Pela regra do Emerson, relatório não sai pelo ALIV.")
 
     def enviar_whatsapp(self, telefone: str, texto: str, arquivo: Path | None = None) -> None:
         """Único envio do monitor: POST /admin/api/chat/send (mesmo do chat do ALIV).
         Com `arquivo`, anexa no campo `file` (o mesmo que o chat do ALIV usa). Levanta AlivError
         se não confirmar. Se o número dos relatórios estiver ativo: texto sai sempre por ele; arquivo
         sai por ele quando a pessoa já escreveu para esse número (senão, vai um aviso pedindo o OK).
-        Antes de tudo tenta a Evolution própria da Tili (whatsapp_canal.json → "evolution"): se ela
-        confirmar, o envio termina ali; se não, segue pelo ALIV como sempre."""
-        if self._evolution_enviar(telefone, texto, arquivo):
+        Regra do Emerson (05/12/2026): com a Evolution própria ativa (whatsapp_canal.json →
+        "evolution"), TODO envio sai por ela e nunca pelo ALIV; se ela falhar, levanta AlivError.
+        O caminho do ALIV abaixo só existe para o caso de o Emerson mandar desligar a Evolution."""
+        evo = self._evolution()
+        if evo:
+            self._evolution_enviar(evo, telefone, texto, arquivo)
             return
         canal = self._canal_relatorios()
         if canal and arquivo is None and self._texto_pelo_canal(telefone, texto, canal):

@@ -5,7 +5,7 @@
  "nome": "Suporte gerencial",
  "instancia": "aliv_extra_150_dc8cd814",
  "evolution": {
-  "_leia": "Evolution própria da Tili (Emerson, 05/12/2026): o número dos relatórios (final 3203) envia direto por aqui, sem passar pelo ALIV. ativo=false volta para o caminho do ALIV. A chave fica só no ambiente (EVOLUTION_API_KEY ou segredo de rede do host).",
+  "_leia": "Evolution própria da Tili (Emerson, 05/12/2026). Regra: todo relatório sai por aqui (número final 3203), nunca pelo ALIV; se falhar, não envia e registra o erro. A chave fica só no ambiente (EVOLUTION_API_KEY ou segredo de rede do host). ativo=false só com ordem do Emerson.",
   "ativo": true,
   "url": "https://whatsapp.tilipizzaria.com.br",
   "instancia": "TiliGerencial"

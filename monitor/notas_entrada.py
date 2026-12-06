@@ -16,9 +16,14 @@ Para a Tili Pizzaria e a Tili Sushi, lê a fila "Notas pendentes" do ALIV
        caixa/banco);
      - Norsa sem data no boleto: vence 4 dias depois da nota (só para as notas
        emitidas até NORSA_ATE; as novas vão para a lista para o Emerson dizer);
-     - sem forma de pagamento (bonificação, troca, pago na entrega): entra no
+     - sem forma de pagamento (troca, pago na entrega): entra no
        estoque com o custo real e a conta fica PAGA na data da nota, sem mexer em
        caixa/banco (o ALIV sempre cria a conta);
+     - BONIFICAÇÃO (CFOP 5910/6910 ou natureza "bonificação"; Emerson, 06/12/2026):
+       entra no estoque só pela quantidade. NÃO muda o custo do cadastro (que segue
+       o último preço pago) e NÃO gera conta a pagar: a conta que o ALIV cria é
+       zerada e fechada, sem caixa/banco. Nota com compra e bonificação juntas: os
+       itens bonificados não mexem no custo e a conta vai para o Emerson conferir;
      - cartão/Pix/dinheiro: conta PAGA na data da nota.
   4. Lança tudo numa chamada só: POST /admin/inventory/process-invoice-items-financial
      com pending_note_id, igual ao botão "Dar entrada" da tela "Conferência da Nota".
@@ -50,6 +55,7 @@ BOLETO = "Boleto via DDA"
 FORMA_TPAG = {"01": "Dinheiro", "03": "Cartão Crédito", "04": "Cartão Débito", "17": "Pix"}
 NORSA_DIAS = 4
 NORSA_ATE = date(2026, 11, 15)   # notas da Norsa sem data de boleto emitidas até aqui: +4 dias
+CFOP_BONIFICACAO = {"5910", "6910"}   # bonificação, doação ou brinde
 FATOR_OK = {"memorizado", "preco"}  # "conferir" = o ALIV não tem certeza do fator → Emerson confere
 DEPARA = Path(__file__).resolve().parent / "notas_entrada" / "depara.json"
 
@@ -140,6 +146,21 @@ def pagamento(xml: ET.Element | None, fornecedor: str, emissao: date, total: flo
     return "pago", {"forma": "Dinheiro", "data": emissao, "sem_pagto": True}, None
 
 
+def bonificacao(xml: ET.Element | None) -> tuple[bool, set[str], float]:
+    """Bonificação na nota: (a nota inteira é bonificação?, códigos dos itens bonificados, valor bonificado).
+    Vale o CFOP 5910/6910 do item ou a natureza da operação "bonificação"."""
+    if xml is None:
+        return False, set(), 0.0
+    nat = (xml.findtext(f".//{NS}natOp") or "").upper()
+    dets = [((d.findtext(f"{NS}prod/{NS}CFOP") or "").strip(), (d.findtext(f"{NS}prod/{NS}cProd") or "").strip(),
+             dinheiro(d.findtext(f"{NS}prod/{NS}vProd"))) for d in xml.iter(f"{NS}det")]
+    bon = [d for d in dets if d[0] in CFOP_BONIFICACAO]
+    if dets and ("BONIFICA" in nat or len(bon) == len(dets)):
+        return True, {d[1] for d in dets}, dinheiro(sum(d[2] for d in dets))
+    outros = {d[1] for d in dets if d[0] not in CFOP_BONIFICACAO}
+    return False, {d[1] for d in bon} - outros, dinheiro(sum(d[2] for d in bon))
+
+
 def itens_payload(nota: dict, total: float, cat: int | None, depara: dict | None = None):
     """Monta os itens. Devolve (itens, problemas)."""
     itens, problemas = nota.get("items") or [], []
@@ -212,6 +233,76 @@ def pagar_vencidas(L: Loja, chave: str, vencidas: list[date]) -> str:
             st, d = L.api._send(req)
             ok += st == 200 and not (isinstance(d, dict) and d.get("success") is False)
     return f" · {ok}/{len(vencidas)} vencida(s) baixada(s) como paga(s)"
+
+
+def post_form(L: Loja, caminho: str, campos: dict) -> bool:
+    body = urllib.parse.urlencode({k: str(v) for k, v in campos.items()}).encode()
+    req = urllib.request.Request(BASE_URL + caminho, data=body, method="POST",
+                                 headers={"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+                                          "Accept": "application/json"})
+    st, d = L.api._send(req)
+    return st == 200 and not (isinstance(d, dict) and d.get("success") is False)
+
+
+def custos_atuais(L: Loja) -> dict[int, float]:
+    r = L.api.get("/admin/inventory/api/ingredients") or {}
+    return {int(i["id"]): float(i.get("cost") or 0) for i in (r.get("ingredients") or [])}
+
+
+def manter_custo(L: Loja, antes: dict[int, float], ids: set[int], tag: str, conferir: list[str]) -> str:
+    """Bonificação não muda o custo do cadastro: se a entrada mexeu (o ALIV refaz a média dos lotes),
+    volta o custo de cada insumo ao que era antes da nota (o último preço pago)."""
+    if not ids:
+        return ""
+    try:
+        agora = custos_atuais(L)
+    except AlivError:
+        conferir.append(f"{tag}: bonificação — não consegui conferir se o custo do cadastro mudou")
+        return ""
+    voltou = 0
+    for iid in ids:
+        era, ficou = antes.get(iid, 0.0), agora.get(iid, 0.0)
+        if era <= 0 or abs(ficou - era) <= era * 0.0005:
+            continue
+        if post_form(L, "/admin/inventory/ingredient/quick-update", {"ing_id": iid, "field": "cost", "value": era}):
+            voltou += 1
+        else:
+            conferir.append(f"{tag}: bonificação mudou o custo do insumo {iid} ({brl(era)} → {brl(ficou)}) e não consegui voltar")
+    return f" · custo mantido em {voltou} insumo(s)" if voltou else " · custo do cadastro não mudou"
+
+
+def zerar_conta_bonificacao(L: Loja, chave: str, tag: str, conferir: list[str]) -> str:
+    """Bonificação não gera conta a pagar. O ALIV sempre cria a conta e não deixa excluir enquanto a nota
+    existe; então a conta fica com valor zero, marcada BONIFICAÇÃO e fechada, sem mexer em caixa/banco."""
+    try:
+        contas = L.api.get("/admin/finance/bills", {"bill_type": "payable", "status": "all"})
+    except AlivError:
+        conferir.append(f"{tag}: bonificação — não consegui zerar a conta; zerar à mão")
+        return ""
+    contas = contas if isinstance(contas, list) else contas.get("bills", [])
+    feitas = 0
+    for c in contas:
+        if not chave or str(c.get("invoice_key") or "") != chave or float(c.get("amount") or 0) <= 0:
+            continue
+        venc = str(c.get("due_date") or "")[:10]
+        desc = str(c.get("description") or "")
+        if "BONIFICA" not in desc.upper():
+            desc += " — BONIFICAÇÃO, sem pagamento"
+        campos = {"bill_id": c["id"], "bill_type": "payable", "description": desc, "amount": "0", "due_date": venc,
+                  "payment_method": c.get("payment_method") or "Dinheiro", "is_recurring": "false", "installments": "1"}
+        for k in ("category_id", "supplier_id"):
+            if c.get(k) is not None:
+                campos[k] = c[k]
+        ok = (not c.get("paid_at") or post_form(L, f"/admin/finance/bills/{c['id']}/reverse", {}))
+        ok = ok and post_form(L, "/admin/finance/bills/save", campos)
+        ok = ok and post_form(L, f"/admin/finance/bills/{c['id']}/pay",
+                              {"payment_method": campos["payment_method"], "origin": "none", "payment_date": venc})
+        if ok:
+            feitas += 1
+        else:
+            conferir.append(f"{tag}: bonificação — conta #{c['id']} de {brl(float(c.get('amount') or 0))} "
+                            "não ficou zerada; conferir no ALIV")
+    return " · sem conta a pagar" + (f" ({feitas} zerada(s))" if feitas else "")
 
 
 CUSTO_FORA = 3.0     # custo novo fora de 1/3 a 3× o do cadastro = provável unidade/fator errado: não grava, avisa
@@ -291,7 +382,12 @@ def processar(L: Loja, hoje: date, confirmar: bool, so: set[int]) -> dict:
             res["conferir"].append(f"{tag}: ALIV diz que já foi lançada ({nota.get('warning')})")
             continue
         itens, problemas = itens_payload(nota, total, L.cat_compras, depara.get(L.nome))
-        modo, pg, aviso = pagamento(xmls.get(p.get("key")), forn, emissao, total, hoje)
+        bon_toda, bon_cod, bon_valor = bonificacao(xmls.get(p.get("key")))
+        bonus = itens if bon_toda else [i for i in itens if str(i.get("code") or "").strip() in bon_cod]
+        if bon_toda:      # bonificação: só estoque, sem conta (a conta que o ALIV cria é zerada depois)
+            modo, pg, aviso = "pago", {"forma": "Dinheiro", "data": emissao, "bonificacao": True}, None
+        else:
+            modo, pg, aviso = pagamento(xmls.get(p.get("key")), forn, emissao, total, hoje)
         if problemas or modo == "conferir":
             res["conferir"].append(f"{tag}: " + "; ".join(problemas + ([aviso] if aviso else [])))
             continue
@@ -306,7 +402,8 @@ def processar(L: Loja, hoje: date, confirmar: bool, so: set[int]) -> dict:
         if modo == "pago":
             payload.update({"is_paid": True, "payment_method": pg["forma"], "paid_date": pg["data"].isoformat(),
                             "due_date": pg["data"].isoformat(), "payment_origin": "none", "bank_account_id": None})
-            como = ("só estoque (sem pagamento na nota)" if pg.get("sem_pagto")
+            como = ("BONIFICAÇÃO: só estoque, sem conta e sem mexer no custo" if pg.get("bonificacao")
+                    else "só estoque (sem pagamento na nota)" if pg.get("sem_pagto")
                     else f"pago {pg['forma']} {pg['data']:%d/%m}")
         elif len(pg) == 1 and pg[0][0] < hoje:
             payload.update({"is_paid": True, "payment_method": BOLETO, "paid_date": pg[0][0].isoformat(),
@@ -323,9 +420,18 @@ def processar(L: Loja, hoje: date, confirmar: bool, so: set[int]) -> dict:
             como = f"{len(pg)} boletos " + ", ".join(f"{d:%d/%m}" for d, _ in pg)
             res["vencimentos"] += [(d, v, L.nome, forn) for d, v in pg if d >= hoje]
         linha = f"{tag} · {len(itens)} item(ns) · {como}"
+        if bonus and not bon_toda:
+            linha += f" · {len(bonus)} item(ns) de bonificação ({brl(bon_valor)}) sem mexer no custo"
         if not confirmar:
             res["lancadas"].append("(teste) " + linha)
             continue
+        antes: dict[int, float] = {}
+        if bonus:
+            try:
+                antes = custos_atuais(L)
+            except AlivError:
+                res["conferir"].append(f"{tag}: tem bonificação e o ALIV não respondeu o custo atual — não lancei")
+                continue
         st, d = L.post_json("/admin/inventory/process-invoice-items-financial", payload)
         if st == 409 and isinstance(d, dict) and d.get("code") == "POSSIBLE_DUPLICATE":
             res["conferir"].append(f"{tag}: ALIV acha que já foi lançada ({d.get('message')})")
@@ -335,7 +441,17 @@ def processar(L: Loja, hoje: date, confirmar: bool, so: set[int]) -> dict:
             res["erros"].append(f"{tag}: HTTP {st} {str(msg)[:180]}")
             continue
         linha += pagar_vencidas(L, nota.get("invoice_key") or "", vencidas)
-        linha += custo_pela_nota(L, itens, tag, res["conferir"])
+        pagos = [i for i in itens if not any(i is b for b in bonus)]
+        linha += custo_pela_nota(L, pagos, tag, res["conferir"])
+        if bonus:         # insumo que veio só como bonificação: o custo do cadastro fica como estava
+            so_bonus = ({int(i["mapped_id"]) for i in bonus if i.get("mapped_id") and not i.get("skip_stock")}
+                        - {int(i["mapped_id"]) for i in pagos if i.get("mapped_id")})
+            linha += manter_custo(L, antes, so_bonus, tag, res["conferir"])
+            if bon_toda:
+                linha += zerar_conta_bonificacao(L, nota.get("invoice_key") or "", tag, res["conferir"])
+            else:
+                res["conferir"].append(f"{tag}: tem {brl(bon_valor)} de bonificação junto com a compra — "
+                                       "conferir se sobrou conta desse valor e zerar")
         res["lancadas"].append(linha)
     return res
 

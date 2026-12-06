@@ -26,6 +26,16 @@ Outros usos:
   despesas_lancar.py --depara pizzaria "CEBOLINHA" 23642 [fator]   # aprova ligação
   despesas_lancar.py --sugerir pizzaria "cebolinha"                 # mostra candidatos
 
+Foto com legenda ENTRADA (nota de fornecedor que chegou com a mercadoria): item com
+"tipo": "entrada" e "nfe": true. NÃO é lançada por aqui — a nota entra sozinha pela SEFAZ e
+quem lança é a Rotina das notas (notas_entrada.py). O script só confere, nas duas lojas, se a
+nota já está no ALIV e avisa o Emerson: "já lançada", "na fila" ou "ainda não chegou".
+Se a foto de ENTRADA for cupom/recibo pago na hora (não é NF-e), use "nfe": false: segue
+como despesa normal.
+
+As respostas "INSUMO item = ID" do Emerson são lidas na conversa dele com o número dos
+relatórios (3203), pela Evolution da Tili (o resumo sai por esse número).
+
 Sem --confirmar, só mostra o que faria (nada é lançado).
 """
 from __future__ import annotations
@@ -134,21 +144,29 @@ RESP = re.compile(r"^\s*insumo\s+(?:(pizzaria|pizza|sushi)\s+)?(.+?)\s*=\s*(\d+)
 
 
 def ler_respostas_insumo() -> int:
-    """Lê a conversa do Emerson no chat da loja e aplica as respostas INSUMO na tabela de-para."""
+    """Lê a conversa do Emerson com o número dos relatórios (3203, Evolution — só leitura) e
+    aplica as respostas INSUMO na tabela de-para."""
     from datetime import datetime
+    from evolution_ler import TZ, Evolution
     fone = re.sub(r"\D", "", os.environ.get("WHATSAPP_EMERSON", ""))
     if not fone:
         print("falta WHATSAPP_EMERSON")
         return 2
+    try:
+        ev = Evolution()
+        desde = datetime.now(TZ) - timedelta(hours=48)
+        msgs = [m for jid in ev.enderecos(fone) for m in ev.mensagens(jid, desde) if not m["de_mim"]]
+    except AlivError as e:
+        print(f"Não li as respostas INSUMO (Evolution): {e}")
+        return 1
+    if not any(RESP.match(linha) for m in msgs for linha in str(m.get("texto") or "").splitlines()):
+        print("0 ligação(ões) nova(s) de insumo.")
+        return 0
     L = {"pizzaria": Loja("pizzaria")}
-    msgs = L["pizzaria"].api.get(f"/admin/api/chat/messages/{fone}", {"limit": 200}) or []
-    limite = (datetime.now() - timedelta(hours=48)).strftime("%Y-%m-%d")
     d = ler_depara()
     feitos = 0
     for m in msgs:
-        if m.get("direction") != "incoming" or str(m.get("date_label")) < limite:
-            continue
-        for linha in str(m.get("body") or "").splitlines():
+        for linha in str(m.get("texto") or "").splitlines():
             r = RESP.match(linha)
             if not r:
                 continue
@@ -172,6 +190,46 @@ def ler_respostas_insumo() -> int:
         gravar_depara(d)
     print(f"{feitos} ligação(ões) nova(s) de insumo.")
     return 0
+
+
+NOME_LOJA = {"pizzaria": "Pizzaria", "sushi": "Sushi"}
+
+
+def conferir_entrada(it: dict, dia: str, lojas: dict, cache: dict) -> tuple[bool, str]:
+    """ENTRADA = nota de fornecedor (NF-e). Só leitura: procura a nota nas duas lojas, pelo número
+    e pelo CNPJ do fornecedor (ou pelo valor, se o CNPJ não foi lido). Devolve (achou, situação)."""
+    import notas_entrada as ne
+    docnum = re.sub(r"\D", "", str(it.get("documento") or "")).lstrip("0")
+    if not docnum:
+        return False, "não consegui ler o número da nota na foto"
+    cnpj = re.sub(r"\D", "", str(it.get("cnpj") or ""))
+    valor = round(float(it.get("valor") or 0), 2)
+    emissao = date.fromisoformat(dia)
+    faltou = []
+    for nome in LOJAS:
+        try:
+            L = lojas.get(nome) or lojas.setdefault(nome, Loja(nome))
+            if nome not in cache:      # mesmo botão "Baixar XMLs" do ALIV; uma vez por loja
+                cache[nome] = (ne.Loja.xmls(L, date.today() - timedelta(days=45), date.today() + timedelta(days=1)),
+                               L.api.get("/admin/inventory/invoices/pending") or [])
+        except (AlivError, KeyError, OSError) as e:
+            faltou.append(f"{NOME_LOJA[nome]}: {str(e)[:60]}")
+            continue
+        xmls, pend = cache[nome]
+        for chave, xml in xmls.items():
+            if len(chave) != 44 or chave[25:34].lstrip("0") != docnum:
+                continue
+            try:
+                total = float(xml.findtext(f".//{ne.NS}ICMSTot/{ne.NS}vNF") or 0)
+            except ValueError:
+                total = 0.0
+            if (len(cnpj) == 14 and chave[6:20] == cnpj) or (valor and abs(total - valor) < 0.05):
+                if any(str(p.get("key")) == chave for p in pend):
+                    return True, f"está na fila do ALIV ({NOME_LOJA[nome]}); a Rotina das notas lança às 20:30"
+                return True, f"já está lançada no ALIV ({NOME_LOJA[nome]})"
+    if emissao < date.today() - timedelta(days=45):
+        return False, "nota com mais de 45 dias; não procurei"
+    return False, "ainda não chegou no ALIV pela SEFAZ" + (f" (não consegui olhar: {'; '.join(faltou)})" if faltou else "")
 
 
 def brl(v: float) -> str:
@@ -219,6 +277,7 @@ def main() -> int:
     depara = ler_depara()
     lojas: dict[str, Loja] = {}
     linhas, pendentes, erros, lancadas, no_estoque = [], [], 0, 0, 0
+    conferidas, cache_notas = 0, {}
     for it in itens_desp:
         achado = achar_despesa(it.get("wamid"))
         if not achado:
@@ -229,6 +288,20 @@ def main() -> int:
         quem = f"{d['remetente']} {d['data'][8:10]}/{d['data'][5:7]} {d['hora']}"
         if (d.get("lancamento") or {}).get("ok"):
             linhas.append(f"= {quem}: já lançada")
+            continue
+        if (d.get("tipo") == "entrada" or norm(it.get("tipo")) == "entrada") and it.get("nfe", True):
+            dia_nota = it.get("data") or d["data"]
+            achou, situacao = conferir_entrada(it, dia_nota, lojas, cache_notas)
+            nota = (f"{(it.get('fornecedor') or 'fornecedor?').strip()[:30]} NF {it.get('documento') or '?'} "
+                    f"{brl(float(it.get('valor') or 0))}")
+            conferidas += 1
+            if achou:
+                linhas.append(f"📦 Entrada · {quem} · {nota}: {situacao}.")
+                if a.confirmar:
+                    d["lancamento"] = {"ok": True, "entrada": True, "situacao": situacao}
+                    arq.write_text(json.dumps(doc, ensure_ascii=False, indent=1))
+            else:
+                linhas.append(f"⚠️ Entrada · {quem} · {nota}: {situacao}. Não lancei; olho de novo na próxima rodada.")
             continue
         loja = norm(it.get("loja") or "pizzaria")
         try:
@@ -313,9 +386,11 @@ def main() -> int:
         no_estoque += len(com_vinculo)
         linhas.append(f"✓ {resumo}")
 
-    total = sum(float(i.get("valor") or 0) for i in itens_desp)
+    total = sum(float(i.get("valor") or 0) for i in itens_desp
+               if not (norm(i.get("tipo")) == "entrada" and i.get("nfe", True)))
     msg = [f"*Tili Despesas* — {lancadas} lançada(s) paga(s) · {no_estoque} item(ns) no estoque · "
-           f"{erros} erro(s) · total {brl(total)}" + ("" if a.confirmar else " — TESTE, nada lançado")]
+           + (f"{conferidas} entrada(s) conferida(s) · " if conferidas else "")
+           + f"{erros} erro(s) · total {brl(total)}" + ("" if a.confirmar else " — TESTE, nada lançado")]
     msg += linhas
     if pendentes:
         msg.append("\n*Itens sem insumo (entraram só como despesa).* Responda aqui, uma linha por item:"

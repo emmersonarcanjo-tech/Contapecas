@@ -28,6 +28,9 @@ dia do mês passado), janela 16:00–00:00 de cada dia:
     Porto Seguro (TAF SBPS); tempo agora pelo METAR SBPS: a recomendação principal fica
     normal; se 2 ou mais modelos preveem chuva, mostra à parte "+2 a 3 motoboys". Só 1 modelo
     ou chance ≥40% = "se chover, +2 a 3".
+  • Chuva no histórico (06/12/2026): dia de comparação em que choveu de 16h a 00h (aeroporto de Porto
+    Seguro, METAR, + histórico do Open-Meteo) fica FORA da conta, desde que sobrem 2 semanas secas.
+    Sábado de chuva vende bem mais (05/12: +23% no pico, +37% no dia) e inflava o sábado seguinte.
   • Alerta se algum dia dos últimos 7 teve atraso.
 
 Uso:
@@ -69,7 +72,7 @@ import http.client  # noqa: E402
 class AlivResiliente(Aliv):
     """Aliv que tenta de novo quando a conexão cai (10/11/2026: o ALIV fechou a conexão sem responder
     no meio da coleta e a previsão inteira não saiu). Só leitura, como o Aliv."""
-    ESPERAS = (3, 8, 15, 30)
+    ESPERAS = (3, 8, 15, 30, 45, 60)
 
     def _tenta(self, f, *a, **k):
         for i, espera in enumerate((0,) + self.ESPERAS):
@@ -80,6 +83,13 @@ class AlivResiliente(Aliv):
                 if i == len(self.ESPERAS):
                     raise AlivError(f"ALIV não respondeu depois de {i + 1} tentativas: {e}") from e
                 print(f"aviso: ALIV caiu ({type(e).__name__}); tentando de novo em {self.ESPERAS[i]}s",
+                      file=sys.stderr)
+            except AlivError as e:
+                # 06/12/2026: o ALIV passou a recusar com HTTP 429 ("Muitas consultas seguidas da mesma
+                # tela", retry_after 30) e a previsão inteira não saía. Espera e tenta de novo.
+                if "HTTP 429" not in str(e) or i == len(self.ESPERAS):
+                    raise
+                print(f"aviso: ALIV pediu para esperar (429); tentando de novo em {self.ESPERAS[i]}s",
                       file=sys.stderr)
 
     def login(self) -> None:
@@ -116,6 +126,10 @@ CHUVA_HORAS = range(17, 24)                        # horário que importa para a
 CHUVA_PROB, CHUVA_MM_HORA, CHUVA_MM_TOTAL = 60, 0.5, 2.0   # modelo "vê chuva": hora com ≥60% e ≥0,5 mm, ou ≥2 mm no total
 CHUVA_FORTE_MM = 5.0                               # chuva forte: mediana dos modelos ≥5 mm na noite
 EXTRA_CHUVA, EXTRA_CHUVA_FORTE = 2, 3              # motoboys a mais (Emerson, 08/11/2026)
+# Chuva no passado (dias de comparação). "Choveu" = 2+ leituras de chuva no aeroporto de 16h a 00h, ou
+# 1 leitura com ≥2 mm no histórico do Open-Meteo, ou ≥5 mm no histórico mesmo sem leitura do aeroporto.
+CHUVA_HIST_LEITURAS, CHUVA_HIST_MM, CHUVA_HIST_MM_SO = 2, 2.0, 5.0
+CHUVA_HIST_MIN_SECOS = 2                           # só tira o dia de chuva se sobrarem 2 semanas secas
 PROMO_ARQ = Path(__file__).resolve().parent / "assets" / "promocoes.json"
 DIAS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
 DIAS_CURTO = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
@@ -340,6 +354,62 @@ def _texto_chuva(c: dict) -> str:
             "seco": "☀️ sem chuva prevista à noite"}[c["status"]]
 
 
+def _texto(url: str) -> str | None:
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "previsao-motoboys/1.0"})
+        with urllib.request.urlopen(req, timeout=40) as r:
+            return r.read().decode("utf-8", "replace")
+    except (OSError, ValueError):
+        return None
+
+
+_WX_CHUVA = re.compile(r"^[-+]?(TS|SH|FZ)?(RA|DZ)+$|^[-+]?TSRA$")
+
+
+def chuva_passada(datas: list[date]) -> dict[date, bool]:
+    """Para cada dia do passado: choveu de 16h a 00h em Porto Seguro? Junta o que o aeroporto registrou
+    (METAR SBPS, arquivo da Iowa State) com o histórico do Open-Meteo. Dia sem informação = não choveu
+    (a previsão sai como antes). Só leitura, sem chave."""
+    datas = sorted(set(datas))
+    if not datas:
+        return {}
+    ini, fim = datas[0], datas[-1]
+    leituras, mm = {}, {}
+    f2 = fim + timedelta(days=1)
+    csv_ = _texto("https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=SBPS&data=metar"
+                  f"&year1={ini.year}&month1={ini.month}&day1={ini.day}&year2={f2.year}&month2={f2.month}"
+                  f"&day2={f2.day}&tz=America%2FBahia&format=onlycomma&latlon=no&report_type=3&report_type=4")
+    for linha in (csv_ or "").splitlines()[1:]:
+        p = linha.split(",", 2)
+        if len(p) < 3 or len(p[1]) < 13:
+            continue
+        try:
+            d, h = date.fromisoformat(p[1][:10]), int(p[1][11:13])
+        except ValueError:
+            continue
+        if HORA_INI <= h < HORA_FIM and any(_WX_CHUVA.match(t) for t in p[2].split(" RMK")[0].split()[3:]):
+            leituras[d] = leituras.get(d, 0) + 1
+    for url in (f"https://archive-api.open-meteo.com/v1/archive?latitude={CHUVA_LAT}&longitude={CHUVA_LON}"
+                f"&start_date={ini}&end_date={fim}&hourly=precipitation&timezone=America%2FBahia",
+                f"https://api.open-meteo.com/v1/forecast?latitude={CHUVA_LAT}&longitude={CHUVA_LON}"
+                "&hourly=precipitation&past_days=14&forecast_days=1&timezone=America%2FBahia"):
+        try:
+            j = json.loads(_texto(url) or "{}").get("hourly") or {}
+        except ValueError:
+            j = {}
+        soma = {}
+        for t, v in zip(j.get("time") or [], j.get("precipitation") or []):
+            if v is not None and HORA_INI + 1 <= int(t[11:13]) < HORA_FIM:
+                soma[t[:10]] = soma.get(t[:10], 0.0) + v
+        for k, v in soma.items():
+            mm.setdefault(date.fromisoformat(k), v)       # o arquivo vale; a previsão só completa os últimos dias
+    out = {}
+    for d in datas:
+        n, m = leituras.get(d, 0), mm.get(d, 0.0)
+        out[d] = n >= CHUVA_HIST_LEITURAS or (n >= 1 and m >= CHUVA_HIST_MM) or m >= CHUVA_HIST_MM_SO
+    return out
+
+
 def dias_base(hoje: date) -> list[tuple[str, date]]:
     out = [(f"-{i}sem", hoje - timedelta(weeks=i)) for i in range(1, 5)]
     m, a = (hoje.month - 1, hoje.year) if hoje.month > 1 else (12, hoje.year - 1)
@@ -366,6 +436,7 @@ class Dia:
     atrasos: int = 0
     sushi_ok: bool = True
     fator: float = 1.0                           # feriado/véspera/promo daquele dia
+    choveu: bool = False                         # choveu de 16h a 00h naquele dia (chuva_passada)
 
     @property
     def total_h(self) -> dict:
@@ -522,8 +593,20 @@ def descartar_mes(base: list[tuple[str, Dia]]) -> set:
     return out
 
 
+def descartar_chuva(base: list[tuple[str, Dia]]) -> set:
+    """Dia de comparação em que choveu não entra na conta (nem no movimento previsto, nem no ritmo dos
+    motoboys), desde que sobrem pelo menos 2 semanas secas com movimento. Sábado 05/12/2026 choveu e fez
+    +23% no pico e +37% no dia; na conta, levaria o sábado 12/12 de ~92 para ~100 entregas no pico."""
+    secos = [k for k, x in base if k != "mês" and not x.choveu and x.entregas_pico > 0]
+    if len(secos) < CHUVA_HIST_MIN_SECOS:
+        return set()
+    return {k for k, x in base if x.choveu}
+
+
 def recomendar(base: list[tuple[str, Dia]], fator: float) -> dict:
     pesos = {f"-{i + 1}sem": p for i, p in enumerate(PESOS)} | {"mês": PESO_MES}
+    choveu = descartar_chuva(base)
+    base = [(k, x) for k, x in base if k not in choveu]
     usados = [(pesos[k], x) for k, x in base if x.entregas_pico > 0 and k not in descartar_mes(base)]
     tot = sum(p for p, _ in usados) or 1.0
     pico_prev = sum(p * x.entregas_pico / x.fator for p, x in usados) / tot * fator
@@ -548,7 +631,7 @@ def recomendar(base: list[tuple[str, Dia]], fator: float) -> dict:
     if pico_prev <= 0:
         return {"pico_prev": 0.0, "dia_prev": 0.0, "cap": cap, "lo": 1, "hi": 2, "base_cap": None,
                 "ruins": ruins, "horas_prev": horas_prev, "cap_hist": cap_hist, "rua": rua, "ciclo": ciclo,
-                "por_saida": cap_saida < cap_hist}
+                "por_saida": cap_saida < cap_hist, "choveu": choveu}
     alvo = pico_prev / cap
     lo = max(1, math.floor(alvo))
     hi = max(lo + 1, math.ceil(alvo)) if alvo - lo > 0.15 or alvo == lo else lo + 1
@@ -564,7 +647,7 @@ def recomendar(base: list[tuple[str, Dia]], fator: float) -> dict:
     return {"pico_prev": pico_prev, "dia_prev": dia_prev, "cap": cap, "lo": lo, "hi": hi,
             "base_cap": next((x for x in bons if x.eph > CAPACIDADE_PADRAO and x.eph == cap), None), "ruins": ruins,
             "horas_prev": horas_prev, "cap_hist": cap_hist, "rua": rua, "ciclo": ciclo,
-            "por_saida": cap_saida < cap_hist}
+            "por_saida": cap_saida < cap_hist, "choveu": choveu}
 
 
 # ---------------------------------------------------------------- texto
@@ -607,11 +690,15 @@ def mensagem(hoje: date, base: list[tuple[str, Dia]], rec: dict, motivos: list[s
             L.append(f"Se chover: +{EXTRA_CHUVA} a {EXTRA_CHUVA_FORTE} motoboys "
                      f"({rec['lo'] + EXTRA_CHUVA} a {rec['hi'] + EXTRA_CHUVA_FORTE})")
     L += ["", "*Últimas 4 semanas*"]
-    L += [linha_hist(k, x) for k, x in base if k != "mês"]
+    fora_chuva = rec.get("choveu") or set()
+    L += [linha_hist(k, x) + (" — 🌧️ choveu, não entrou na conta" if k in fora_chuva
+                              else " — 🌧️ choveu" if x.choveu else "")
+          for k, x in base if k != "mês"]
     mes = [x for k, x in base if k == "mês"]
     if mes:
         L.append("Mês passado: " + linha_hist("mês", mes[0])
-                 + (" — fora do padrão, não entrou na conta" if "mês" in descartar_mes(base) else ""))
+                 + (" — 🌧️ choveu, não entrou na conta" if "mês" in fora_chuva
+                    else " — fora do padrão, não entrou na conta" if "mês" in descartar_mes(base) else ""))
     if semana is None:
         L += ["", "Atraso da semana passada: indisponível (o ALIV não respondeu)."]
     elif semana:
@@ -710,6 +797,13 @@ def main() -> int:
         print(f"Tili — Motoboys {hoje:%d/%m} — ERRO no ALIV\n\n{e}")
         return 1
 
+    try:
+        passado = chuva_passada([x.dia for _, x in base])
+    except Exception as e:              # a chuva do passado é extra: sem ela a previsão sai como antes
+        print(f"aviso: chuva dos dias de comparação indisponível: {e}", file=sys.stderr)
+        passado = {}
+    for _, x in base:
+        x.choveu = bool(passado.get(x.dia))
     fator, motivos = contexto(hoje, args.promo)
     rec = recomendar(base, fator)
     chuva = previsao_chuva(hoje)

@@ -51,6 +51,9 @@ Palavras do Emerson: "Todo e qualquer relatório de agora em diante vai sair pel
 - `ativo: false` no bloco `evolution` (volta ao caminho antigo do ALIV) só com ordem do Emerson.
 - Teste de 05/12: texto e PDF chegaram ao Emerson pelo 3203. A conexão "Suporte gerencial" do ALIV da Pizzaria só é removida depois de um envio real de Rotina confirmado. A leitura de mensagens (grupo Tili Despesas, comprovantes) continua pelo ALIV.
 
+## Custo dos insumos = última nota (Emerson, 06/12/2026)
+Palavras do Emerson: "Sempre tem que atualizar os preços do sistema pelas últimas notas." O ALIV, sozinho, calcula o custo pela média dos lotes em estoque. Por isso o `notas_entrada.py`, depois de lançar cada nota (Pizzaria e Sushi), grava em cada insumo que entrou no estoque o custo unitário daquela nota (valor do item ÷ quantidade × fator). Custo fora de 1/3 a 3× o do cadastro não é gravado: vai para a lista "para conferir" (provável unidade errada). Item lançado só como despesa ou bonificação não mexe em custo. Custo copiado à mão (ex.: insumos "Suco de Laranja" do Sushi, que repetem o custo da ficha da Pizzaria) não se atualiza sozinho.
+
 ## Regras de segurança
 - ALIV: **só leitura**, exceto o que o script já faz.
 - **Nunca** emitir nota fiscal, lançar despesa ou enviar WhatsApp sem o Emerson pedir na sessão.

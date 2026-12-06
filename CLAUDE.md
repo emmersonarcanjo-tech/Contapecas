@@ -12,7 +12,7 @@ Tudo roda como **Rotinas do Claude Code na nuvem**, ambiente **Contapecas**. As 
 | Script | Quando | O que faz |
 |---|---|---|
 | `monitor/monitor.py` | De hora em hora às :55, das 17:55 às 23:55 (chega perto da hora cheia) | Monitora Pizzaria e Sushi e avisa pelo WhatsApp do ALIV. |
-| `monitor/previsao_motoboys.py` | Todo dia às 08:00 | Recomenda quantos motoboys chamar hoje (faixa + histórico de 4 semanas) e manda para Emerson, Josué e Camilo. |
+| `monitor/previsao_motoboys.py` | Todo dia às 08:00 | Recomenda quantos motoboys chamar hoje (faixa + histórico de 4 semanas) e manda para Emerson, Josué e Camilo. Dia de comparação em que choveu de 16h a 00h (aeroporto de Porto Seguro + Open-Meteo) fica fora da conta se sobrarem 2 semanas secas (06/12/2026: sábado de chuva vende +23% no pico e inflava o sábado seguinte). Se o ALIV responder "muitas consultas" (429), espera e tenta de novo. |
 | `monitor/diaristas.py` | Todo dia às 08:00 | PDF diário dos diaristas. Dia operacional: 16:00 até 08:00 do dia seguinte. |
 | `monitor/prestadores.py` | Segunda às 08:30 | Relatório semanal dos prestadores MEI. Mesmo corte de dia (16:00–08:00). |
 | `monitor/nfce.py` | Às 02:00 (na última noite do mês, às 23:50) | `nfce.py auto`: lista e **emite sozinho** as notas do dia nas duas lojas (Emerson, 16/11/2026), com a trava de CNPJ, e manda o resultado. `emitir` continua para emissões pedidas na sessão. |

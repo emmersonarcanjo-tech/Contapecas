@@ -11,6 +11,13 @@ Como calcula, por loja:
   • Pedir = mínimo − estoque atual, arredondado para cima na unidade do cadastro.
     Estoque negativo no ALIV conta como zero e o item sai marcado "conferir".
   • Fornecedor = o do último lote que entrou por nota. Valor = quantidade × custo atual do cadastro.
+  • Agrupamento (Emerson, 07/12/2026): a lista sai por categoria (bebidas, carnes, queijos, hortifrúti,
+    embalagens…) e, dentro da categoria, por fornecedor, para itens parecidos ficarem juntos. A categoria
+    do ALIV quase não ajuda ("Insumos Gerais" em quase tudo), então a categoria vem do nome do insumo
+    (lista CATEGORIAS); o que não casa com nenhuma palavra usa a do ALIV ou cai em "Outros".
+  • Últimas 2 notas: em cada item, o preço unitário e a data de emissão das duas últimas notas de compra
+    (notas de entrada lançadas no ALIV, até NOTAS_DIAS dias atrás; item de bonificação não conta).
+    Serve para ver se o preço subiu antes de pedir.
   • Ficam fora: preparos (receitas), insumos pausados e insumos sem saída (ou quase) nas 4 semanas.
   • Solicitações da equipe: lê (só leitura, sem responder) o grupo de WhatsApp "SOLICITAÇÃO DE COMPRAS"
     pelo número dos relatórios (Evolution) e mostra no PDF o que foi pedido nos últimos 7 dias, como foi
@@ -60,6 +67,23 @@ SAIDAS = ("sales", "consumption")   # o que conta como giro (ajuste de balanço 
 DESTINOS = ("WHATSAPP_EMERSON", "WHATSAPP_JOSUE")
 GRUPO_COMPRAS = ("SOLICITA", "COMPRAS")     # palavras no nome do grupo de pedidos da equipe
 DIAS_GRUPO = 7
+NOTAS_DIAS = 150               # até onde voltar nas notas de entrada para achar as 2 últimas de cada insumo
+# Categoria pelo nome do insumo: a primeira que casar vale. Ordem importa (ex.: "molho" antes de "tomate").
+CATEGORIAS = (
+    ("Mercearia (secos e congelados)", r"^\W*arroz"),
+    ("Bebidas", r"coca|refriger|guaran|fanta|sprite|pepsi|schweppes|agua|\bam crys|suco|cerveja|heineken|stella|energetic|\bcc sem"),
+    ("Sorvetes e picolés", r"picole|sorvete|paleta|paletit|cone rechead|gelat"),
+    ("Embalagens e descartáveis", r"embal|caixa p|papel|guardanapo|saco|sacola|garrafa pet|tampa|pote|bobina|canudo|hashi|\bgo \d|marmit|copo|etiqueta|lacre|filme|mesinha|vasilha"),
+    ("Peixes e frutos do mar", r"salmao|tilapia|peixe|camarao|atum|kani|polvo|lula|skin"),
+    ("Carnes e frios", r"carne|hamb|bacon|calabresa|linguica|presunto|frango|peito|file|picanha|costela|pepperoni|salame|lombo|mortadela|blend"),
+    ("Queijos e laticínios", r"mussarela|mucarela|queijo|catupiry|cheddar|cream cheese|requeij|parmes|provolone|gorgonzola|coalho|leite|manteiga|nata"),
+    ("Molhos e temperos", r"molho|ketchup|maionese|mostarda|shoyu|tare|sriracha|oregano|tempero|pimenta\b|sal\b|alho|wasabi|hondashi|vinagre|azeite|sache"),
+    ("Hortifrúti", r"alface|tomate|cebol|banana|abacaxi|laranja|limao|rucula|brocol|milho|palmito|azeitona|champignon|cogumelo|pepino|"
+                   r"manga|abacate|morango|couve|gengibre|batata doce|pimentao|cenoura|manjeric|legume|salsa|\bovo"),
+    ("Mercearia (secos e congelados)", r"farinha|acucar|arroz|oleo|fermento|panko|nori|alga|gergelim|macarrao|chocolate|nutella|doce de leite|"
+                                       r"goiabada|batata|pao|massa|amido|leite cond|creme de leite|castanha"),
+    ("Limpeza e gás", r"deterg|sabao|agua sanit|desinf|esponja|alcool|gas\b|glp|limp|veja"),
+)
 VERMELHO, DOURADO, PRETO = "#C8102E", "#D4A017", "#1A1A1A"
 
 
@@ -76,6 +100,7 @@ class Item:
     custo: float
     fornecedor: str = ""
     conferir: str = ""
+    notas: tuple = ()          # até 2: (preço unitário, data de emissão ou None, nº da nota)
 
     @property
     def valor(self) -> float:
@@ -129,6 +154,63 @@ def janelas_fds(agora: datetime) -> list[tuple[datetime, datetime]]:
     return [(seg - timedelta(weeks=i) - timedelta(days=2, hours=12), seg - timedelta(weeks=i)) for i in range(SEMANAS)]
 
 
+def sem_acento(t: str) -> str:
+    import unicodedata
+    t = unicodedata.normalize("NFKD", str(t or ""))
+    return "".join(c for c in t if not unicodedata.combining(c)).lower()
+
+
+def categoria_de(nome: str, cat_aliv: str = "") -> str:
+    """Categoria da lista de compras pelo nome do insumo (CATEGORIAS); senão a do ALIV, senão "Outros"."""
+    n = sem_acento(nome)
+    for cat, padrao in CATEGORIAS:
+        if re.search(padrao, n):
+            return cat
+    c = str(cat_aliv or "").strip()
+    return c if c and sem_acento(c) not in ("insumos gerais", "sem categoria", "none") else "Outros"
+
+
+def ultimas_notas(api: Aliv, ids: set[int], agora: datetime) -> dict[int, list[tuple]]:
+    """insumo → até 2 (preço unitário, data de emissão, nº), das notas de entrada lançadas no ALIV, da mais nova
+    para a mais antiga. Lê nota por nota até achar duas de cada insumo pedido ou passar de NOTAS_DIAS dias.
+    Item de bonificação não conta (não é preço pago). Os lotes do ALIV não servem: só mostram o que tem saldo."""
+    out: dict[int, list[tuple]] = {}
+    if not ids:
+        return out
+    try:
+        lista = api.get("/admin/inventory/invoices/list") or []
+    except Exception:
+        return out
+    corte = (agora - timedelta(days=NOTAS_DIAS)).date()
+    notas = []
+    for n in lista if isinstance(lista, list) else []:
+        try:
+            d = datetime.strptime(str(n.get("date") or ""), "%d/%m/%Y")
+        except ValueError:
+            continue
+        if n.get("status") == "COMPLETED" and int(n.get("items_count") or 0) > 0 and d.date() >= corte:
+            notas.append((d, n))
+    falta = set(ids)
+    for d, n in sorted(notas, key=lambda t: (t[0], int(t[1].get("id") or 0)), reverse=True):
+        if not falta:
+            break
+        try:
+            itens = (api.get(f"/admin/inventory/invoice/{n['id']}/details") or {}).get("items") or []
+        except Exception:
+            continue
+        for it in itens:
+            i, preco = int(it.get("resolved_id") or 0), num(it.get("cost"))
+            if i not in falta or it.get("is_bonus") or preco <= 0:
+                continue
+            nf = str(n.get("number") or "")
+            if any(x[2] == nf and x[1] == d for x in out.get(i, [])):
+                continue                               # o mesmo insumo duas vezes na mesma nota
+            out.setdefault(i, []).append((preco, d, nf))
+            if len(out[i]) == 2:
+                falta.discard(i)
+    return out
+
+
 def coletar(api: Aliv, agora: datetime, jan: list | None = None) -> list[Item]:
     f = "%Y-%m-%dT%H:%M:%S"
     semanas: list[dict] = []
@@ -155,12 +237,14 @@ def coletar(api: Aliv, agora: datetime, jan: list | None = None) -> list[Item]:
         minimo = giro * (1 + MARGEM)
         falta = minimo - max(estoque, 0.0)
         pedir = arredonda(falta, un) if falta > 0 else 0.0
-        out.append(Item(nome=str(i.get("display_name") or i.get("name") or "?"), categoria=str(i.get("category_name") or "Sem categoria"),
+        out.append(Item(nome=str(i.get("display_name") or i.get("name") or "?"),
+                        categoria=categoria_de(f"{i.get('display_name') or ''} {i.get('name') or ''}", i.get("category_name")),
                         unidade=un, giro=giro, semanas=por_sem, minimo=minimo, estoque=estoque, pedir=pedir,
                         custo=num(i.get("cost")),
                         conferir="estoque negativo no ALIV" if estoque < -0.001 else ""))
         out[-1]._id = int(i["id"])                 # type: ignore[attr-defined]
-    for x in out:                                   # fornecedor: só de quem entra na lista
+    notas = ultimas_notas(api, {x._id for x in out if x.pedir > 0}, agora)   # type: ignore[attr-defined]
+    for x in out:                                   # fornecedor e últimas notas: só de quem entra na lista
         if x.pedir <= 0:
             continue
         try:
@@ -170,7 +254,10 @@ def coletar(api: Aliv, agora: datetime, jan: list | None = None) -> list[Item]:
         com = [b for b in lotes if b.get("supplier_id")]
         if com:
             x.fornecedor = forn.get(int(max(com, key=lambda b: int(b.get("id") or 0))["supplier_id"]), "")
-    return sorted(out, key=lambda x: (x.categoria.lower(), x.nome.lower()))
+        x.notas = tuple(notas.get(x._id, ()))   # type: ignore[attr-defined]
+    ordem = {c: n for n, (c, _) in enumerate(CATEGORIAS)}
+    return sorted(out, key=lambda x: (ordem.get(x.categoria, len(ordem) + (x.categoria == "Outros")), x.categoria.lower(),
+                                      sem_acento(x.fornecedor) or "~", sem_acento(x.nome)))
 
 
 def solicitacoes(api: Aliv, agora: datetime, dias: int = DIAS_GRUPO) -> dict:
@@ -280,6 +367,9 @@ table {{ width: 100%; border-collapse: collapse; font-size: 9.2pt }}
 th {{ background: {PRETO}; color: #fff; text-align: left; padding: 1.6mm 2mm; font-size: 8.4pt }}
 td {{ padding: 1.5mm 2mm; border-bottom: 1px solid #e3e3e3; vertical-align: top }}
 td.n, th.n {{ text-align: right; white-space: nowrap }} td.p {{ font-weight: bold; background: #fff4d6 }}
+td.nt {{ font-size: 8.2pt; white-space: nowrap; line-height: 1.3 }} td.nt i {{ color: #777; font-style: normal }}
+td.nt .up {{ color: {VERMELHO}; font-weight: bold }} td.nt .dn {{ color: #1a7f37; font-weight: bold }}
+td.f {{ font-size: 8.4pt; color: #333 }}
 tr.cat td {{ background: #f0f0f0; font-weight: bold; color: #333; font-size: 8.6pt }}
 .obs {{ font-size: 8.6pt; color: #555; margin-top: 3mm; line-height: 1.35 }} .al {{ color: {VERMELHO}; font-weight: bold }}
 .rod {{ position: absolute; left: 0; right: 0; bottom: 0; background: {PRETO}; color: #fff; font-size: 8pt; padding: 2mm 11mm; border-top: 1mm solid {VERMELHO} }}
@@ -293,6 +383,20 @@ def _logo() -> str:
         return _logo_src()
     except Exception:
         return ""
+
+
+def _notas_html(x: Item) -> str:
+    """Duas linhas: preço unitário e data de cada uma das 2 últimas notas (a mais nova em cima)."""
+    if not x.notas:
+        return "<i>sem nota nos últimos meses</i>"
+    out = []
+    for n, (preco, d, _nf) in enumerate(x.notas):
+        seta = ""
+        if n == 0 and len(x.notas) == 2 and x.notas[1][0] > 0:
+            v = preco / x.notas[1][0] - 1
+            seta = f' <span class="up">▲{v:.0%}</span>' if v >= 0.01 else f' <span class="dn">▼{-v:.0%}</span>' if v <= -0.01 else ""
+        out.append(f"{brl(preco)} <i>· {d:%d/%m/%y}</i>{seta}")
+    return "<br>".join(out)
 
 
 def html_lista(lojas: dict[str, list[Item]], agora: datetime, sol: dict | None = None,
@@ -315,17 +419,22 @@ def html_lista(lojas: dict[str, list[Item]], agora: datetime, sol: dict | None =
         for x in ped:
             if x.categoria != cat:
                 cat = x.categoria
-                linhas.append(f'<tr class="cat"><td colspan="7">{e(cat)}</td></tr>')
+                n_cat = [y for y in ped if y.categoria == cat]
+                linhas.append(f'<tr class="cat"><td colspan="8">{e(cat)} · {len(n_cat)} item(ns) · {brl(sum(y.valor for y in n_cat))}</td></tr>')
             linhas.append(
-                f"<tr><td>{e(x.nome[:52])}{' <span class=al>⚠</span>' if x.conferir else ''}</td>"
+                f"<tr><td>{e(x.nome[:44])}{' <span class=al>⚠</span>' if x.conferir else ''}</td>"
+                f"<td class=f>{e(x.fornecedor[:22]) or '—'}</td>"
                 f'<td class="n">{qtd(x.giro, x.unidade)}</td><td class="n">{qtd(x.minimo, x.unidade)}</td>'
                 f'<td class="n">{qtd(x.estoque, x.unidade)}</td><td class="n p">{qtd(x.pedir, x.unidade)}</td>'
-                f"<td>{e(x.fornecedor[:26]) or '—'}</td><td class=\"n\">{brl(x.valor)}</td></tr>")
-        tabela = (f"<table><tr><th>Item</th><th class=n>{T['giro']}</th><th class=n>{T['min']}</th><th class=n>Estoque</th>"
-                  "<th class=n>PEDIR</th><th>Fornecedor (última nota)</th><th class=n>Valor</th></tr>"
+                f'<td class="nt">{_notas_html(x)}</td><td class="n">{brl(x.valor)}</td></tr>')
+        tabela = (f"<table><tr><th>Item</th><th>Fornecedor</th><th class=n>{T['giro']}</th><th class=n>{T['min']}</th><th class=n>Estoque</th>"
+                  f"<th class=n>PEDIR</th><th>Últimas 2 notas (preço unitário · data)</th><th class=n>Valor</th></tr>"
                   + "".join(linhas) + "</table>") if ped else f"<p>{T['vazio']}</p>"
         obs = (T["obs"] +
-               "Valor = quantidade × custo atual do cadastro. Só entram insumos com ficha técnica e saída no período.")
+               "Valor = quantidade × custo atual do cadastro. Só entram insumos com ficha técnica e saída no período. "
+               "Itens agrupados por categoria e, dentro dela, por fornecedor (o da última nota). "
+               "Últimas 2 notas = preço por unidade do cadastro e data de emissão das duas últimas notas de compra no ALIV, "
+               "a mais nova em cima; ▲ subiu e ▼ caiu em relação à nota anterior; bonificação não conta.")
         if conf:
             obs += (f' <span class="al">⚠ {len(conf)} item(ns) com estoque negativo no ALIV</span> '
                     "(contados como zero): " + e(", ".join(x.nome[:30] for x in conf[:12])) + ("…" if len(conf) > 12 else "") + ".")
@@ -427,7 +536,9 @@ def main() -> int:
             if x.pedir > 0:
                 print(f"  {x.nome[:40]:40} giro {qtd(x.giro, x.unidade):>10} · mín {qtd(x.minimo, x.unidade):>10} · "
                       f"estoque {qtd(x.estoque, x.unidade):>10} · PEDIR {qtd(x.pedir, x.unidade):>10} · "
-                      f"{brl(x.valor):>12} · {x.fornecedor[:24]}{' ⚠ ' + x.conferir if x.conferir else ''}", file=sys.stderr)
+                      f"{brl(x.valor):>12} · {x.categoria[:14]} · {x.fornecedor[:20]} · notas "
+                      + " | ".join(f"{brl(pr)} {d:%d/%m}" for pr, d, _ in x.notas)
+                      + (" ⚠ " + x.conferir if x.conferir else ""), file=sys.stderr)
 
     pdf = None
     if a.pdf or a.whatsapp:

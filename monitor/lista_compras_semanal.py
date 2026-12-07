@@ -100,7 +100,7 @@ class Item:
     custo: float
     fornecedor: str = ""
     conferir: str = ""
-    notas: tuple = ()          # até 2: (preço unitário, data de emissão ou None, nº da nota)
+    notas: tuple = ()          # até 2: (preço unitário, data de emissão, nº da nota, fornecedor)
 
     @property
     def valor(self) -> float:
@@ -205,7 +205,7 @@ def ultimas_notas(api: Aliv, ids: set[int], agora: datetime) -> dict[int, list[t
             nf = str(n.get("number") or "")
             if any(x[2] == nf and x[1] == d for x in out.get(i, [])):
                 continue                               # o mesmo insumo duas vezes na mesma nota
-            out.setdefault(i, []).append((preco, d, nf))
+            out.setdefault(i, []).append((preco, d, nf, str(n.get("supplier") or "")))
             if len(out[i]) == 2:
                 falta.discard(i)
     return out
@@ -255,6 +255,8 @@ def coletar(api: Aliv, agora: datetime, jan: list | None = None) -> list[Item]:
         if com:
             x.fornecedor = forn.get(int(max(com, key=lambda b: int(b.get("id") or 0))["supplier_id"]), "")
         x.notas = tuple(notas.get(x._id, ()))   # type: ignore[attr-defined]
+        if x.notas and x.notas[0][3]:               # fornecedor = o da última nota (vale também para estoque zerado)
+            x.fornecedor = x.notas[0][3]
     ordem = {c: n for n, (c, _) in enumerate(CATEGORIAS)}
     return sorted(out, key=lambda x: (ordem.get(x.categoria, len(ordem) + (x.categoria == "Outros")), x.categoria.lower(),
                                       sem_acento(x.fornecedor) or "~", sem_acento(x.nome)))
@@ -369,7 +371,7 @@ td {{ padding: 1.5mm 2mm; border-bottom: 1px solid #e3e3e3; vertical-align: top 
 td.n, th.n {{ text-align: right; white-space: nowrap }} td.p {{ font-weight: bold; background: #fff4d6 }}
 td.nt {{ font-size: 8.2pt; white-space: nowrap; line-height: 1.3 }} td.nt i {{ color: #777; font-style: normal }}
 td.nt .up {{ color: {VERMELHO}; font-weight: bold }} td.nt .dn {{ color: #1a7f37; font-weight: bold }}
-td.f {{ font-size: 8.4pt; color: #333 }}
+td.f {{ font-size: 8.4pt; color: #333 }} th:first-child {{ width: 25% }}
 tr.cat td {{ background: #f0f0f0; font-weight: bold; color: #333; font-size: 8.6pt }}
 .obs {{ font-size: 8.6pt; color: #555; margin-top: 3mm; line-height: 1.35 }} .al {{ color: {VERMELHO}; font-weight: bold }}
 .rod {{ position: absolute; left: 0; right: 0; bottom: 0; background: {PRETO}; color: #fff; font-size: 8pt; padding: 2mm 11mm; border-top: 1mm solid {VERMELHO} }}
@@ -390,11 +392,14 @@ def _notas_html(x: Item) -> str:
     if not x.notas:
         return "<i>sem nota nos últimos meses</i>"
     out = []
-    for n, (preco, d, _nf) in enumerate(x.notas):
+    for n, (preco, d, *_r) in enumerate(x.notas):
         seta = ""
         if n == 0 and len(x.notas) == 2 and x.notas[1][0] > 0:
             v = preco / x.notas[1][0] - 1
-            seta = f' <span class="up">▲{v:.0%}</span>' if v >= 0.01 else f' <span class="dn">▼{-v:.0%}</span>' if v <= -0.01 else ""
+            if v > 1 or v < -0.5:                      # dobrou ou caiu à metade: quase sempre unidade diferente na nota
+                seta = ' <span class="up">⚠ conferir unidade</span>'
+            else:
+                seta = f' <span class="up">▲{v:.0%}</span>' if v >= 0.01 else f' <span class="dn">▼{-v:.0%}</span>' if v <= -0.01 else ""
         out.append(f"{brl(preco)} <i>· {d:%d/%m/%y}</i>{seta}")
     return "<br>".join(out)
 
@@ -537,7 +542,7 @@ def main() -> int:
                 print(f"  {x.nome[:40]:40} giro {qtd(x.giro, x.unidade):>10} · mín {qtd(x.minimo, x.unidade):>10} · "
                       f"estoque {qtd(x.estoque, x.unidade):>10} · PEDIR {qtd(x.pedir, x.unidade):>10} · "
                       f"{brl(x.valor):>12} · {x.categoria[:14]} · {x.fornecedor[:20]} · notas "
-                      + " | ".join(f"{brl(pr)} {d:%d/%m}" for pr, d, _ in x.notas)
+                      + " | ".join(f"{brl(pr)} {d:%d/%m}" for pr, d, *_r in x.notas)
                       + (" ⚠ " + x.conferir if x.conferir else ""), file=sys.stderr)
 
     pdf = None

@@ -58,6 +58,9 @@ Palavras do Emerson: "Sempre tem que atualizar os preços do sistema pelas últi
 ## Despesas pelo 3203 (06/12/2026)
 O 3203 saiu do chat do ALIV em 06/12, e a Rotina de despesas lia por lá: passou a ler direto na Evolution (`monitor/evolution_ler.py`, só leitura — nunca responde no grupo nem no privado). O Emerson pôs o 3203 no grupo "Tili — Despesas" em 06/12; o histórico antigo do grupo não abre (o WhatsApp entrega fechado), só o que chegar depois. O Josué usa a legenda "Entrada" para avisar que a mercadoria chegou com nota: essas notas entram sozinhas pela SEFAZ e quem lança é a Rotina das notas (20:30), por isso a Rotina de despesas só confere e não lança de novo (lançar pela foto duplicaria e marcaria boleto como pago). Foto de ENTRADA que for cupom pago na hora (não é NF-e) segue como despesa. As respostas `INSUMO item = ID` do Emerson são lidas na conversa dele com o 3203. O branch antigo `claude/focused-babbage-fjiomt` não é mais usado.
 
+## Norsa: conta pelo boleto (Emerson, 07/12/2026)
+Regra do Emerson: conta a pagar da Norsa vai com **valor e vencimento do boleto do DDA**, não os da nota (o boleto vem com valor e data um pouco diferentes). A Rotina das notas lança pela nota; quando o Emerson mandar o DDA, acertar a conta da Norsa pelo boleto (só valor e vencimento, sem mexer em estoque nem na nota). Primeiro acerto em 07/12: NF 1254868, de R$ 3.692,70 venc. 13/12 para R$ 3.697,20 venc. 14/12.
+
 ## Regras de segurança
 - ALIV: **só leitura**, exceto o que o script já faz.
 - **Nunca** emitir nota fiscal, lançar despesa ou enviar WhatsApp sem o Emerson pedir na sessão.

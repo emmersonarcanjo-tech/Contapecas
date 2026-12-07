@@ -1,0 +1,167 @@
+{
+ "v": 1,
+ "dia": "2026-11-29",
+ "lojas": {
+  "piz": {
+   "pedidos": 309,
+   "cancelados": 3,
+   "vendas": 23390.56,
+   "receita": 23799.35,
+   "desc_loja": 1910.16,
+   "desc_plataforma": 680.18,
+   "desc_manual": 66.76,
+   "comissao_ifood": 1257.8,
+   "desc_loja_ifood": 1843.4,
+   "receita_ifood": 9795.56,
+   "proprios": 14003.79,
+   "entregas_delivery": 235,
+   "canais": {
+    "Salão": [
+     66,
+     3983.08,
+     0
+    ],
+    "iFood": [
+     140,
+     9386.77,
+     0
+    ],
+    "App": [
+     102,
+     9978.71,
+     0
+    ],
+    "PDV delivery": [
+     1,
+     42.0,
+     0
+    ]
+   },
+   "ifood_lojas": {
+    "Burguer": [
+     54,
+     2335.69
+    ],
+    "Pizzaria": [
+     62,
+     4891.93
+    ],
+    "Pizzaria 2.0": [
+     24,
+     2159.15
+    ]
+   },
+   "motoboys": {
+    "LEONARDOPINTO DO BOMFIM": 10,
+    "Luan Augusto Cora": 15,
+    "Andre Vitor Silva dos Reis": 14,
+    "Emanuel dos Santos Guedes": 18,
+    "Flavio Gabriel Magalhães dos Santos": 11,
+    "Leandro tavares de Paula": 14,
+    "Luis Matheus Timotio dos santos": 12,
+    "Carlos Silva Dos Santos Junior": 13,
+    "Samuel Victor de matos barros": 19,
+    "Kalyson de Oliveira Santos": 10,
+    "Nivaldo Lima Brandao Junior": 14,
+    "Johnmichael teixeira dos santos": 18,
+    "Arthur De Jesus D": 10,
+    "Crisley Junio do nascimento": 13,
+    "Claudio Da Costa Nolasso": 13,
+    "Guilherme Silva Nascimento": 21,
+    "Adriano Santos de Assis Junior": 10
+   },
+   "tempos": {
+    "prod": [
+     13.0,
+     171
+    ],
+    "rua": [
+     15.0,
+     235
+    ],
+    "vida": [
+     35.0,
+     171
+    ]
+   },
+   "atrasos": 29
+  },
+  "sushi": {
+   "pedidos": 185,
+   "cancelados": 0,
+   "vendas": 12533.15,
+   "receita": 12606.45,
+   "desc_loja": 294.63,
+   "desc_plataforma": 109.11,
+   "desc_manual": 9.93,
+   "comissao_ifood": 194.44,
+   "desc_loja_ifood": 284.7,
+   "receita_ifood": 1519.09,
+   "proprios": 11087.36,
+   "entregas_delivery": 49,
+   "pecas": 2908,
+   "temakis": 21,
+   "canais": {
+    "Salão": [
+     132,
+     8207.42,
+     2146
+    ],
+    "iFood": [
+     23,
+     1445.79,
+     212
+    ],
+    "App": [
+     29,
+     2872.95,
+     549
+    ],
+    "PDV delivery": [
+     1,
+     6.99,
+     1
+    ]
+   },
+   "ifood_lojas": {
+    "Sushi & Poke": [
+     23,
+     1445.79
+    ]
+   },
+   "motoboys": {
+    "Carlos Silva Dos Santos Junior": 4,
+    "Claudio Da Costa Nolasso": 4,
+    "Adriano Santos de Assis Junior": 6,
+    "Guilherme Silva Nascimento": 3,
+    "Andre Vitor Silva dos Reis": 3,
+    "LEONARDOPINTO DO BOMFIM": 4,
+    "Johnmichael teixeira dos santos": 1,
+    "Kalyson de Oliveira Santos": 5,
+    "Arthur De Jesus D": 2,
+    "Samuel Victor de matos barros": 3,
+    "Flavio Gabriel Magalhães dos Santos": 3,
+    "Emanuel dos Santos Guedes": 3,
+    "Luan Augusto Cora": 2,
+    "Luis Matheus Timotio dos santos": 4,
+    "Crisley Junio do nascimento": 1,
+    "Nivaldo Lima Brandao Junior": 1
+   },
+   "tempos": {
+    "prod": [
+     21.0,
+     28
+    ],
+    "rua": [
+     15.0,
+     49
+    ],
+    "vida": [
+     41.0,
+     28
+    ]
+   },
+   "atrasos": 11
+  }
+ }
+}

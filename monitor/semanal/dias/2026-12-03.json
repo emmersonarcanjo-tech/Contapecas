@@ -1,0 +1,146 @@
+{
+ "v": 1,
+ "dia": "2026-12-03",
+ "lojas": {
+  "piz": {
+   "pedidos": 193,
+   "cancelados": 3,
+   "vendas": 12618.91,
+   "receita": 13364.87,
+   "desc_loja": 1273.48,
+   "desc_plataforma": 922.64,
+   "desc_manual": 80.37,
+   "comissao_ifood": 905.54,
+   "desc_loja_ifood": 1193.11,
+   "receita_ifood": 7011.65,
+   "proprios": 6353.22,
+   "entregas_delivery": 144,
+   "canais": {
+    "Salão": [
+     40,
+     2059.69,
+     0
+    ],
+    "iFood": [
+     110,
+     6265.69,
+     0
+    ],
+    "App": [
+     42,
+     4104.64,
+     0
+    ],
+    "PDV delivery": [
+     1,
+     188.89,
+     0
+    ]
+   },
+   "ifood_lojas": {
+    "Pizzaria": [
+     42,
+     2646.82
+    ],
+    "Pizzaria 2.0": [
+     25,
+     2105.36
+    ],
+    "Burguer": [
+     43,
+     1513.51
+    ]
+   },
+   "motoboys": {
+    "Breno Jesus de Souza": 20,
+    "João Vitor Santos Ramos": 15,
+    "Matheus Emilio Ferreira": 15,
+    "Emanuel dos Santos Guedes": 16,
+    "Adriano Santos de Assis Junior": 16,
+    "Rodrigo Santana Massaranduba Filho": 17,
+    "Ricardo Gomes Camilo": 15,
+    "Kalyson de Oliveira Santos": 13,
+    "Carlos Silva Dos Santos Junior": 14
+   },
+   "tempos": {
+    "prod": [
+     12.0,
+     74
+    ],
+    "rua": [
+     13.0,
+     141
+    ],
+    "vida": [
+     31.0,
+     74
+    ]
+   },
+   "atrasos": 5
+  },
+  "sushi": {
+   "pedidos": 138,
+   "cancelados": 0,
+   "vendas": 8202.54,
+   "receita": 8211.49,
+   "desc_loja": 73.97,
+   "desc_plataforma": 20.99,
+   "desc_manual": 0.98,
+   "comissao_ifood": 62.1,
+   "desc_loja_ifood": 72.99,
+   "receita_ifood": 485.17,
+   "proprios": 7726.32,
+   "entregas_delivery": 25,
+   "pecas": 1913,
+   "temakis": 25,
+   "canais": {
+    "Salão": [
+     110,
+     5861.22,
+     1466
+    ],
+    "App": [
+     23,
+     1865.1,
+     308
+    ],
+    "iFood": [
+     5,
+     476.22,
+     139
+    ]
+   },
+   "ifood_lojas": {
+    "Sushi & Poke": [
+     5,
+     476.22
+    ]
+   },
+   "motoboys": {
+    "Adriano Santos de Assis Junior": 1,
+    "Rodrigo Santana Massaranduba Filho": 2,
+    "Matheus Emilio Ferreira": 6,
+    "Carlos Silva Dos Santos Junior": 4,
+    "Emanuel dos Santos Guedes": 6,
+    "Breno Jesus de Souza": 2,
+    "Kalyson de Oliveira Santos": 1,
+    "Ricardo Gomes Camilo": 3
+   },
+   "tempos": {
+    "prod": [
+     15.0,
+     20
+    ],
+    "rua": [
+     12.0,
+     25
+    ],
+    "vida": [
+     33.0,
+     20
+    ]
+   },
+   "atrasos": 3
+  }
+ }
+}

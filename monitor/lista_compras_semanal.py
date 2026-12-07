@@ -18,6 +18,10 @@ Como calcula, por loja:
   • Últimas 2 notas: em cada item, o preço unitário e a data de emissão das duas últimas notas de compra
     (notas de entrada lançadas no ALIV, até NOTAS_DIAS dias atrás; item de bonificação não conta).
     Serve para ver se o preço subiu antes de pedir.
+  • Sushi sem nota própria (Emerson, 07/12/2026): o que a Pizzaria compra e transfere para o Sushi (Coca e
+    qualquer outro item) não tem nota no Sushi. Nesses, a lista usa o preço e a data das últimas notas do
+    mesmo produto na Pizzaria (par pelo nome e pela unidade; "garrafa"/"vidro" = retornável, não casa com PET)
+    e marca "nota da Pizzaria". O que não tem par sai no registro da Rotina.
   • Ficam fora: preparos (receitas), insumos pausados e insumos sem saída (ou quase) nas 4 semanas.
   • Solicitações da equipe: lê (só leitura, sem responder) o grupo de WhatsApp "SOLICITAÇÃO DE COMPRAS"
     pelo número dos relatórios (Evolution) e mostra no PDF o que foi pedido nos últimos 7 dias, como foi
@@ -101,6 +105,7 @@ class Item:
     fornecedor: str = ""
     conferir: str = ""
     notas: tuple = ()          # até 2: (preço unitário, data de emissão, nº da nota, fornecedor)
+    ref: str = ""              # "nota da Pizzaria (…)" quando o preço veio da outra loja
 
     @property
     def valor(self) -> float:
@@ -170,6 +175,9 @@ def categoria_de(nome: str, cat_aliv: str = "") -> str:
     return c if c and sem_acento(c) not in ("insumos gerais", "sem categoria", "none") else "Outros"
 
 
+_NOTAS_LIDAS: dict = {}
+
+
 def ultimas_notas(api: Aliv, ids: set[int], agora: datetime) -> dict[int, list[tuple]]:
     """insumo → até 2 (preço unitário, data de emissão, nº), das notas de entrada lançadas no ALIV, da mais nova
     para a mais antiga. Lê nota por nota até achar duas de cada insumo pedido ou passar de NOTAS_DIAS dias.
@@ -195,7 +203,10 @@ def ultimas_notas(api: Aliv, ids: set[int], agora: datetime) -> dict[int, list[t
         if not falta:
             break
         try:
-            itens = (api.get(f"/admin/inventory/invoice/{n['id']}/details") or {}).get("items") or []
+            ch = (id(api), n["id"])
+            if ch not in _NOTAS_LIDAS:                 # a mesma nota serve à lista da loja e à referência do Sushi
+                _NOTAS_LIDAS[ch] = (api.get(f"/admin/inventory/invoice/{n['id']}/details") or {}).get("items") or []
+            itens = _NOTAS_LIDAS[ch]
         except Exception:
             continue
         for it in itens:
@@ -243,6 +254,7 @@ def coletar(api: Aliv, agora: datetime, jan: list | None = None) -> list[Item]:
                         custo=num(i.get("cost")),
                         conferir="estoque negativo no ALIV" if estoque < -0.001 else ""))
         out[-1]._id = int(i["id"])                 # type: ignore[attr-defined]
+        out[-1]._nomes = (str(i.get("display_name") or ""), str(i.get("name") or ""))   # type: ignore[attr-defined]
     notas = ultimas_notas(api, {x._id for x in out if x.pedir > 0}, agora)   # type: ignore[attr-defined]
     for x in out:                                   # fornecedor e últimas notas: só de quem entra na lista
         if x.pedir <= 0:
@@ -257,9 +269,80 @@ def coletar(api: Aliv, agora: datetime, jan: list | None = None) -> list[Item]:
         x.notas = tuple(notas.get(x._id, ()))   # type: ignore[attr-defined]
         if x.notas and x.notas[0][3]:               # fornecedor = o da última nota (vale também para estoque zerado)
             x.fornecedor = x.notas[0][3]
+    return ordenar(out)
+
+
+def ordenar(itens: list[Item]) -> list[Item]:
     ordem = {c: n for n, (c, _) in enumerate(CATEGORIAS)}
-    return sorted(out, key=lambda x: (ordem.get(x.categoria, len(ordem) + (x.categoria == "Outros")), x.categoria.lower(),
-                                      sem_acento(x.fornecedor) or "~", sem_acento(x.nome)))
+    return sorted(itens, key=lambda x: (ordem.get(x.categoria, len(ordem) + (x.categoria == "Outros")), x.categoria.lower(),
+                                        sem_acento(x.fornecedor) or "~", sem_acento(x.nome)))
+
+
+# Palavras que não mudam o produto (embalagem, jeito de escrever) e apelidos das notas, para achar o mesmo
+# item nas duas lojas. "garrafa" e "vidro" ficam: são o retornável, outro produto e outro preço.
+_SEM_PESO = {"de", "da", "do", "com", "c", "refrig", "refrigerante", "orig", "original", "pet", "lt", "lata", "color",
+             "colorcx12", "long", "neck", "extra", "fr", "crys", "crystal", "cerveja", "un", "und", "lts"}
+_APELIDOS = ((r"\bcc\b", "coca cola"), (r"coca-cola", "coca cola"), (r"sem acucar|s/ ?acuc\w*\.?|zero acucar", "zero"),
+             (r"\bam\b", "agua mineral"), (r"c/ ?gas", "com gas"), (r"s/ ?gas", "sem gas"))
+
+
+def chave_produto(nome: str) -> frozenset:
+    """'CC SEM ACUCAR PET 1L' e 'Coca-Cola 1L Zero' → a mesma chave {coca, cola, zero, 1000ml}."""
+    n = sem_acento(nome)
+    for de, para in _APELIDOS:
+        n = re.sub(de, para, n)
+    vol = ""
+    m = re.search(r"(\d+(?:[.,]\d+)?)\s*(ml|l|lts?|kg|g)\b", n)
+    if m:
+        q, u = float(m.group(1).replace(",", ".")), m.group(2)
+        vol = f"{q * 1000:g}{'ml' if u[0] == 'l' else 'g'}" if u in ("l", "lt", "lts", "kg") else f"{q:g}{u}"
+        n = n[:m.start()] + " " + n[m.end():]
+    tok = {t for t in re.split(r"[^a-z0-9]+", n) if t and t not in _SEM_PESO and not t.isdigit()}
+    if "gas" in tok and "sem" in tok:                 # "sem gás" ≠ "com gás"
+        tok = (tok - {"sem", "gas"}) | {"semgas"}
+    tok.discard("sem")
+    return frozenset(tok | ({vol} if vol else set())) if tok else frozenset()
+
+
+def referencia_da_pizzaria(api_piz: Aliv, itens: list[Item], agora: datetime) -> tuple[list[str], list[str]]:
+    """Item do Sushi sem nota própria (a Pizzaria compra e transfere, ex.: Coca): usa o preço e a data das
+    últimas notas do MESMO produto na Pizzaria (Emerson, 07/12/2026). O par é pelo nome (chave_produto) e
+    pela mesma unidade de compra; se houver mais de um cadastro igual na Pizzaria, vale o de nota mais nova.
+    Devolve (itens que ganharam preço, itens que ficaram sem par)."""
+    alvo = [x for x in itens if x.pedir > 0 and not x.notas]
+    if not alvo:
+        return [], []
+    ing = (api_piz.get("/admin/inventory/api/ingredients") or {}).get("ingredients") or []
+    por_chave: dict[frozenset, list[dict]] = {}
+    for i in ing:
+        for nm in {str(i.get("display_name") or ""), str(i.get("name") or "")}:
+            k = chave_produto(nm)
+            if k and i not in por_chave.setdefault(k, []):
+                por_chave[k].append(i)
+    cand: dict[int, list[dict]] = {}
+    for x in alvo:
+        vistos: list[dict] = []
+        for nm in getattr(x, "_nomes", (x.nome,)):
+            for i in por_chave.get(chave_produto(nm), []):
+                un = str(i.get("purchase_unit") or i.get("unit") or i.get("unit_name") or "").lower()
+                if i not in vistos and (not un or not x.unidade or un == x.unidade.lower()):
+                    vistos.append(i)
+        cand[id(x)] = vistos
+    notas = ultimas_notas(api_piz, {int(i["id"]) for v in cand.values() for i in v}, agora)
+    com, sem = [], []
+    for x in alvo:
+        pares = [(notas[int(i["id"])], i) for i in cand[id(x)] if notas.get(int(i["id"]))]
+        # preço fora de 1/3 a 3× o custo do cadastro do Sushi = não é o mesmo produto (ou unidade diferente)
+        fora = [t for t in pares if x.custo > 0 and not (x.custo / 3 <= t[0][0][0] <= x.custo * 3)]
+        pares = [t for t in pares if t not in fora]
+        if not pares:
+            sem.append(x.nome + (f" (par na Pizzaria com preço muito diferente: {brl(fora[0][0][0][0])} × cadastro {brl(x.custo)})" if fora else ""))
+            continue
+        ns, i = max(pares, key=lambda t: t[0][0][1])
+        x.notas, x.fornecedor = tuple(ns), ns[0][3] or x.fornecedor
+        x.ref = f"nota da Pizzaria ({str(i.get('display_name') or i.get('name'))[:28]})"
+        com.append(f"{x.nome} ← {i.get('display_name') or i.get('name')}: {brl(ns[0][0])} em {ns[0][1]:%d/%m}")
+    return com, sem
 
 
 def solicitacoes(api: Aliv, agora: datetime, dias: int = DIAS_GRUPO) -> dict:
@@ -401,6 +484,8 @@ def _notas_html(x: Item) -> str:
             else:
                 seta = f' <span class="up">▲{v:.0%}</span>' if v >= 0.01 else f' <span class="dn">▼{-v:.0%}</span>' if v <= -0.01 else ""
         out.append(f"{brl(preco)} <i>· {d:%d/%m/%y}</i>{seta}")
+    if x.ref:
+        out.append("<i>nota da Pizzaria</i>")
     return "<br>".join(out)
 
 
@@ -439,7 +524,8 @@ def html_lista(lojas: dict[str, list[Item]], agora: datetime, sol: dict | None =
                "Valor = quantidade × custo atual do cadastro. Só entram insumos com ficha técnica e saída no período. "
                "Itens agrupados por categoria e, dentro dela, por fornecedor (o da última nota). "
                "Últimas 2 notas = preço por unidade do cadastro e data de emissão das duas últimas notas de compra no ALIV, "
-               "a mais nova em cima; ▲ subiu e ▼ caiu em relação à nota anterior; bonificação não conta.")
+               "a mais nova em cima; ▲ subiu e ▼ caiu em relação à nota anterior; bonificação não conta. "
+               "No Sushi, item que a Pizzaria compra e transfere (ex.: Coca) mostra o preço da nota da Pizzaria.")
         if conf:
             obs += (f' <span class="al">⚠ {len(conf)} item(ns) com estoque negativo no ALIV</span> '
                     "(contados como zero): " + e(", ".join(x.nome[:30] for x in conf[:12])) + ("…" if len(conf) > 12 else "") + ".")
@@ -516,6 +602,7 @@ def main() -> int:
     lojas: dict[str, list[Item]] = {}
     notas: dict = {}
     envio = None
+    apis: dict = {}
     for nome in ([a.loja] if a.loja else list(LOJAS)):
         u, p = LOJAS[nome]
         if not os.environ.get(u) or not os.environ.get(p):
@@ -528,10 +615,23 @@ def main() -> int:
             if not a.sexta:
                 notas[nome] = chegadas(api, agora)
             envio = envio or api
+            apis[nome] = api
         except (AlivError, OSError) as e:
             print(f"Tili — Lista de compras {agora:%d/%m} — ERRO no ALIV ({nome})\n\n{e}")
             return 1
 
+    if "Sushi" in lojas:                              # preço de referência do que a Pizzaria compra para o Sushi
+        try:
+            piz = apis.get("Pizzaria")
+            if piz is None:
+                piz = Aliv(os.environ[LOJAS["Pizzaria"][0]], os.environ[LOJAS["Pizzaria"][1]])
+                piz.login()
+            com, sem = referencia_da_pizzaria(piz, lojas["Sushi"], agora)
+            lojas["Sushi"] = ordenar(lojas["Sushi"])
+            print("\n== Sushi: preço pela nota da Pizzaria\n  " + "\n  ".join(com or ["(nenhum)"])
+                  + "\n== Sushi: sem nota nem par na Pizzaria\n  " + "\n  ".join(sem or ["(nenhum)"]), file=sys.stderr)
+        except (AlivError, OSError, KeyError) as e:
+            print(f"AVISO: referência da Pizzaria não lida ({e}).", file=sys.stderr)
     sol = solicitacoes(envio, agora, max(1, agora.weekday()) if a.sexta else DIAS_GRUPO)
     texto = resumo(lojas, agora, sol, a.sexta)
     print(texto)

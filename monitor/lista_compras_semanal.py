@@ -559,6 +559,9 @@ def main() -> int:
     enviados = 0
     for var in (DESTINOS[:1] if a.so_emerson else DESTINOS):
         fone = re.sub(r"\D", "", os.environ.get(var, ""))
+        if not fone and var != "WHATSAPP_EMERSON":      # sem a variável, usa o número do mesmo nome na lista das despesas
+            from previsao_motoboys import fone_remetente   # (igual à previsão de motoboys; em 07/12 o Josué ficou sem a lista)
+            fone = re.sub(r"\D", "", fone_remetente(var) or "")
         if not fone:
             print(f"WHATSAPP: {var} não definida — pulado.", file=sys.stderr)
             continue

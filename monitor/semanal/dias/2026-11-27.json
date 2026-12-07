@@ -1,0 +1,140 @@
+{
+ "v": 1,
+ "dia": "2026-11-27",
+ "lojas": {
+  "piz": {
+   "pedidos": 226,
+   "cancelados": 1,
+   "vendas": 16355.28,
+   "receita": 16706.89,
+   "desc_loja": 1220.91,
+   "desc_plataforma": 503.5,
+   "desc_manual": 32.94,
+   "comissao_ifood": 858.2,
+   "desc_loja_ifood": 1187.97,
+   "receita_ifood": 6704.71,
+   "proprios": 10002.18,
+   "entregas_delivery": 155,
+   "canais": {
+    "iFood": [
+     92,
+     6353.1,
+     0
+    ],
+    "Salão": [
+     52,
+     2387.9,
+     0
+    ],
+    "App": [
+     81,
+     7532.38,
+     0
+    ],
+    "PDV delivery": [
+     1,
+     81.9,
+     0
+    ]
+   },
+   "ifood_lojas": {
+    "Burguer": [
+     41,
+     1524.71
+    ],
+    "Pizzaria": [
+     41,
+     3814.82
+    ],
+    "Pizzaria 2.0": [
+     10,
+     1013.57
+    ]
+   },
+   "motoboys": {
+    "Alexsandro Santana de Ecio": 7,
+    "Leandro tavares de Paula": 7,
+    "Ian Mendes dos Santos": 9,
+    "Vanderson Silva Rocha": 7,
+    "Enzo emanuel matos martins": 7,
+    "Matheus Emilio Ferreira": 10,
+    "Luis Matheus Timotio dos santos": 6,
+    "Marcos Vinicius silva de sousa": 5,
+    "Johnmichael teixeira dos santos": 9,
+    "Guilherme Silva Nascimento": 9,
+    "Adriano Santos de Assis Junior": 8,
+    "Flavio Gabriel Magalhães dos Santos": 7,
+    "Emanuel dos Santos Guedes": 8,
+    "LEONARDOPINTO DO BOMFIM": 6,
+    "Crisley Junio do nascimento": 6,
+    "Luan Augusto Cora": 8,
+    "Samuel Victor de matos barros": 9,
+    "Kalyson de Oliveira Santos": 4,
+    "Ricardo Gomes Camilo": 7,
+    "Ivito Reis Santos": 5,
+    "Rodrigo Santana Massaranduba Filho": 5,
+    "Claudio Oliveira D": 6
+   },
+   "tempos": {
+    "prod": [
+     13.0,
+     102
+    ],
+    "rua": [
+     15.0,
+     155
+    ],
+    "vida": [
+     33.0,
+     102
+    ]
+   },
+   "atrasos": 15
+  },
+  "sushi": {
+   "pedidos": 273,
+   "cancelados": 0,
+   "vendas": 14849.41,
+   "receita": 14849.41,
+   "desc_loja": 0.0,
+   "desc_plataforma": 0.0,
+   "desc_manual": 0.0,
+   "comissao_ifood": 0.0,
+   "desc_loja_ifood": 0.0,
+   "receita_ifood": 0.0,
+   "proprios": 14849.41,
+   "entregas_delivery": 0,
+   "pecas": 4615,
+   "temakis": 137,
+   "canais": {
+    "Salão": [
+     265,
+     14290.34,
+     4556
+    ],
+    "App": [
+     8,
+     559.07,
+     59
+    ]
+   },
+   "ifood_lojas": {},
+   "motoboys": {},
+   "tempos": {
+    "prod": [
+     0.0,
+     0
+    ],
+    "rua": [
+     0.0,
+     0
+    ],
+    "vida": [
+     0.0,
+     0
+    ]
+   },
+   "atrasos": 0
+  }
+ }
+}

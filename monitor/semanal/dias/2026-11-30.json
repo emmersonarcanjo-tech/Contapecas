@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "dia": "2026-11-30",
+ "lojas": {
+  "piz": {
+   "pedidos": 1,
+   "cancelados": 1,
+   "vendas": 121.4,
+   "receita": 121.4,
+   "desc_loja": 0.0,
+   "desc_plataforma": 0.0,
+   "desc_manual": 0.0,
+   "comissao_ifood": 0.0,
+   "desc_loja_ifood": 0.0,
+   "receita_ifood": 0.0,
+   "proprios": 121.4,
+   "entregas_delivery": 1,
+   "canais": {
+    "App": [
+     1,
+     121.4,
+     0
+    ]
+   },
+   "ifood_lojas": {},
+   "motoboys": {
+    "Crisley Junio do nascimento": 1
+   },
+   "tempos": {
+    "prod": [
+     16.0,
+     1
+    ],
+    "rua": [
+     12.0,
+     1
+    ],
+    "vida": [
+     1393.0,
+     1
+    ]
+   },
+   "atrasos": 1
+  },
+  "sushi": {
+   "pedidos": 0,
+   "cancelados": 0,
+   "vendas": 0.0,
+   "receita": 0.0,
+   "desc_loja": 0.0,
+   "desc_plataforma": 0.0,
+   "desc_manual": 0.0,
+   "comissao_ifood": 0.0,
+   "desc_loja_ifood": 0.0,
+   "receita_ifood": 0.0,
+   "proprios": 0.0,
+   "entregas_delivery": 0,
+   "pecas": 0,
+   "temakis": 0,
+   "canais": {},
+   "ifood_lojas": {},
+   "motoboys": {},
+   "tempos": {
+    "prod": [
+     0.0,
+     0
+    ],
+    "rua": [
+     0.0,
+     0
+    ],
+    "vida": [
+     0.0,
+     0
+    ]
+   },
+   "atrasos": 0
+  }
+ }
+}

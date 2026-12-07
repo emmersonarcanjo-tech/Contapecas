@@ -1,0 +1,150 @@
+{
+ "v": 1,
+ "dia": "2026-11-24",
+ "lojas": {
+  "piz": {
+   "pedidos": 205,
+   "cancelados": 2,
+   "vendas": 11681.38,
+   "receita": 12309.03,
+   "desc_loja": 851.0,
+   "desc_plataforma": 745.91,
+   "desc_manual": 19.97,
+   "comissao_ifood": 603.52,
+   "desc_loja_ifood": 831.03,
+   "receita_ifood": 4702.99,
+   "proprios": 7606.04,
+   "entregas_delivery": 162,
+   "canais": {
+    "App": [
+     88,
+     6252.66,
+     0
+    ],
+    "Salão": [
+     34,
+     1241.41,
+     0
+    ],
+    "iFood": [
+     80,
+     4075.34,
+     0
+    ],
+    "PDV delivery": [
+     3,
+     111.97,
+     0
+    ]
+   },
+   "ifood_lojas": {
+    "Pizzaria": [
+     35,
+     1729.97
+    ],
+    "Burguer": [
+     32,
+     1295.39
+    ],
+    "Pizzaria 2.0": [
+     13,
+     1049.98
+    ]
+   },
+   "motoboys": {
+    "Alexsandro Santana de Ecio": 16,
+    "Rodrigo Santana Massaranduba Filho": 13,
+    "Pablo Deivid D": 14,
+    "Adriano Santos de Assis Junior": 13,
+    "Breno Jesus de Souza": 15,
+    "Ian Mendes dos Santos": 13,
+    "Guilherme Silva Nascimento": 24,
+    "Luan Augusto Cora": 13,
+    "Samuel Victor de matos barros": 15,
+    "Gustavo Cardoso Carvalho": 17,
+    "Carlos Silva Dos Santos Junior": 8
+   },
+   "tempos": {
+    "prod": [
+     12.0,
+     124
+    ],
+    "rua": [
+     13.0,
+     161
+    ],
+    "vida": [
+     31.0,
+     124
+    ]
+   },
+   "atrasos": 10
+  },
+  "sushi": {
+   "pedidos": 97,
+   "cancelados": 1,
+   "vendas": 6158.62,
+   "receita": 6190.07,
+   "desc_loja": 164.73,
+   "desc_plataforma": 58.78,
+   "desc_manual": 0.93,
+   "comissao_ifood": 137.95,
+   "desc_loja_ifood": 163.8,
+   "receita_ifood": 1077.76,
+   "proprios": 5112.31,
+   "entregas_delivery": 29,
+   "pecas": 1631,
+   "temakis": 13,
+   "canais": {
+    "iFood": [
+     14,
+     1046.31,
+     272
+    ],
+    "App": [
+     17,
+     1793.85,
+     424
+    ],
+    "Salão": [
+     66,
+     3318.46,
+     935
+    ]
+   },
+   "ifood_lojas": {
+    "Sushi & Poke": [
+     14,
+     1046.31
+    ]
+   },
+   "motoboys": {
+    "Samuel Victor de matos barros": 5,
+    "Pablo Deivid D": 5,
+    "Gustavo Cardoso Carvalho": 2,
+    "Rodrigo Santana Massaranduba Filho": 3,
+    "Luan Augusto Cora": 2,
+    "Alexsandro Santana de Ecio": 2,
+    "Guilherme Silva Nascimento": 2,
+    "Ian Mendes dos Santos": 5,
+    "Adriano Santos de Assis Junior": 2,
+    "Breno Jesus de Souza": 1
+   },
+   "tempos": {
+    "prod": [
+     21.0,
+     15
+    ],
+    "rua": [
+     15.0,
+     29
+    ],
+    "vida": [
+     41.0,
+     15
+    ]
+   },
+   "atrasos": 4
+  }
+ }
+}

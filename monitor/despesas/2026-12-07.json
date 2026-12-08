@@ -1,0 +1,33 @@
+{
+ "dia": "2026-12-07",
+ "despesas": [
+  {
+   "wamid": "3A92C3F19F005D350115",
+   "id": "3A92C3F19F005D350115",
+   "data": "2026-12-07",
+   "hora": "17:03",
+   "remetente": "Josué Ruas",
+   "telefone": "…3046",
+   "origem": "privado",
+   "tipo": "entrada",
+   "texto": "Entrada",
+   "descricao": "",
+   "valor": null,
+   "fotos": [
+    {
+     "wamid": "3A92C3F19F005D350115",
+     "tipo": "image",
+     "mime": "image/jpeg",
+     "arquivo": "2026-12-07/2026-12-07_1703_josue-ruas_350115_1.jpg"
+    }
+   ],
+   "lancamento": {
+    "ok": true,
+    "entrada": true,
+    "situacao": "já está lançada no ALIV (Pizzaria)"
+   }
+  }
+ ],
+ "total": 0,
+ "atualizado": "2026-12-08T00:07-03:00"
+}

@@ -82,6 +82,17 @@ class Evolution:
             if len(d) in (10, 11):
                 d = "55" + d
             out.append(f"{d}@s.whatsapp.net")
+        # Quem não está em nenhum grupo com o 3203: a conversa privada pode estar guardada no @lid.
+        # A lista de conversas traz o @lid e, na última mensagem, o número de verdade (remoteJidAlt).
+        try:
+            conversas = self._chamar("POST", f"/chat/findChats/{self.inst}", {})
+        except AlivError:
+            conversas = []
+        for c in conversas if isinstance(conversas, list) else []:
+            jid = str(c.get("remoteJid") or "")
+            alt = str(((c.get("lastMessage") or {}).get("key") or {}).get("remoteJidAlt") or "")
+            if jid.endswith("@lid") and mesmo_fone(alt, telefone) and jid not in out:
+                out.append(jid)
         return out
 
     def fone_do_lid(self, jid: str) -> str:

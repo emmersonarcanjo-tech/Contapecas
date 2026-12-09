@@ -1,5 +1,5 @@
 <title>RH Tili</title>
-<meta name="claude:search" content="Demonstração do RH Tili, sistema de recursos humanos da Tili Pizzaria e Tili Sushi. Painel com colaboradores, admissões e pendências, e abas de Admissões, Adiantamentos e Folha. No adiantamento dá para simular valor, limite, parcelas e em quais folhas cai o desconto. É só uma demonstração: nada é enviado nem lançado.">
+<meta name="claude:search" content="Demonstração do RH Tili, sistema de recursos humanos da Tili Pizzaria e Tili Sushi. Painel com colaboradores, admissões e pendências, e abas de Admissões, Adiantamentos e Folha. O vale do dia 20 é automático: 40% do salário para todos, com desconto no saldo do dia 5. É só uma demonstração: nada é enviado nem lançado.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
@@ -45,30 +45,28 @@ footer{color:var(--mut);font-size:12.5px;padding-block:0 30px}
 </style>
 <header><div class="wrap"><div class="brand"><b>RH</b> Tili</div><span class="demo">Demonstração · nada é enviado nem lançado</span></div></header>
 <div class="wrap"><main>
-<div class="aviso"><b>Primeira versão, só para ver como fica.</b> Os colaboradores e salários vêm do ALIV (lojas 150 e 155, só leitura, em <span id="gerado"></span>). Os pedidos de adiantamento são exemplos. Nenhuma mensagem sai para funcionário e nenhum desconto entra na folha.</div>
+<div class="aviso"><b>Primeira versão, só para ver como fica.</b> Os colaboradores e salários vêm do ALIV (lojas 150 e 155, só leitura, em <span id="gerado"></span>). Nenhuma mensagem sai para funcionário e nenhum desconto entra na folha.</div>
 <section class="kpis" id="kpis"></section>
 <nav class="tabs" role="tablist" id="tabs"></nav>
 
 <section id="t-adiant">
  <div class="grid2">
   <div class="box">
-   <h2>Novo pedido de adiantamento (vale do dia 20)</h2>
-   <label for="colab">Colaborador</label><select id="colab"></select>
-   <label for="valor">Valor pedido (R$)</label><input id="valor" type="number" min="50" step="50" value="400" inputmode="numeric">
-   <div class="lim" id="lim"></div>
-   <div class="erro" id="erro" hidden></div>
-   <ul class="parc" id="plano"></ul>
-   <button class="cta" id="aprovar">Aprovar e avisar no WhatsApp</button>
+   <h2>Vale do dia 20 — lote do mês</h2>
+   <div class="filtro" id="vloja"></div>
+   <div class="lim" id="vres"></div>
+   <ul class="parc" id="vplano"></ul>
+   <button class="cta" id="aprovar">Aprovar o lote e avisar no WhatsApp</button>
    <div class="msg" id="msg" hidden></div>
   </div>
-  <div class="box"><h2>Pedidos</h2><div class="ped" id="pedidos"></div></div>
+  <div class="box"><h2>Quem recebe</h2><div class="ped" id="pedidos"></div></div>
  </div>
- <p class="sub" style="margin-top:12px"><b>Regras (Emerson, 09/12/2026):</b> limite de <b>40% do salário</b>. O adiantamento é o próprio vale do dia 20, dentro desses 40%, e não soma por fora. Pagamento de uma vez só, sem parcelar. O desconto cai inteiro no saldo do dia 5.</p>
+ <p class="sub" style="margin-top:12px"><b>Regras (Emerson, 09/12/2026):</b> o vale do dia 20 é <b>automático para todos</b>, sem precisar pedir: <b>40% do salário</b>, de uma vez só. É o único adiantamento, não soma nada por fora. O desconto cai inteiro no saldo do dia 5. Quem tem menos de 15 dias de casa no dia 20 não recebe vale e recebe tudo no dia 5 (regra que a folha da Tili já usa).</p>
 </section>
 
 <section id="t-adm" hidden><div class="box"><h2>Admissões dos últimos 90 dias</h2><div class="tw"><table id="tadm"></table></div><p class="sub" style="margin-top:10px">Lista pelo cadastro do ALIV. Documentos, contrato e envio à contabilidade ficam para a próxima etapa. Sem eSocial, e-CAC ou assinatura nesta versão.</p></div></section>
 
-<section id="t-folha" hidden><div class="box"><h2>Folha — prévia do mês</h2><div class="filtro" id="floja"></div><div class="tw"><table id="tfolha"></table></div><p class="sub" style="margin-top:10px">O vale do dia 20 é o adiantamento aprovado, até 40% do salário; o saldo do dia 5 é o salário menos o vale. A coluna de vale mostra só os pedidos aprovados nesta tela (exemplos). Não inclui descontos legais, faltas nem benefícios.</p></div></section>
+<section id="t-folha" hidden><div class="box"><h2>Folha — prévia do mês</h2><div class="filtro" id="floja"></div><div class="tw"><table id="tfolha"></table></div><p class="sub" style="margin-top:10px">Vale automático de 40% do salário no dia 20; o saldo do dia 5 é o salário menos o vale. Não inclui descontos legais, faltas nem benefícios.</p></div></section>
 </main>
 <footer>RH Tili · Tili Pizzaria e Tili Sushi · Porto Seguro-BA · demonstração</footer></div>
 <script>
@@ -76,32 +74,27 @@ const D=__DADOS__;
 const LIM=0.40, $=id=>document.getElementById(id), brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const hoje=new Date(D.gerado+'T12:00:00'); $('gerado').textContent=hoje.toLocaleDateString('pt-BR');
-const C=D.colab; const nparc=1; let loja='Todas';
+const C=D.colab; let loja='Todas', vl='Todas', aprov=false;
 function folhas(n){const o=[];let m=hoje.getMonth()+1,a=hoje.getFullYear();for(let i=0;i<n;i++){if(m>11){m=0;a++}o.push('Saldo de 05/'+MES[m]+'/'+a);m++}return o}
-let ped=D.exemplos.map(e=>({...e,st:e.st||'pend'}));
-function kpis(){const pend=ped.filter(p=>p.st==='pend').length;
- $('kpis').innerHTML=[[C.length,'Colaboradores'],[D.adm.length,'Admissões (90 dias)'],[pend,'Vales a aprovar'],[D.pend,'Cadastros com pendência']].map(k=>`<div class="kpi"><div class="n">${k[0]}</div><div class="l">${k[1]}</div></div>`).join('')}
-const TABS=[['t-adiant','Adiantamentos'],['t-adm','Admissões'],['t-folha','Folha']];
+const dia20=new Date(hoje.getFullYear(),hoje.getMonth(),20,12);
+function vale(c){if(c.adm){const d=(dia20-new Date(c.adm+'T12:00:00'))/864e5;if(d<15)return 0}return Math.round(c.sal*LIM*100)/100}
+function kpis(){$('kpis').innerHTML=[[C.length,'Colaboradores'],[D.adm.length,'Admissões (90 dias)'],[brl(C.reduce((s,c)=>s+vale(c),0)),'Vale do dia 20'],[D.pend,'Cadastros com pendência']].map(k=>`<div class="kpi"><div class="n">${k[0]}</div><div class="l">${k[1]}</div></div>`).join('')}
+const TABS=[['t-adiant','Vale do dia 20'],['t-adm','Admissões'],['t-folha','Folha']];
 $('tabs').innerHTML=TABS.map((t,i)=>`<button role="tab" id="tab-${t[0]}" aria-selected="${i==0}" data-t="${t[0]}">${t[1]}</button>`).join('');
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;TABS.forEach(t=>{$(t[0]).hidden=t[0]!==b.dataset.t;$('tab-'+t[0]).setAttribute('aria-selected',t[0]===b.dataset.t)})};
-$('colab').innerHTML=C.map((c,i)=>`<option value="${i}">${c.nome} · ${c.cargo} · ${c.loja}</option>`).join('');
-function usado(i){return ped.filter(p=>p.i===i&&p.st!=='neg').reduce((s,p)=>s+p.valor,0)}
-function sim(){const i=+$('colab').value,c=C[i],v=+$('valor').value||0,lim=Math.floor(c.sal*LIM),us=usado(i),disp=Math.max(lim-us,0),ok=v>=50&&v<=disp;
- const pct=Math.min((us+v)/lim*100,100);
- $('lim').innerHTML=`Salário ${brl(c.sal)} · limite do vale (40%): <b>${brl(lim)}</b><br>Já pedido neste mês: ${brl(us)} · <b>disponível: ${brl(disp)}</b><div class="bar"><i class="${ok||v==0?'':'over'}" style="width:${pct}%"></i></div>`;
- $('erro').hidden=ok||v==0; if(!ok&&v>0)$('erro').textContent=v<50?'O valor mínimo é R$ 50,00.':'O pedido passa do limite disponível. Reduza para até '+brl(disp)+'.';
- const pv=Math.round(v/nparc*100)/100; $('plano').innerHTML=ok?`<li><span>Pago no vale do dia 20</span><b>${brl(v)}</b></li><li><span>Desconto de uma vez · ${folhas(1)[0]}</span><b>− ${brl(v)}</b></li>`:'';
- $('aprovar').disabled=!ok; $('msg').hidden=true; return {i,c,v,ok,pv}}
-$('colab').onchange=sim; $('valor').oninput=sim;
-$('aprovar').onclick=()=>{const s=sim();if(!s.ok)return;ped.unshift({i:s.i,valor:s.v,n:nparc,st:'ok',novo:true});
- $('msg').hidden=false;$('msg').textContent='Demonstração: vale de '+brl(s.v)+' aprovado só nesta tela. Nenhuma mensagem foi enviada a '+s.c.nome.split(' ')[0]+' e nada foi lançado na folha nem no ALIV.';
- render();$('aprovar').disabled=true};
+$('vloja').onclick=e=>{const b=e.target.closest('button');if(!b)return;vl=b.dataset.l;render()};
+$('aprovar').onclick=()=>{aprov=true;$('msg').hidden=false;$('msg').textContent='Demonstração: lote do vale aprovado só nesta tela. Nenhuma mensagem foi enviada aos funcionários e nada foi lançado na folha nem no ALIV.';render()};
 function render(){kpis();
- $('pedidos').innerHTML=ped.map((p,k)=>{const c=C[p.i],pv=p.valor/p.n;return `<article><div class="top"><span>${c.nome}</span><span>${brl(p.valor)}</span></div><div class="sub">${c.cargo} · ${c.loja} · vale do dia 20 · desconto em ${folhas(1)[0].replace('Saldo de ','')}</div><div><span class="pill ${p.st==='ok'?'p-ok':'p-pend'}">${p.st==='ok'?'Aprovado (demonstração)':'Aguardando aprovação'}</span> ${p.novo?'':'<span class="pill p-ex">exemplo</span>'}</div></article>`}).join('');
+ const L=C.filter(c=>vl==='Todas'||c.loja===vl), rec=L.filter(c=>vale(c)>0), tot=rec.reduce((s,c)=>s+vale(c),0), mes=MES[hoje.getMonth()]+'/'+hoje.getFullYear();
+ $('vloja').innerHTML=['Todas','Pizzaria','Sushi'].map(l=>`<button type="button" aria-pressed="${l===vl}" data-l="${l}">${l}</button>`).join('');
+ $('vres').innerHTML=`Vale de 20/${mes}: <b>${rec.length} de ${L.length}</b> colaboradores recebem · total <b>${brl(tot)}</b><br>Regra: 40% do salário, automático, de uma vez só.`;
+ $('vplano').innerHTML=`<li><span>Pago no dia 20/${mes}</span><b>${brl(tot)}</b></li><li><span>Desconto de uma vez · ${folhas(1)[0]}</span><b>− ${brl(tot)}</b></li>`+(L.length-rec.length?`<li><span>Sem vale (menos de 15 dias de casa)</span><b>${L.length-rec.length}</b></li>`:'');
+ $('aprovar').disabled=aprov;
+ $('pedidos').innerHTML=L.map(c=>{const v=vale(c);return `<article><div class="top"><span>${c.nome}</span><span>${v?brl(v):'—'}</span></div><div class="sub">${c.cargo} · ${c.loja} · salário ${brl(c.sal)}${v?' · desconto em '+folhas(1)[0].replace('Saldo de ',''):' · recebe tudo no dia 5'}</div><div><span class="pill ${!v?'p-ex':aprov?'p-ok':'p-pend'}">${!v?'Sem vale: menos de 15 dias de casa':aprov?'Aprovado (demonstração)':'Automático · aguardando o dia 20'}</span></div></article>`}).join('');
  $('floja').innerHTML=['Todas','Pizzaria','Sushi'].map(l=>`<button type="button" aria-pressed="${l===loja}" data-l="${l}">${l}</button>`).join('');
- const rows=C.map((c,i)=>({c,i})).filter(x=>loja==='Todas'||x.c.loja===loja); let tv=0,ts=0,ta=0,tsal=0;
- $('tfolha').innerHTML='<tr><th>Colaborador</th><th>Cargo</th><th>Loja</th><th class="r">Salário</th><th class="r">Limite do vale (40%)</th><th class="r">Vale aprovado (dia 20)</th><th class="r">Saldo dia 5</th></tr>'+rows.map(({c,i})=>{const lim=Math.floor(c.sal*.4),vale=ped.filter(p=>p.i===i&&p.st==='ok').reduce((s,p)=>s+p.valor,0),ad=lim,sd=c.sal-vale;tv+=vale;ts+=sd;ta+=ad;tsal+=c.sal;return `<tr><td>${c.nome}</td><td>${c.cargo}</td><td>${c.loja}</td><td class="r">${brl(c.sal)}</td><td class="r">${brl(ad)}</td><td class="r">${vale?brl(vale):'—'}</td><td class="r"><b>${brl(sd)}</b></td></tr>`}).join('')+`<tr><td colspan="3"><b>Total (${rows.length})</b></td><td class="r"><b>${brl(tsal)}</b></td><td class="r"><b>${brl(ta)}</b></td><td class="r"><b>${tv?brl(tv):'—'}</b></td><td class="r"><b>${brl(ts)}</b></td></tr>`;
+ const rows=C.filter(c=>loja==='Todas'||c.loja===loja); let tv=0,ts=0,tsal=0;
+ $('tfolha').innerHTML='<tr><th>Colaborador</th><th>Cargo</th><th>Loja</th><th class="r">Salário</th><th class="r">Vale dia 20 (40%)</th><th class="r">Saldo dia 5</th></tr>'+rows.map(c=>{const v=vale(c),sd=c.sal-v;tv+=v;ts+=sd;tsal+=c.sal;return `<tr><td>${c.nome}</td><td>${c.cargo}</td><td>${c.loja}</td><td class="r">${brl(c.sal)}</td><td class="r">${v?brl(v):'—'}</td><td class="r"><b>${brl(sd)}</b></td></tr>`}).join('')+`<tr><td colspan="3"><b>Total (${rows.length})</b></td><td class="r"><b>${brl(tsal)}</b></td><td class="r"><b>${brl(tv)}</b></td><td class="r"><b>${brl(ts)}</b></td></tr>`;
  $('tadm').innerHTML='<tr><th>Colaborador</th><th>Cargo</th><th>Loja</th><th>Admissão</th><th>Situação</th></tr>'+(D.adm.length?D.adm.map(a=>`<tr><td>${a.nome}</td><td>${a.cargo}</td><td>${a.loja}</td><td>${a.data.split('-').reverse().join('/')}</td><td><span class="pill ${a.pend?'p-pend':'p-ok'}">${a.pend?'Cadastro incompleto':'Cadastro completo'}</span></td></tr>`).join(''):'<tr><td colspan="5">Nenhuma admissão nos últimos 90 dias.</td></tr>')}
 $('floja').onclick=e=>{const b=e.target.closest('button');if(!b)return;loja=b.dataset.l;render()};
-render();sim();
+render();
 </script>

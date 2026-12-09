@@ -3,8 +3,8 @@
 
 Só leitura no ALIV (lojas 150 e 155): nome, cargo, admissão e salário dos colaboradores registrados.
 Nada é enviado a funcionário, nada é lançado na folha e nada muda no ALIV. CPF, PIS, telefone e
-e-mail não entram na página. Regras do Emerson (09/12/2026): limite de 40% do salário; o adiantamento
-é o próprio vale do dia 20 (não soma por fora); uma vez só, sem parcelar; desconto no saldo do dia 5.
+e-mail não entram na página. Regras do Emerson (09/12/2026): o vale do dia 20 é automático para todos
+(40% do salário, de uma vez só, sem pedido); é o único adiantamento; desconto no saldo do dia 5.
 
 Uso: python3 monitor/rh/gerar_demo.py [saida.html]   (a saída tem salários: não vai para o repositório)
 """
@@ -20,7 +20,12 @@ AQUI = Path(__file__).resolve().parent
 
 def curto(nome: str) -> str:
     p = [x for x in str(nome).split() if "cnpj" not in x.lower() and not any(c.isdigit() for c in x)]
-    return " ".join(p[:2]).title()
+    out = []
+    for x in p:  # primeiro nome + próximo sobrenome, pulando "de", "da", "dos"...
+        out.append(x)
+        if len([y for y in out if y.lower() not in ("de", "da", "do", "dos", "das", "e")]) >= 2:
+            break
+    return " ".join(w.lower() if w.lower() in ("de", "da", "do", "dos", "das", "e") else w.title() for w in out)
 
 
 def coletar(hoje: date) -> dict:
@@ -34,18 +39,14 @@ def coletar(hoje: date) -> dict:
                 continue
             incompleto = not (u.get("cpf") and u.get("pis") and u.get("hired_at"))
             pend += incompleto
-            c = {"nome": curto(u.get("full_name")), "cargo": str(u.get("role_label") or "").title(), "loja": loja, "sal": sal}
+            c = {"nome": curto(u.get("full_name")), "cargo": str(u.get("role_label") or "").title(), "loja": loja, "sal": sal, "adm": str(u.get("hired_at") or "")[:10]}
             colab.append(c)
-            h = str(u.get("hired_at") or "")[:10]
+            h = c["adm"]
             if h and h >= (hoje - timedelta(days=90)).isoformat():
                 adm.append({**c, "data": h, "pend": incompleto})
     colab.sort(key=lambda c: c["nome"])
     adm.sort(key=lambda a: a["data"], reverse=True)
-    # pedidos de exemplo (não são pedidos reais): 3 colaboradores espaçados na lista
-    passo = max(len(colab) // 4, 1)
-    exemplos = [{"i": min(passo * (k + 1), len(colab) - 1), "valor": v, "n": n, "st": st}
-                for k, (v, n, st) in enumerate([(400, 1, "pend"), (300, 1, "pend"), (600, 1, "ok")])] if colab else []
-    return {"gerado": hoje.isoformat(), "colab": colab, "adm": adm, "pend": pend, "exemplos": exemplos}
+    return {"gerado": hoje.isoformat(), "colab": colab, "adm": adm, "pend": pend}
 
 
 def main() -> None:

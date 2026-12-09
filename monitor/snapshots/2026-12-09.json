@@ -1,0 +1,28 @@
+{
+ "turno": "2026-12-09",
+ "max_motoboys_online": 10,
+ "rodadas": [
+  {
+   "hora": "2026-12-09T17:55-03:00",
+   "pedidos": 10,
+   "vendas": 534.38,
+   "ids": [
+    438419,
+    438411,
+    438408,
+    438403,
+    438389,
+    438388,
+    438387,
+    438377,
+    438376,
+    438375
+   ],
+   "motoboys_online": 10,
+   "entregas_live": 3,
+   "sushi_pedidos": 0,
+   "sushi_vendas": 0.0,
+   "sushi_pecas": 0
+  }
+ ]
+}

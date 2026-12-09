@@ -61,12 +61,12 @@ footer{color:var(--mut);font-size:12.5px;padding-block:0 30px}
   </div>
   <div class="box"><h2>Quem recebe</h2><div class="ped" id="pedidos"></div></div>
  </div>
- <p class="sub" style="margin-top:12px"><b>Regras (Emerson, 09/12/2026):</b> o vale do dia 20 é <b>automático para todos</b>, sem precisar pedir: <b>40% do salário</b>, de uma vez só. É o único adiantamento, não soma nada por fora. O desconto cai inteiro no saldo do dia 5. Quem tem menos de 15 dias de casa no dia 20 não recebe vale e recebe tudo no dia 5 (regra que a folha da Tili já usa).</p>
+ <p class="sub" style="margin-top:12px"><b>Regras (Emerson, 09/12/2026):</b> o vale do dia 20 é <b>automático para todos</b>, sem precisar pedir: <b>40% do salário</b>, de uma vez só. É o único adiantamento, não soma nada por fora. O desconto cai inteiro no saldo do dia 5. Para os gerentes, os 40% são só sobre o salário base, sem o adicional de gerência. Quem tem menos de 15 dias de casa no dia 20 não recebe vale e recebe tudo no dia 5 (regra que a folha da Tili já usa).</p>
 </section>
 
 <section id="t-adm" hidden><div class="box"><h2>Admissões dos últimos 90 dias</h2><div class="tw"><table id="tadm"></table></div><p class="sub" style="margin-top:10px">Lista pelo cadastro do ALIV. Documentos, contrato e envio à contabilidade ficam para a próxima etapa. Sem eSocial, e-CAC ou assinatura nesta versão.</p></div></section>
 
-<section id="t-folha" hidden><div class="box"><h2>Folha — prévia do mês</h2><div class="filtro" id="floja"></div><div class="tw"><table id="tfolha"></table></div><p class="sub" style="margin-top:10px">Vale automático de 40% do salário no dia 20; o saldo do dia 5 é o salário menos o vale. Não inclui descontos legais, faltas nem benefícios.</p></div></section>
+<section id="t-folha" hidden><div class="box"><h2>Folha — prévia do mês</h2><div class="filtro" id="floja"></div><div class="tw"><table id="tfolha"></table></div><p class="sub" style="margin-top:10px">Vale automático de 40% do salário no dia 20 (gerentes: 40% do salário base); o saldo do dia 5 é o salário menos o vale. Não inclui descontos legais, faltas nem benefícios.</p></div></section>
 </main>
 <footer>RH Tili · Tili Pizzaria e Tili Sushi · Porto Seguro-BA · demonstração</footer></div>
 <script>
@@ -77,7 +77,7 @@ const hoje=new Date(D.gerado+'T12:00:00'); $('gerado').textContent=hoje.toLocale
 const C=D.colab; let loja='Todas', vl='Todas', aprov=false;
 function folhas(n){const o=[];let m=hoje.getMonth()+1,a=hoje.getFullYear();for(let i=0;i<n;i++){if(m>11){m=0;a++}o.push('Saldo de 05/'+MES[m]+'/'+a);m++}return o}
 const dia20=new Date(hoje.getFullYear(),hoje.getMonth(),20,12);
-function vale(c){if(c.adm){const d=(dia20-new Date(c.adm+'T12:00:00'))/864e5;if(d<15)return 0}return Math.round(c.sal*LIM*100)/100}
+function vale(c){if(c.adm){const d=(dia20-new Date(c.adm+'T12:00:00'))/864e5;if(d<15)return 0}return Math.round((c.base||c.sal)*LIM*100)/100}
 function kpis(){$('kpis').innerHTML=[[C.length,'Colaboradores'],[D.adm.length,'Admissões (90 dias)'],[brl(C.reduce((s,c)=>s+vale(c),0)),'Vale do dia 20'],[D.pend,'Cadastros com pendência']].map(k=>`<div class="kpi"><div class="n">${k[0]}</div><div class="l">${k[1]}</div></div>`).join('')}
 const TABS=[['t-adiant','Vale do dia 20'],['t-adm','Admissões'],['t-folha','Folha']];
 $('tabs').innerHTML=TABS.map((t,i)=>`<button role="tab" id="tab-${t[0]}" aria-selected="${i==0}" data-t="${t[0]}">${t[1]}</button>`).join('');
@@ -90,7 +90,7 @@ function render(){kpis();
  $('vres').innerHTML=`Vale de 20/${mes}: <b>${rec.length} de ${L.length}</b> colaboradores recebem · total <b>${brl(tot)}</b><br>Regra: 40% do salário, automático, de uma vez só.`;
  $('vplano').innerHTML=`<li><span>Pago no dia 20/${mes}</span><b>${brl(tot)}</b></li><li><span>Desconto de uma vez · ${folhas(1)[0]}</span><b>− ${brl(tot)}</b></li>`+(L.length-rec.length?`<li><span>Sem vale (menos de 15 dias de casa)</span><b>${L.length-rec.length}</b></li>`:'');
  $('aprovar').disabled=aprov;
- $('pedidos').innerHTML=L.map(c=>{const v=vale(c);return `<article><div class="top"><span>${c.nome}</span><span>${v?brl(v):'—'}</span></div><div class="sub">${c.cargo} · ${c.loja} · salário ${brl(c.sal)}${v?' · desconto em '+folhas(1)[0].replace('Saldo de ',''):' · recebe tudo no dia 5'}</div><div><span class="pill ${!v?'p-ex':aprov?'p-ok':'p-pend'}">${!v?'Sem vale: menos de 15 dias de casa':aprov?'Aprovado (demonstração)':'Automático · aguardando o dia 20'}</span></div></article>`}).join('');
+ $('pedidos').innerHTML=L.map(c=>{const v=vale(c);return `<article><div class="top"><span>${c.nome}</span><span>${v?brl(v):'—'}</span></div><div class="sub">${c.cargo} · ${c.loja} · salário ${brl(c.sal)}${c.base&&c.base<c.sal?' (base '+brl(c.base)+')':''}${v?' · desconto em '+folhas(1)[0].replace('Saldo de ',''):' · recebe tudo no dia 5'}</div><div><span class="pill ${!v?'p-ex':aprov?'p-ok':'p-pend'}">${!v?'Sem vale: menos de 15 dias de casa':aprov?'Aprovado (demonstração)':'Automático · aguardando o dia 20'}</span></div></article>`}).join('');
  $('floja').innerHTML=['Todas','Pizzaria','Sushi'].map(l=>`<button type="button" aria-pressed="${l===loja}" data-l="${l}">${l}</button>`).join('');
  const rows=C.filter(c=>loja==='Todas'||c.loja===loja); let tv=0,ts=0,tsal=0;
  $('tfolha').innerHTML='<tr><th>Colaborador</th><th>Cargo</th><th>Loja</th><th class="r">Salário</th><th class="r">Vale dia 20 (40%)</th><th class="r">Saldo dia 5</th></tr>'+rows.map(c=>{const v=vale(c),sd=c.sal-v;tv+=v;ts+=sd;tsal+=c.sal;return `<tr><td>${c.nome}</td><td>${c.cargo}</td><td>${c.loja}</td><td class="r">${brl(c.sal)}</td><td class="r">${v?brl(v):'—'}</td><td class="r"><b>${brl(sd)}</b></td></tr>`}).join('')+`<tr><td colspan="3"><b>Total (${rows.length})</b></td><td class="r"><b>${brl(tsal)}</b></td><td class="r"><b>${brl(tv)}</b></td><td class="r"><b>${brl(ts)}</b></td></tr>`;

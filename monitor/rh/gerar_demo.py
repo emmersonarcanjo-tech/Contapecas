@@ -3,7 +3,8 @@
 
 Só leitura no ALIV (lojas 150 e 155): nome, cargo, admissão e salário dos colaboradores registrados.
 Nada é enviado a funcionário, nada é lançado na folha e nada muda no ALIV. CPF, PIS, telefone e
-e-mail não entram na página. O limite de 40% do salário é provisório (o Emerson decide).
+e-mail não entram na página. Regras do Emerson (09/12/2026): limite de 40% do salário; o adiantamento
+é o próprio vale do dia 20 (não soma por fora); uma vez só, sem parcelar; desconto no saldo do dia 5.
 
 Uso: python3 monitor/rh/gerar_demo.py [saida.html]   (a saída tem salários: não vai para o repositório)
 """
@@ -43,7 +44,7 @@ def coletar(hoje: date) -> dict:
     # pedidos de exemplo (não são pedidos reais): 3 colaboradores espaçados na lista
     passo = max(len(colab) // 4, 1)
     exemplos = [{"i": min(passo * (k + 1), len(colab) - 1), "valor": v, "n": n, "st": st}
-                for k, (v, n, st) in enumerate([(400, 2, "pend"), (300, 1, "pend"), (600, 3, "ok")])] if colab else []
+                for k, (v, n, st) in enumerate([(400, 1, "pend"), (300, 1, "pend"), (600, 1, "ok")])] if colab else []
     return {"gerado": hoje.isoformat(), "colab": colab, "adm": adm, "pend": pend, "exemplos": exemplos}
 
 

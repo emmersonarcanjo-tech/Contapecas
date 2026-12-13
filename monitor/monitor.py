@@ -675,6 +675,24 @@ def ok(cond: bool) -> str:
     return "✅" if cond else "⚠️"
 
 
+# ------------------------------------------------- comparação: mês passado
+DIAS_SEMANA = ("seg", "ter", "qua", "qui", "sex", "sáb", "dom")
+
+
+def mesmo_dia_mes_passado(dia: date) -> date:
+    """Mesmo dia da semana, no mês anterior, o mais perto do mesmo dia do mês
+    (Emerson, 12/12/2026: sábado 12/12 → sábado 14/11). É a comparação principal;
+    a semana passada fica de apoio."""
+    ultimo = dia.replace(day=1) - timedelta(days=1)
+    cands = [dia - timedelta(days=7 * k) for k in range(1, 10)]
+    cands = [c for c in cands if (c.year, c.month) == (ultimo.year, ultimo.month)]
+    return min(cands, key=lambda c: (abs(c.day - dia.day), c))
+
+
+def rotulo_dia(d: date) -> str:
+    return f"{DIAS_SEMANA[d.weekday()]} {d:%d/%m}"
+
+
 # --------------------------------------------------------------- snapshots
 def ler_snapshot(dia: date) -> dict:
     f = SNAP_DIR / f"{dia.isoformat()}.json"
@@ -760,7 +778,8 @@ def bloco_sushi(sushi: dict) -> list[str]:
 
 
 def relatorio(agora: datetime, dia: date, r: dict, ops: dict, ops_h: dict, moto: tuple,
-              uh: tuple, l: dict, sem: dict | None, sushi: dict | None = None) -> str:
+              uh: tuple, l: dict, sem: dict | None, sushi: dict | None = None,
+              mes: dict | None = None) -> str:
     entregas_live = moto["entregas"]
     al = alertas_operacao(ops)
     prod_d = resumo(ops, "prod_delivery")
@@ -820,19 +839,27 @@ def relatorio(agora: datetime, dia: date, r: dict, ops: dict, ops_h: dict, moto:
     L.append(f"• − motoboys: {brl(l['motoboys'])} · − imposto 9,45%: {brl(l['imposto'])} · − cartão 1,6%: {brl(l['cartao'])}")
     L.append(f"• = {brl(l['lucro'])} ({pct(l['margem'])} da receita)")
     L.append("")
-    L.append("SEMANA PASSADA (mesmo dia, mesmo horário)")
-    if sem is None:
-        L.append("• indisponível")
-    else:
-        L.append(f"• Pedidos: {r['pedidos']} vs {sem['pedidos']} ({var(r['pedidos'], sem['pedidos'])})")
-        L.append(f"• Vendas: {brl(r['vendas'])} vs {brl(sem['vendas'])} ({var(r['vendas'], sem['vendas'])})")
-        L.append(f"• Ticket: {brl(r['ticket'])} vs {brl(sem['ticket'])}")
-        L.append(f"• Cancelamento: {pct(r['taxa_cancel'])} vs {pct(sem['taxa_cancel'])}")
-    if sushi is not None and not sushi.get("erro") and sushi.get("sem"):
-        s, w = sushi["r"], sushi["sem"]
-        L.append(f"• Sushi — pedidos: {s['pedidos']} vs {w['pedidos']} ({var(s['pedidos'], w['pedidos'])}) · "
-                 f"vendas: {brl(s['vendas'])} vs {brl(w['vendas'])} ({var(s['vendas'], w['vendas'])}) · "
-                 f"peças: {s['pecas']} vs {w['pecas']} ({var(s['pecas'], w['pecas'])})")
+    sushi_ok = sushi is not None and not sushi.get("erro")
+    for titulo, ref, ref_sushi in (
+            (f"MÊS PASSADO — {rotulo_dia(mesmo_dia_mes_passado(dia))} (mesmo dia da semana, mesmo horário)",
+             mes, sushi.get("mes") if sushi_ok else None),
+            (f"SEMANA PASSADA — {rotulo_dia(dia - timedelta(days=7))} (apoio, mesmo horário)",
+             sem, sushi.get("sem") if sushi_ok else None)):
+        if not titulo.startswith("MÊS"):
+            L.append("")
+        L.append(titulo)
+        if ref is None:
+            L.append("• indisponível")
+        else:
+            L.append(f"• Pedidos: {r['pedidos']} vs {ref['pedidos']} ({var(r['pedidos'], ref['pedidos'])})")
+            L.append(f"• Vendas: {brl(r['vendas'])} vs {brl(ref['vendas'])} ({var(r['vendas'], ref['vendas'])})")
+            L.append(f"• Ticket: {brl(r['ticket'])} vs {brl(ref['ticket'])}")
+            L.append(f"• Cancelamento: {pct(r['taxa_cancel'])} vs {pct(ref['taxa_cancel'])}")
+        if ref_sushi:
+            s, w = sushi["r"], ref_sushi
+            L.append(f"• Sushi — pedidos: {s['pedidos']} vs {w['pedidos']} ({var(s['pedidos'], w['pedidos'])}) · "
+                     f"vendas: {brl(s['vendas'])} vs {brl(w['vendas'])} ({var(s['vendas'], w['vendas'])}) · "
+                     f"peças: {s['pecas']} vs {w['pecas']} ({var(s['pecas'], w['pecas'])})")
     L.append("")
     L.append("Só leitura no ALIV. Tili Pizzaria (loja 150)"
              + (" + Tili Sushi & Poke (loja 155)." if sushi is not None else "."))
@@ -860,13 +887,14 @@ def _coletar_sushi(user, pwd, raw_dir, dia, agora, com_semana) -> dict:
     try:
         api.login()
         r = calcular_sushi(pedidos_do_turno(api, dia, agora), agora)
-        out = {"r": r, "uh": ultima_hora(dia, agora, r, "sushi_"), "sem": None}
+        out = {"r": r, "uh": ultima_hora(dia, agora, r, "sushi_"), "sem": None, "mes": None}
         if com_semana:
-            try:
-                d7, a7 = dia - timedelta(days=7), agora - timedelta(days=7)
-                out["sem"] = calcular_sushi(pedidos_do_turno(api, d7, a7), a7)
-            except AlivError as e:
-                print(f"aviso: comparação semanal do Sushi falhou: {e}", file=sys.stderr)
+            for chave, dr in (("mes", mesmo_dia_mes_passado(dia)), ("sem", dia - timedelta(days=7))):
+                try:
+                    ar = agora - (dia - dr)
+                    out[chave] = calcular_sushi(pedidos_do_turno(api, dr, ar), ar)
+                except AlivError as e:
+                    print(f"aviso: comparação ({chave}) do Sushi falhou: {e}", file=sys.stderr)
         return out
     except (AlivError, OSError) as e:
         print(f"aviso: Sushi falhou: {e}", file=sys.stderr)
@@ -877,7 +905,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Monitor de Operação da Tili (ALIV, só leitura)")
     ap.add_argument("--agora", help="simula o horário (AAAA-MM-DDTHH:MM), fuso America/Bahia")
     ap.add_argument("--sem-snapshot", action="store_true", help="não grava snapshot")
-    ap.add_argument("--sem-semana", action="store_true", help="pula a comparação semanal")
+    ap.add_argument("--sem-semana", action="store_true", help="pula as comparações (mês passado e semana passada)")
     ap.add_argument("--raw", metavar="PASTA", help="salva as respostas cruas do ALIV (diagnóstico)")
     ap.add_argument("--painel", metavar="ARQ.png",
                     help="salva os painéis em PNG: ARQ_ipad.png, ARQ_iphone_1.png e ARQ_iphone_2.png")
@@ -909,19 +937,25 @@ def main() -> int:
         custo = custo_motoboys(n_custo, r["entregas_delivery"], dia, agora)
         l = lucro(r, custo)
         uh = ultima_hora(dia, agora, r)
-        sem = None
+        sem = mes = None
         if not args.sem_semana:
             try:
                 d7, a7 = dia - timedelta(days=7), agora - timedelta(days=7)
                 sem = calcular(pedidos_do_turno(api, d7, a7), a7)
             except AlivError as e:
                 print(f"aviso: comparação semanal falhou: {e}", file=sys.stderr)
+            try:
+                dm = mesmo_dia_mes_passado(dia)
+                am = agora - (dia - dm)
+                mes = calcular(pedidos_do_turno(api, dm, am), am)
+            except AlivError as e:
+                print(f"aviso: comparação com o mês passado falhou: {e}", file=sys.stderr)
     except AlivError as e:
         print(f"Tili Pizzaria — {agora:%H:%M} — ERRO no monitor\n\n{e}")
         return 1
 
     sushi = coletar_sushi(Path(args.raw) if args.raw else None, dia, agora, not args.sem_semana)
-    texto = relatorio(agora, dia, r, ops, ops_h, moto, uh, l, sem, sushi)
+    texto = relatorio(agora, dia, r, ops, ops_h, moto, uh, l, sem, sushi, mes)
     print(texto)
     if not args.sem_snapshot:
         gravar_snapshot(dia, agora, r, moto, sushi["r"] if sushi and not sushi.get("erro") else None)
@@ -930,7 +964,7 @@ def main() -> int:
         base = Path(args.painel) if args.painel else Path(tempfile.mkdtemp()) / f"painel_{agora:%d-%m_%H%M}.png"
         try:
             from painel import ROTULOS, gerar_paineis
-            for formato, res in gerar_paineis(base, agora, dia, r, ops, ops_h, moto, uh, l, sem, sushi).items():
+            for formato, res in gerar_paineis(base, agora, dia, r, ops, ops_h, moto, uh, l, sem, sushi, mes).items():
                 if isinstance(res, Exception):
                     print(f"PAINEL {formato}: não gerado — {res}", file=sys.stderr)
                 else:

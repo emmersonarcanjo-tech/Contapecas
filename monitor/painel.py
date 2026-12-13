@@ -10,7 +10,7 @@ Dois formatos (pedido do Emerson, 08/11/2026), mandados um depois do outro:
            toda: 1/2 alertas, vendas, canais e ticket; 2/2 tempos, motoboys, descontos,
            lucro e semana passada (desenhado em 1080 px, escala 1290/1080)
 
-Uso pelo monitor.py: gerar_paineis(base, agora, dia, r, ops, ops_h, moto, uh, l, sem, sushi).
+Uso pelo monitor.py: gerar_paineis(base, agora, dia, r, ops, ops_h, moto, uh, l, sem, sushi, mes).
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ import re
 import shutil
 import subprocess
 import tempfile
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from diaristas import CHROME, _logo_src
@@ -109,6 +109,8 @@ body {{ font-family: "Inter", "Liberation Sans", "DejaVu Sans", Arial, sans-seri
 .comp .l:last-child {{ border-bottom: none }}
 .comp .h {{ font-size: 24px; color: #999; font-weight: 700; letter-spacing: 1px }}
 .comp .x {{ text-align: right; font-weight: 800; white-space: nowrap }}
+.comp .ap {{ font-size: 23px; padding: 7px 0; color: #bbb }}
+.comp .h.ap {{ font-size: 20px; color: #999; margin-top: 6px; border-top: 3px solid #444 }}
 .up {{ color: #4cd17d }} .dn {{ color: #ff5a6e }}
 .colunas {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 4px; align-items: start;
              padding: 0 20px }}
@@ -199,7 +201,8 @@ def lista_alertas(r: dict, ops: dict, sushi: dict | None) -> list[str]:
 
 
 def html_painel(agora: datetime, dia: date, r: dict, ops: dict, ops_h: dict, moto: dict, uh: tuple,
-                l: dict, sem: dict | None, sushi: dict | None, formato: str = "ipad") -> str:
+                l: dict, sem: dict | None, sushi: dict | None, mes: dict | None = None,
+                formato: str = "ipad") -> str:
     s = sushi["r"] if sushi and not sushi.get("erro") else None
     P = []
     P.append(f'<div class="faixa"></div><div class="topo"><div class="logo"><img src="{_logo_src()}"></div>'
@@ -297,19 +300,21 @@ def html_painel(agora: datetime, dia: date, r: dict, ops: dict, ops_h: dict, mot
              f'<div>Motoboys <b>{_e(brl(l["motoboys"]))}</b></div>'
              f'<div>Cartão 1,6% <b>{_e(brl(l["cartao"]))}</b></div></div></div>')
 
-    # Semana passada
-    P.append('<div class="sec">VS. SEMANA PASSADA (MESMA HORA)</div><div class="comp">')
-    P.append('<div class="l h"><span></span><span>HOJE</span><span>SEM. PASS.</span><span class="x">VAR.</span></div>')
-    if sem is not None:
-        P.append(f'<div class="l"><span>Pizzaria pedidos</span><span>{r["pedidos"]}</span><span>{sem["pedidos"]}</span>'
-                 f'{_var(r["pedidos"], sem["pedidos"])}</div>')
+    # Comparações (Emerson, 12/12/2026): mês passado é a principal; semana passada fica de apoio
+    from monitor import mesmo_dia_mes_passado, rotulo_dia
+    dm, d7 = mesmo_dia_mes_passado(dia), dia - timedelta(days=7)
+    P.append(f'<div class="sec">VS. MÊS PASSADO · {_e(rotulo_dia(dm).upper())} (MESMA HORA)</div><div class="comp">')
+    P.append(f'<div class="l h"><span></span><span>HOJE</span><span>{dm:%d/%m}</span><span class="x">VAR.</span></div>')
+    if mes is not None:
+        P.append(f'<div class="l"><span>Pizzaria pedidos</span><span>{r["pedidos"]}</span><span>{mes["pedidos"]}</span>'
+                 f'{_var(r["pedidos"], mes["pedidos"])}</div>')
         P.append(f'<div class="l"><span>Pizzaria vendas</span><span>{_e(brl(r["vendas"]))}</span>'
-                 f'<span>{_e(brl(sem["vendas"]))}</span>{_var(r["vendas"], sem["vendas"])}</div>')
+                 f'<span>{_e(brl(mes["vendas"]))}</span>{_var(r["vendas"], mes["vendas"])}</div>')
         P.append(f'<div class="l"><span>Pizzaria ticket</span><span>{_e(brl(r["ticket"]))}</span>'
-                 f'<span>{_e(brl(sem["ticket"]))}</span>{_var(r["ticket"], sem["ticket"])}</div>')
+                 f'<span>{_e(brl(mes["ticket"]))}</span>{_var(r["ticket"], mes["ticket"])}</div>')
     else:
         P.append('<div class="l"><span>Pizzaria</span><span>indisponível</span><span></span><span></span></div>')
-    w = sushi.get("sem") if s else None
+    w = sushi.get("mes") if s else None
     if w:
         P.append(f'<div class="l"><span>Sushi pedidos</span><span>{s["pedidos"]}</span><span>{w["pedidos"]}</span>'
                  f'{_var(s["pedidos"], w["pedidos"])}</div>')
@@ -317,6 +322,21 @@ def html_painel(agora: datetime, dia: date, r: dict, ops: dict, ops_h: dict, mot
                  f'<span>{_e(brl(w["vendas"]))}</span>{_var(s["vendas"], w["vendas"])}</div>')
         P.append(f'<div class="l"><span>Sushi peças</span><span>{s["pecas"]}</span><span>{w["pecas"]}</span>'
                  f'{_var(s["pecas"], w["pecas"])}</div>')
+    P.append(f'<div class="l h ap"><span>SEM. PASSADA</span><span>HOJE</span><span>{d7:%d/%m}</span>'
+             '<span class="x">VAR.</span></div>')
+    if sem is not None:
+        P.append(f'<div class="l ap"><span>Pizzaria pedidos</span><span>{r["pedidos"]}</span><span>{sem["pedidos"]}</span>'
+                 f'{_var(r["pedidos"], sem["pedidos"])}</div>')
+        P.append(f'<div class="l ap"><span>Pizzaria vendas</span><span>{_e(brl(r["vendas"]))}</span>'
+                 f'<span>{_e(brl(sem["vendas"]))}</span>{_var(r["vendas"], sem["vendas"])}</div>')
+    else:
+        P.append('<div class="l ap"><span>Pizzaria</span><span>indisponível</span><span></span><span></span></div>')
+    w = sushi.get("sem") if s else None
+    if w:
+        P.append(f'<div class="l ap"><span>Sushi pedidos</span><span>{s["pedidos"]}</span><span>{w["pedidos"]}</span>'
+                 f'{_var(s["pedidos"], w["pedidos"])}</div>')
+        P.append(f'<div class="l ap"><span>Sushi vendas</span><span>{_e(brl(s["vendas"]))}</span>'
+                 f'<span>{_e(brl(w["vendas"]))}</span>{_var(s["vendas"], w["vendas"])}</div>')
     P.append("</div>")
     P.append('</div></div>')
     fim = ('<div class="fim"><div class="rodape">Dados do ALIV (só leitura) · lucro é estimativa</div>'
@@ -368,7 +388,7 @@ def html_para_png(pagina: str, destino: Path, largura: int = 2880, escala: float
 
 
 def gerar_painel(destino: Path, *dados, formato: str = "ipad") -> list[Path]:
-    """dados = (agora, dia, r, ops, ops_h, moto, uh, l, sem, sushi), os mesmos do relatorio().
+    """dados = (agora, dia, r, ops, ops_h, moto, uh, l, sem, sushi, mes), os mesmos do relatorio().
     iPad: 1 arquivo. iPhone: 2 arquivos (destino_1.png e destino_2.png)."""
     f = FORMATOS[formato]
     paginas = html_painel(*dados, formato=formato).split(QUEBRA)

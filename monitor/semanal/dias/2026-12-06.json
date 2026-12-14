@@ -1,0 +1,157 @@
+{
+ "v": 1,
+ "dia": "2026-12-06",
+ "lojas": {
+  "piz": {
+   "pedidos": 319,
+   "cancelados": 5,
+   "vendas": 23792.27,
+   "receita": 24597.29,
+   "desc_loja": 1791.58,
+   "desc_plataforma": 1069.44,
+   "desc_manual": 164.03,
+   "comissao_ifood": 1295.79,
+   "desc_loja_ifood": 1627.55,
+   "receita_ifood": 10123.35,
+   "proprios": 14473.94,
+   "entregas_delivery": 245,
+   "canais": {
+    "App": [
+     113,
+     10823.75,
+     0
+    ],
+    "iFood": [
+     143,
+     9318.33,
+     0
+    ],
+    "Salão": [
+     60,
+     3540.49,
+     0
+    ],
+    "PDV delivery": [
+     3,
+     109.7,
+     0
+    ]
+   },
+   "ifood_lojas": {
+    "Burguer": [
+     51,
+     2257.21
+    ],
+    "Pizzaria 2.0": [
+     27,
+     2500.13
+    ],
+    "Pizzaria": [
+     65,
+     4560.99
+    ]
+   },
+   "motoboys": {
+    "Carlos Silva Dos Santos Junior": 19,
+    "Samuel Victor de matos barros": 25,
+    "Luan Augusto Cora": 16,
+    "Kalyson de Oliveira Santos": 18,
+    "Alessandro rodrigues santos": 12,
+    "Bruno Giostry de Jesus": 16,
+    "LEONARDOPINTO DO BOMFIM": 7,
+    "Guilherme Silva Nascimento": 27,
+    "Marcos Vinicius silva de sousa": 19,
+    "Flavio Gabriel Magalhães dos Santos": 15,
+    "Adriano Santos de Assis Junior": 19,
+    "Crisley Junio do nascimento": 16,
+    "Luis Matheus Timotio dos santos": 12,
+    "Claudio Oliveira D": 10,
+    "Matheus Emilio Ferreira": 13
+   },
+   "tempos": {
+    "prod": [
+     14.0,
+     168
+    ],
+    "rua": [
+     16.0,
+     245
+    ],
+    "vida": [
+     41.0,
+     168
+    ]
+   },
+   "atrasos": 68
+  },
+  "sushi": {
+   "pedidos": 189,
+   "cancelados": 1,
+   "vendas": 12964.6,
+   "receita": 13047.83,
+   "desc_loja": 225.72,
+   "desc_plataforma": 111.06,
+   "desc_manual": 9.9,
+   "comissao_ifood": 143.05,
+   "desc_loja_ifood": 215.82,
+   "receita_ifood": 1117.54,
+   "proprios": 11930.29,
+   "entregas_delivery": 41,
+   "pecas": 3409,
+   "temakis": 16,
+   "canais": {
+    "Salão": [
+     142,
+     8615.14,
+     2306
+    ],
+    "iFood": [
+     16,
+     1034.31,
+     291
+    ],
+    "App": [
+     31,
+     3315.15,
+     812
+    ]
+   },
+   "ifood_lojas": {
+    "Sushi & Poke": [
+     16,
+     1034.31
+    ]
+   },
+   "motoboys": {
+    "Claudio Oliveira D": 5,
+    "Luan Augusto Cora": 5,
+    "Samuel Victor de matos barros": 6,
+    "Alessandro rodrigues santos": 3,
+    "Bruno Giostry de Jesus": 1,
+    "LEONARDOPINTO DO BOMFIM": 5,
+    "Crisley Junio do nascimento": 2,
+    "Flavio Gabriel Magalhães dos Santos": 4,
+    "Matheus Emilio Ferreira": 1,
+    "Luis Matheus Timotio dos santos": 3,
+    "Carlos Silva Dos Santos Junior": 3,
+    "Marcos Vinicius silva de sousa": 1,
+    "Adriano Santos de Assis Junior": 2
+   },
+   "tempos": {
+    "prod": [
+     32.0,
+     25
+    ],
+    "rua": [
+     18.0,
+     40
+    ],
+    "vida": [
+     58.0,
+     25
+    ]
+   },
+   "atrasos": 20
+  }
+ }
+}

@@ -52,7 +52,7 @@ DIARIA_SEMANA = 100.0        # seg a sex
 DIARIA_FDS = 120.0           # sáb e dom
 POR_ENTREGA_PIZZARIA = 2.0
 POR_ENTREGA_SUSHI = 2.0
-GERENTES = {"thiago camilo", "josue ruas"}   # logins de gerente: nunca entram
+GERENTES = [{"thiago", "camilo"}, {"josue", "ruas"}]   # logins de gerente: nunca entram, em qualquer ordem ("Ruas Josue")
 RE_CNPJ = re.compile(r"\bCNPJ\b", re.I)
 
 VERMELHO, DOURADO, PRETO = "#C8102E", "#D4A017", "#1A1A1A"
@@ -110,8 +110,13 @@ def normaliza(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip().lower()
 
 
+def eh_gerente(nome: str) -> bool:
+    palavras = set(normaliza(nome).split())
+    return any(g <= palavras for g in GERENTES)
+
+
 def eh_diarista(nome: str) -> bool:
-    return bool(nome) and not RE_CNPJ.search(nome) and normaliza(nome) not in GERENTES
+    return bool(nome) and not RE_CNPJ.search(nome) and not eh_gerente(nome)
 
 
 def diaria_padrao(dia: date) -> float:
@@ -254,6 +259,9 @@ def aplicar_regras(x: Diarista, dia: date) -> None:
     padrao = diaria_padrao(dia)
     if (x.diaria_gravada or 0.0) > 0.009:
         x.diaria = x.diaria_gravada
+        if dia.weekday() >= 5 and x.diaria_gravada < DIARIA_FDS - 0.009:
+            x.avisos.append(f"ATENÇÃO: diária gravada no ALIV {brl(x.diaria_gravada)} no {DIAS_SEMANA[dia.weekday()]}, "
+                            f"abaixo de {brl(DIARIA_FDS)} — relatório saiu com a gravada; conferir")
     elif x.entregas:
         x.diaria, x.corrigida = padrao, True
         x.avisos.append(f"CORRIGIDO: diária {'zerada' if x.diaria_gravada is not None else 'não gravada'} no ALIV "
@@ -274,12 +282,12 @@ def aplicar_regras(x: Diarista, dia: date) -> None:
 def lista_whatsapp(dia: date, ds: list[Diarista]) -> str:
     linhas = [f"*Tili — Diaristas {dm(dia)} ({DIAS_SEMANA[dia.weekday()]})*", ""]
     for x in ds:
-        marca = " ⚠️" if x.divergente or x.corrigida else ""
+        marca = " ⚠️" if x.divergente or x.corrigida or any(a.startswith("ATENÇÃO") for a in x.avisos) else ""
         linhas.append(f"{x.nome} — {x.entregas} entregas — {brl(x.total)}{marca}")
     linhas += ["", f"*Total: {brl(sum(x.total for x in ds))}* ({len(ds)} diarista"
                f"{'s' if len(ds) != 1 else ''}, {sum(x.entregas for x in ds)} entregas)"]
     avisos = [f"• {x.nome.split()[0]}: {a}" for x in ds for a in x.avisos
-              if a.startswith(("CORRIGIDO", "DIVERGÊNCIA"))]
+              if a.startswith(("CORRIGIDO", "DIVERGÊNCIA", "ATENÇÃO"))]
     if avisos:
         linhas += ["", *avisos]
     return "\n".join(linhas)

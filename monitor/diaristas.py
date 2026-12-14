@@ -52,7 +52,7 @@ DIARIA_SEMANA = 100.0        # seg a sex
 DIARIA_FDS = 120.0           # sáb e dom
 POR_ENTREGA_PIZZARIA = 2.0
 POR_ENTREGA_SUSHI = 2.0
-GERENTES = {"thiago camilo", "josue ruas"}   # logins de gerente: nunca entram
+GERENTES = [{"thiago", "camilo"}, {"josue", "ruas"}]   # logins de gerente: nunca entram, em qualquer ordem ("Ruas Josue")
 RE_CNPJ = re.compile(r"\bCNPJ\b", re.I)
 
 VERMELHO, DOURADO, PRETO = "#C8102E", "#D4A017", "#1A1A1A"
@@ -110,8 +110,13 @@ def normaliza(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip().lower()
 
 
+def eh_gerente(nome: str) -> bool:
+    palavras = set(normaliza(nome).split())
+    return any(g <= palavras for g in GERENTES)
+
+
 def eh_diarista(nome: str) -> bool:
-    return bool(nome) and not RE_CNPJ.search(nome) and normaliza(nome) not in GERENTES
+    return bool(nome) and not RE_CNPJ.search(nome) and not eh_gerente(nome)
 
 
 def diaria_padrao(dia: date) -> float:

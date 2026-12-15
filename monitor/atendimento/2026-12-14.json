@@ -1,0 +1,46 @@
+{
+ "dia": "2026-12-14",
+ "loja": "Pizzaria",
+ "resumo": {
+  "conversas": 55,
+  "pedidos": 49,
+  "pedidos_ia": 21,
+  "abandonadas": 6,
+  "conversao": 0.891,
+  "abandono": 0.109,
+  "tempo_medio_min": 2.6,
+  "tempo_mediana_min": 0.0,
+  "sem_resposta": 6,
+  "cancelados_ia": 0,
+  "pedidos_link": 27,
+  "pedidos_outro": 1,
+  "receberam_link": 51,
+  "abandono_com_link": 5,
+  "abandono_sem_link": 1,
+  "problemas": {
+   "reclamou_humano": 5,
+   "repetiu": 9,
+   "item_preco": 6,
+   "demora": 10
+  }
+ },
+ "pares": [
+  {
+   "tema": "reclamou_humano",
+   "user": "Quero falar com um atendente",
+   "assistant": "Claro! 🙏 Já chamei alguém da equipe pra falar com você aqui mesmo. Enquanto isso, me conta o que aconteceu que eu já adianto.",
+   "exemplo_cliente": null,
+   "ja_existe_parecido": null,
+   "falta_preencher": false
+  }
+ ],
+ "regras": [
+  "Quando o cliente pedir atendente ou reclamar, chamar a equipe na hora e não insistir no pedido.",
+  "Não repetir pergunta já respondida (endereço, pagamento, tamanho): conferir o histórico da conversa."
+ ],
+ "itens_faltando": [
+  "Pagamento pix",
+  "promoção hoje"
+ ],
+ "pedidos_ia_sem_chat": 0
+}

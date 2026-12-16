@@ -1,6 +1,13 @@
 {
   "logo": "../../monitor/assets/logo_tili.png",
   "etiquetas": [
-    { "tipo": "normal", "nome": "Mini Temaki", "preco": "4,99", "un": "a unidade", "qtd": 4, "foto": "../fotos/temaki-filadelfia.webp" }
+    {
+      "tipo": "normal",
+      "nome": "Mini Temaki",
+      "preco": "4,99",
+      "un": "a unidade",
+      "qtd": 8,
+      "foto": "../fotos/temaki-filadelfia.webp"
+    }
   ]
 }

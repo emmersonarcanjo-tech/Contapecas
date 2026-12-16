@@ -1,0 +1,29 @@
+{
+  "selo": "Quarta Maluca",
+  "destaque": {
+    "titulo": "Hot<br><b>Roll</b>",
+    "de": "2,99",
+    "preco": "1,99",
+    "foto": "../fotos/buffet/hot-roll-bandeja.jpg",
+    "pos": "50% 50%"
+  },
+  "ofertas": [
+    {
+      "titulo": "Hossomaki<br><b>a peça</b>",
+      "preco": "1,99",
+      "foto": "../fotos/hosso-fila.webp"
+    },
+    {
+      "titulo": "Uramaki<br><b>a peça</b>",
+      "preco": "1,99",
+      "foto": "../fotos/ura-fila.webp"
+    }
+  ],
+  "faixa": {
+    "titulo": "Toda quarta-feira",
+    "sub": "Hossomaki, uramaki e hot roll por <b>R$ 1,99 A PEÇA</b>"
+  },
+  "obs": "Niguiri, joy, sashimi e demais peças no <b>preço normal</b>",
+  "zap_rotulo": "Informações pelo WhatsApp",
+  "logo": "../../monitor/assets/logo_tili.png"
+}

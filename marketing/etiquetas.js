@@ -3,7 +3,7 @@
 // spec: { "logo", "whatsapp" (opcional; padrão = marca_tili_sushi.json),
 //         "etiquetas": [ { "tipo": "black" | "normal", "nome", "sub" (opcional: segunda linha menor, ex.: "com salmão"), "preco": "1,99", "de": "2,99" (opcional), "un": "a peça", "qtd": 2,
 //                          "foto": "arquivo" (opcional; só fotos da própria Tili), "encaixe": "contain" (para figura com fundo branco) } ] }
-// "black" = fundo preto com selo Black Friday; "normal" = fundo branco (gasta menos tinta).
+// "black" = fundo preto com selo de promoção ("selo": texto do selo, ex.: "Quarta Maluca"; padrão "Black Friday"); "normal" = fundo branco (gasta menos tinta).
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const VERM = '#C8102E', OURO = '#D4A017', PRETO = '#1A1A1A';
 (async () => {
@@ -17,7 +17,7 @@ const VERM = '#C8102E', OURO = '#D4A017', PRETO = '#1A1A1A';
   const tag = e => { const [r, c] = String(e.preco).split(','); const bl = e.tipo === 'black';
     return `<div class="tag ${bl ? 'bl' : 'nm'}${e.sub ? ' cs' : ''}">
       ${e.foto ? `<div class="foto${e.encaixe === 'contain' ? ' ct' : ''}"><img src="${uri(e.foto)}"></div>` : ''}
-      <div class="topo${e.foto ? ' cf' : ''}">${e.foto ? `<span class="logo"><img src="${logo}"></span>` : ''}${bl ? '<span class="selo">Black Friday</span>' : '<span class="marca">Tili Sushi</span>'}${e.foto ? '' : `<span class="logo"><img src="${logo}"></span>`}</div>
+      <div class="topo${e.foto ? ' cf' : ''}">${e.foto ? `<span class="logo"><img src="${logo}"></span>` : ''}${bl ? `<span class="selo">${esc(e.selo || 'Black Friday')}</span>` : '<span class="marca">Tili Sushi</span>'}${e.foto ? '' : `<span class="logo"><img src="${logo}"></span>`}</div>
       <div class="nome"><span>${esc(e.nome)}</span></div>${e.sub ? `<div class="sub">${esc(e.sub)}</div>` : ''}
       <div class="linha"><div class="esq">${e.de ? `<div class="de">de <s>R$ ${esc(e.de)}</s> por</div>` : ''}<div class="un">${esc(e.un || 'a peça')}</div></div>
         <div class="preco"><span class="rs">R$</span><span class="v">${esc(r)}</span><span class="c">,${esc(c)}</span></div></div>
@@ -61,6 +61,12 @@ const VERM = '#C8102E', OURO = '#D4A017', PRETO = '#1A1A1A';
   </style></head><body>${paginas.map(pg => `<div class="folha">${pg.map(tag).join('')}</div>`).join('')}</body></html>`;
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: 2 });
   await p.setContent(html); await p.waitForTimeout(500);
+  // nome comprido ao lado da foto: diminui a letra até caber (mínimo 19 pt)
+  await p.evaluate(() => { for (const t of document.querySelectorAll('.tag')) { const f = t.querySelector('.foto'), n = t.querySelector('.nome'), sp = n && n.querySelector('span'); if (!f || !sp) continue;
+    let pt = 27; const cabe = () => { const q = f.getBoundingClientRect(), a = sp.getBoundingClientRect(); return !(a.right > q.left - 4 && a.bottom > q.top && a.top < q.bottom); };
+    while (!cabe() && pt > 19) { pt -= 0.5; n.style.fontSize = pt + 'pt'; }
+    const sl = t.querySelector('.selo'); if (sl) { let ps = 15; const livre = () => sl.getBoundingClientRect().right <= f.getBoundingClientRect().left - 6;   // selo comprido (ex.: "Quarta Maluca") também encolhe
+      while (!livre() && ps > 10) { ps -= 0.5; sl.style.fontSize = ps + 'pt'; } } } });
   const av = await p.evaluate(() => [...document.querySelectorAll('.tag')].flatMap((t, i) => { const n = t.querySelector('.nome'), l = t.querySelector('.linha'), sb = t.querySelector('.sub'), f = t.querySelector('.foto'); const r = [];
     const rot = `etiqueta ${i + 1} (${n.textContent}${sb ? ' ' + sb.textContent : ''})`;
     if (n.scrollWidth > n.clientWidth + 1 || l.scrollWidth > l.clientWidth + 1 || t.scrollHeight > t.clientHeight + 1 || (sb && sb.scrollWidth > sb.clientWidth + 1)) r.push(`ATENÇÃO ${rot} estourou`);

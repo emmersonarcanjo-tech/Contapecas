@@ -1,0 +1,8 @@
+{
+  "logo": "../../monitor/assets/logo_tili.png",
+  "etiquetas": [
+    { "tipo": "black", "selo": "Quarta Maluca", "nome": "Hossomaki", "preco": "1,99", "de": "2,99", "un": "a peça", "qtd": 2, "foto": "../fotos/hosso-fila.webp" },
+    { "tipo": "black", "selo": "Quarta Maluca", "nome": "Uramaki", "preco": "1,99", "de": "2,99", "un": "a peça", "qtd": 3, "foto": "../fotos/ura-fila.webp" },
+    { "tipo": "black", "selo": "Quarta Maluca", "nome": "Hot Roll", "preco": "1,99", "de": "2,99", "un": "a peça", "qtd": 3, "foto": "../fotos/hot-fila.webp" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "logo": "../../monitor/assets/logo_tili.png",
+  "etiquetas": [
+    { "tipo": "normal", "nome": "Joy", "preco": "4,99", "un": "a peça", "qtd": 4, "foto": "../fotos/joy-fila.webp" },
+    { "tipo": "normal", "nome": "Niguiri", "preco": "3,49", "un": "a peça", "qtd": 4, "foto": "../fotos/niguiri-salmao.webp" }
+  ]
+}

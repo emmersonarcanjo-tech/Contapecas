@@ -33,7 +33,8 @@ FORMATOS = {
     "iphone": {"largura": 1080, "escala": 1290 / 1080, "rotulo": "iPhone"},  # 1 coluna, 1290 px
 }
 ALTURA_IPHONE = round(2796 / (1290 / 1080))   # altura da tela do 14 Pro Max em px CSS
-ROTULOS = {"ipad": "iPad", "iphone_1": "iPhone 1/2", "iphone_2": "iPhone 2/2"}
+ROTULOS = {"ipad": "iPad", "iphone_1": "iPhone 1/2", "iphone_2": "iPhone 2/2",
+           "iphone_3": "iPhone · tendência do mês"}
 QUEBRA = "<!--QUEBRA-->"
 # No iPhone as três colunas viram uma só, na mesma ordem, cortada em 2 telas.
 CSS_IPHONE = f"""
@@ -118,6 +119,13 @@ body {{ font-family: "Inter", "Liberation Sans", "DejaVu Sans", Arial, sans-seri
 .colunas .g3 .val {{ font-size: 44px }}
 .colunas > div > .sec:first-child {{ margin-top: 26px }}
 .rodape {{ margin: 28px 40px 0; font-size: 24px; color: #888; text-align: center }}
+.tend .card .val {{ font-size: 56px }}
+.tend .t {{ display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: baseline; margin-top: 14px;
+            padding-top: 12px; border-top: 2px solid #3a3a3a; font-size: 28px; color: #ccc }}
+.tend .t b {{ color: #fff; font-size: 34px; white-space: nowrap; text-align: right }}
+.tend .t .x {{ font-weight: 800; white-space: nowrap; text-align: right }}
+.tend .t .est {{ color: {DOURADO}; font-weight: 700 }}
+.tend .nota {{ margin: 12px 40px 0; font-size: 24px; color: #999 }}
 """
 
 
@@ -202,7 +210,7 @@ def lista_alertas(r: dict, ops: dict, sushi: dict | None) -> list[str]:
 
 def html_painel(agora: datetime, dia: date, r: dict, ops: dict, ops_h: dict, moto: dict, uh: tuple,
                 l: dict, sem: dict | None, sushi: dict | None, mes: dict | None = None,
-                formato: str = "ipad") -> str:
+                tend: dict | None = None, formato: str = "ipad") -> str:
     s = sushi["r"] if sushi and not sushi.get("erro") else None
     P = []
     P.append(f'<div class="faixa"></div><div class="topo"><div class="logo"><img src="{_logo_src()}"></div>'
@@ -347,12 +355,37 @@ def html_painel(agora: datetime, dia: date, r: dict, ops: dict, ops_h: dict, mot
         return (f'<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><style>{css}</style></head>'
                 f'<body>{corpo}</body></html>')
     corpo = "".join(P)
+    bloco_tend = _tendencia(tend, formato)
     if formato != "iphone":
-        return pagina(corpo.replace(QUEBRA, "") + fim)
+        return pagina(corpo.replace(QUEBRA, "") + bloco_tend + fim)
     # iPhone: duas telas. A 2ª repete o topo (sem os alertas) para se ler sozinha.
     um, dois = corpo.split(QUEBRA)
-    return QUEBRA.join([pagina(um + "</div></div>" + fim),
-                        pagina(P[0] + '<div class="colunas"><div>' + dois + fim)])
+    telas = [pagina(um + "</div></div>" + fim), pagina(P[0] + '<div class="colunas"><div>' + dois + fim)]
+    if bloco_tend:      # 3ª tela, só com a tendência do mês
+        telas.append(pagina(P[0] + bloco_tend + fim))
+    return QUEBRA.join(telas)
+
+
+def _tendencia(t: dict | None, formato: str) -> str:
+    """Tendência de faturamento do mês (Emerson, 15/12/2026): lojas somadas, Pizzaria e Sushi."""
+    if not t:
+        return ""
+    from tendencia import linhas, ritmo_txt
+    d = t["dia"]
+    P = [f'<div class="tend"><div class="sec">TENDÊNCIA DO MÊS · {_e(t["mes"].upper())} × {_e(t["mes_ant"].upper())}</div>'
+         f'<div class="grade{"" if formato == "iphone" else " g3"}">']
+    for i, (nome, x) in enumerate(linhas(t)):
+        P.append(f'<div class="card {"d" if i == 0 else "v"}"><div class="loja">{_e(nome)}</div>'
+                 f'<div class="rot">Acumulado 01 a {d:%d/%m}</div><div class="val">{_e(brl(x["acum"]))}</div>'
+                 f'<div class="t"><span>{_e(t["mes_ant"].capitalize())}, mesmos dias</span><b>{_e(brl(x["ref"]))}</b>'
+                 f'<span></span>{_var(x["acum"], x["ref"])}'
+                 f'<span class="est">Projeção do mês (estimativa)</span><b>{_e(brl(x["proj"]))}</b>'
+                 f'<span>{_e(t["mes_ant"].capitalize())} fechou em {_e(brl(x["total_ant"]))}</span>'
+                 f'{_var(x["proj"], x["total_ant"])}</div>'
+                 f'<div class="meta">Para empatar: {_e(ritmo_txt(x, t))}</div></div>')
+    P.append('</div><div class="nota">Projeção = acumulado + média dos mesmos dias da semana das últimas 4 semanas; '
+             'fora 24/12 (folga) e as segundas do Sushi. Turnos 16h–04h, sem cancelados. É estimativa.</div></div>')
+    return "".join(P)
 
 
 def _chrome() -> str:
@@ -388,8 +421,8 @@ def html_para_png(pagina: str, destino: Path, largura: int = 2880, escala: float
 
 
 def gerar_painel(destino: Path, *dados, formato: str = "ipad") -> list[Path]:
-    """dados = (agora, dia, r, ops, ops_h, moto, uh, l, sem, sushi, mes), os mesmos do relatorio().
-    iPad: 1 arquivo. iPhone: 2 arquivos (destino_1.png e destino_2.png)."""
+    """dados = (agora, dia, r, ops, ops_h, moto, uh, l, sem, sushi, mes, tend), os mesmos do relatorio().
+    iPad: 1 arquivo. iPhone: 2 arquivos (destino_1.png e destino_2.png), ou 3 com a tendência do mês."""
     f = FORMATOS[formato]
     paginas = html_painel(*dados, formato=formato).split(QUEBRA)
     if len(paginas) == 1:

@@ -779,7 +779,7 @@ def bloco_sushi(sushi: dict) -> list[str]:
 
 def relatorio(agora: datetime, dia: date, r: dict, ops: dict, ops_h: dict, moto: tuple,
               uh: tuple, l: dict, sem: dict | None, sushi: dict | None = None,
-              mes: dict | None = None) -> str:
+              mes: dict | None = None, tend: dict | None = None, com_tend: bool = False) -> str:
     entregas_live = moto["entregas"]
     al = alertas_operacao(ops)
     prod_d = resumo(ops, "prod_delivery")
@@ -860,6 +860,10 @@ def relatorio(agora: datetime, dia: date, r: dict, ops: dict, ops_h: dict, moto:
             L.append(f"• Sushi — pedidos: {s['pedidos']} vs {w['pedidos']} ({var(s['pedidos'], w['pedidos'])}) · "
                      f"vendas: {brl(s['vendas'])} vs {brl(w['vendas'])} ({var(s['vendas'], w['vendas'])}) · "
                      f"peças: {s['pecas']} vs {w['pecas']} ({var(s['pecas'], w['pecas'])})")
+    if com_tend:
+        from tendencia import texto as tendencia_texto
+        L.append("")
+        L.extend(tendencia_texto(tend))
     L.append("")
     L.append("Só leitura no ALIV. Tili Pizzaria (loja 150)"
              + (" + Tili Sushi & Poke (loja 155)." if sushi is not None else "."))
@@ -906,6 +910,7 @@ def main() -> int:
     ap.add_argument("--agora", help="simula o horário (AAAA-MM-DDTHH:MM), fuso America/Bahia")
     ap.add_argument("--sem-snapshot", action="store_true", help="não grava snapshot")
     ap.add_argument("--sem-semana", action="store_true", help="pula as comparações (mês passado e semana passada)")
+    ap.add_argument("--sem-tendencia", action="store_true", help="pula a tendência de faturamento do mês")
     ap.add_argument("--raw", metavar="PASTA", help="salva as respostas cruas do ALIV (diagnóstico)")
     ap.add_argument("--painel", metavar="ARQ.png",
                     help="salva os painéis em PNG: ARQ_ipad.png, ARQ_iphone_1.png e ARQ_iphone_2.png")
@@ -955,7 +960,13 @@ def main() -> int:
         return 1
 
     sushi = coletar_sushi(Path(args.raw) if args.raw else None, dia, agora, not args.sem_semana)
-    texto = relatorio(agora, dia, r, ops, ops_h, moto, uh, l, sem, sushi, mes)
+    sushi_ok = sushi is not None and not sushi.get("erro")
+    tend = None
+    if not args.sem_tendencia:
+        from tendencia import coletar as coletar_tendencia
+        tend = coletar_tendencia(api, dia, agora, r["vendas"], sushi["r"]["vendas"] if sushi_ok else None,
+                                 gravar=not args.sem_snapshot)
+    texto = relatorio(agora, dia, r, ops, ops_h, moto, uh, l, sem, sushi, mes, tend, not args.sem_tendencia)
     print(texto)
     if not args.sem_snapshot:
         gravar_snapshot(dia, agora, r, moto, sushi["r"] if sushi and not sushi.get("erro") else None)
@@ -964,7 +975,7 @@ def main() -> int:
         base = Path(args.painel) if args.painel else Path(tempfile.mkdtemp()) / f"painel_{agora:%d-%m_%H%M}.png"
         try:
             from painel import ROTULOS, gerar_paineis
-            for formato, res in gerar_paineis(base, agora, dia, r, ops, ops_h, moto, uh, l, sem, sushi, mes).items():
+            for formato, res in gerar_paineis(base, agora, dia, r, ops, ops_h, moto, uh, l, sem, sushi, mes, tend).items():
                 if isinstance(res, Exception):
                     print(f"PAINEL {formato}: não gerado — {res}", file=sys.stderr)
                 else:

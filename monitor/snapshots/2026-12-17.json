@@ -1,6 +1,6 @@
 {
  "turno": "2026-12-17",
- "max_motoboys_online": 10,
+ "max_motoboys_online": 11,
  "rodadas": [
   {
    "hora": "2026-12-17T17:55-03:00",
@@ -16,6 +16,29 @@
    "sushi_pedidos": 1,
    "sushi_vendas": 66.89,
    "sushi_pecas": 22
+  },
+  {
+   "hora": "2026-12-17T18:55-03:00",
+   "pedidos": 11,
+   "vendas": 1182.12,
+   "ids": [
+    470628,
+    470627,
+    470600,
+    470569,
+    470529,
+    470507,
+    470448,
+    470437,
+    470424,
+    470383,
+    470380
+   ],
+   "motoboys_online": 11,
+   "entregas_live": 8,
+   "sushi_pedidos": 14,
+   "sushi_vendas": 951.17,
+   "sushi_pecas": 236
   }
  ]
 }

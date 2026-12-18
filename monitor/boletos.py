@@ -240,6 +240,15 @@ def main() -> int:
                 print(f"WHATSAPP: {e}", file=sys.stderr)
                 return 3
         print("WHATSAPP: enviado.", file=sys.stderr)
+        # Cópia para o Emerson (pedido dele em 07/12/2026): os mesmos PDFs, pelo mesmo número dos relatórios.
+        dono = re.sub(r"\D", "", os.environ.get("WHATSAPP_EMERSON", ""))
+        if dono and dono[-8:] != fone[-8:] and destino == fone:
+            try:
+                for txt, arq_pdf in envios:
+                    api.enviar_whatsapp(dono, txt, arquivo=arq_pdf) if arq_pdf else api.enviar_whatsapp(dono, txt)
+                print("WHATSAPP: cópia enviada ao Emerson.", file=sys.stderr)
+            except (AlivError, OSError) as e:
+                print(f"AVISO: a cópia para o Emerson não saiu ({e}).")
     return 0
 
 

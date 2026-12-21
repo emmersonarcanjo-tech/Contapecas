@@ -1,0 +1,154 @@
+{
+ "v": 1,
+ "dia": "2026-12-08",
+ "lojas": {
+  "piz": {
+   "pedidos": 237,
+   "cancelados": 3,
+   "vendas": 13432.99,
+   "receita": 14197.2,
+   "desc_loja": 1771.34,
+   "desc_plataforma": 918.78,
+   "desc_manual": 66.46,
+   "comissao_ifood": 780.34,
+   "desc_loja_ifood": 1704.88,
+   "receita_ifood": 6040.45,
+   "proprios": 8156.75,
+   "entregas_delivery": 169,
+   "canais": {
+    "Salão": [
+     51,
+     2787.7,
+     0
+    ],
+    "iFood": [
+     107,
+     5276.24,
+     0
+    ],
+    "App": [
+     77,
+     5215.26,
+     0
+    ],
+    "PDV delivery": [
+     2,
+     153.79,
+     0
+    ]
+   },
+   "ifood_lojas": {
+    "Pizzaria": [
+     35,
+     1893.69
+    ],
+    "Burguer": [
+     54,
+     1648.06
+    ],
+    "Pizzaria 2.0": [
+     18,
+     1734.49
+    ]
+   },
+   "motoboys": {
+    "Samuel Victor de matos barros": 22,
+    "Adriano Santos de Assis Junior": 16,
+    "Rodrigo Santana Massaranduba Filho": 18,
+    "Breno Jesus de Souza": 15,
+    "Crisley Junio do nascimento": 16,
+    "Luan Augusto Cora": 14,
+    "Matheus Emilio Ferreira": 22,
+    "Mateus Elias dos Santos": 13,
+    "Ian Mendes dos Santos": 14,
+    "Kalyson de Oliveira Santos": 17
+   },
+   "tempos": {
+    "prod": [
+     14.0,
+     83
+    ],
+    "rua": [
+     15.0,
+     167
+    ],
+    "vida": [
+     38.0,
+     83
+    ]
+   },
+   "atrasos": 20
+  },
+  "sushi": {
+   "pedidos": 137,
+   "cancelados": 1,
+   "vendas": 8085.9,
+   "receita": 8098.83,
+   "desc_loja": 193.92,
+   "desc_plataforma": 40.78,
+   "desc_manual": 0.0,
+   "comissao_ifood": 81.02,
+   "desc_loja_ifood": 193.92,
+   "receita_ifood": 632.93,
+   "proprios": 7465.9,
+   "entregas_delivery": 26,
+   "pecas": 2030,
+   "temakis": 17,
+   "canais": {
+    "Salão": [
+     110,
+     5596.76,
+     1419
+    ],
+    "iFood": [
+     10,
+     620.0,
+     174
+    ],
+    "App": [
+     16,
+     1750.45,
+     412
+    ],
+    "PDV delivery": [
+     1,
+     118.69,
+     25
+    ]
+   },
+   "ifood_lojas": {
+    "Sushi & Poke": [
+     10,
+     620.0
+    ]
+   },
+   "motoboys": {
+    "Breno Jesus de Souza": 4,
+    "Adriano Santos de Assis Junior": 3,
+    "Rodrigo Santana Massaranduba Filho": 2,
+    "Luan Augusto Cora": 2,
+    "Crisley Junio do nascimento": 3,
+    "Mateus Elias dos Santos": 3,
+    "Samuel Victor de matos barros": 2,
+    "Matheus Emilio Ferreira": 3,
+    "Kalyson de Oliveira Santos": 2,
+    "Ian Mendes dos Santos": 2
+   },
+   "tempos": {
+    "prod": [
+     21.0,
+     16
+    ],
+    "rua": [
+     16.0,
+     26
+    ],
+    "vida": [
+     45.0,
+     16
+    ]
+   },
+   "atrasos": 10
+  }
+ }
+}

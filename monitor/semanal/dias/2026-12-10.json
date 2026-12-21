@@ -1,0 +1,148 @@
+{
+ "v": 1,
+ "dia": "2026-12-10",
+ "lojas": {
+  "piz": {
+   "pedidos": 166,
+   "cancelados": 1,
+   "vendas": 12293.61,
+   "receita": 12567.86,
+   "desc_loja": 836.09,
+   "desc_plataforma": 394.39,
+   "desc_manual": 130.76,
+   "comissao_ifood": 673.55,
+   "desc_loja_ifood": 705.33,
+   "receita_ifood": 5249.14,
+   "proprios": 7318.72,
+   "entregas_delivery": 114,
+   "canais": {
+    "Salão": [
+     37,
+     1524.15,
+     0
+    ],
+    "iFood": [
+     63,
+     4974.89,
+     0
+    ],
+    "App": [
+     64,
+     5595.77,
+     0
+    ],
+    "PDV delivery": [
+     2,
+     198.8,
+     0
+    ]
+   },
+   "ifood_lojas": {
+    "Pizzaria 2.0": [
+     10,
+     1040.28
+    ],
+    "Pizzaria": [
+     29,
+     2613.04
+    ],
+    "Burguer": [
+     24,
+     1321.57
+    ]
+   },
+   "motoboys": {
+    "Carlos Silva Dos Santos Junior": 13,
+    "Kalyson de Oliveira Santos": 8,
+    "Crisley Junio do nascimento": 14,
+    "Matheus Emilio Ferreira": 16,
+    "Adriano Santos de Assis Junior": 11,
+    "Guilherme Silva Nascimento": 10,
+    "Alexsandro Santana de Ecio": 11,
+    "Luan Augusto Cora": 9,
+    "Rodrigo Santana Massaranduba Filho": 11,
+    "Ian Mendes dos Santos": 10
+   },
+   "tempos": {
+    "prod": [
+     11.0,
+     75
+    ],
+    "rua": [
+     13.0,
+     114
+    ],
+    "vida": [
+     30.0,
+     75
+    ]
+   },
+   "atrasos": 6
+  },
+  "sushi": {
+   "pedidos": 146,
+   "cancelados": 1,
+   "vendas": 9139.36,
+   "receita": 9164.81,
+   "desc_loja": 124.81,
+   "desc_plataforma": 48.06,
+   "desc_manual": 2.95,
+   "comissao_ifood": 80.46,
+   "desc_loja_ifood": 121.86,
+   "receita_ifood": 628.61,
+   "proprios": 8536.2,
+   "entregas_delivery": 32,
+   "pecas": 2383,
+   "temakis": 16,
+   "canais": {
+    "Salão": [
+     113,
+     6104.53,
+     1552
+    ],
+    "App": [
+     24,
+     2431.67,
+     676
+    ],
+    "iFood": [
+     9,
+     603.16,
+     155
+    ]
+   },
+   "ifood_lojas": {
+    "Sushi & Poke": [
+     9,
+     603.16
+    ]
+   },
+   "motoboys": {
+    "Ian Mendes dos Santos": 7,
+    "Alexsandro Santana de Ecio": 4,
+    "Guilherme Silva Nascimento": 8,
+    "Kalyson de Oliveira Santos": 3,
+    "Rodrigo Santana Massaranduba Filho": 2,
+    "Adriano Santos de Assis Junior": 1,
+    "Crisley Junio do nascimento": 1,
+    "Carlos Silva Dos Santos Junior": 3,
+    "Luan Augusto Cora": 3
+   },
+   "tempos": {
+    "prod": [
+     23.0,
+     23
+    ],
+    "rua": [
+     13.0,
+     32
+    ],
+    "vida": [
+     40.0,
+     23
+    ]
+   },
+   "atrasos": 7
+  }
+ }
+}

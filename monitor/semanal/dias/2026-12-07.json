@@ -1,0 +1,115 @@
+{
+ "v": 1,
+ "dia": "2026-12-07",
+ "lojas": {
+  "piz": {
+   "pedidos": 180,
+   "cancelados": 1,
+   "vendas": 11660.27,
+   "receita": 13064.07,
+   "desc_loja": 1315.15,
+   "desc_plataforma": 1600.6,
+   "desc_manual": 21.79,
+   "comissao_ifood": 1049.26,
+   "desc_loja_ifood": 1293.36,
+   "receita_ifood": 8162.41,
+   "proprios": 4901.66,
+   "entregas_delivery": 156,
+   "canais": {
+    "iFood": [
+     123,
+     6758.61,
+     0
+    ],
+    "App": [
+     39,
+     3525.77,
+     0
+    ],
+    "Salão": [
+     16,
+     742.1,
+     0
+    ],
+    "PDV delivery": [
+     2,
+     633.79,
+     0
+    ]
+   },
+   "ifood_lojas": {
+    "Pizzaria": [
+     60,
+     3524.78
+    ],
+    "Burguer": [
+     44,
+     1256.43
+    ],
+    "Pizzaria 2.0": [
+     19,
+     1977.4
+    ]
+   },
+   "motoboys": {
+    "Crisley Junio do nascimento": 25,
+    "Adriano Santos de Assis Junior": 22,
+    "Breno Jesus de Souza": 27,
+    "Mateus Elias dos Santos": 17,
+    "Leandro tavares de Paula": 18,
+    "Ian Mendes dos Santos": 17,
+    "Samuel Victor de matos barros": 20,
+    "Luan Augusto Cora": 2
+   },
+   "tempos": {
+    "prod": [
+     13.0,
+     80
+    ],
+    "rua": [
+     14.0,
+     155
+    ],
+    "vida": [
+     37.0,
+     80
+    ]
+   },
+   "atrasos": 22
+  },
+  "sushi": {
+   "pedidos": 0,
+   "cancelados": 0,
+   "vendas": 0.0,
+   "receita": 0.0,
+   "desc_loja": 0.0,
+   "desc_plataforma": 0.0,
+   "desc_manual": 0.0,
+   "comissao_ifood": 0.0,
+   "desc_loja_ifood": 0.0,
+   "receita_ifood": 0.0,
+   "proprios": 0.0,
+   "entregas_delivery": 0,
+   "pecas": 0,
+   "temakis": 0,
+   "canais": {},
+   "ifood_lojas": {},
+   "motoboys": {},
+   "tempos": {
+    "prod": [
+     0.0,
+     0
+    ],
+    "rua": [
+     0.0,
+     0
+    ],
+    "vida": [
+     0.0,
+     0
+    ]
+   },
+   "atrasos": 0
+  }
+ }
+}

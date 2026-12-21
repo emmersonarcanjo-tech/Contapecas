@@ -1,0 +1,162 @@
+{
+ "v": 1,
+ "dia": "2026-12-19",
+ "lojas": {
+  "piz": {
+   "pedidos": 226,
+   "cancelados": 0,
+   "vendas": 19313.08,
+   "receita": 19564.39,
+   "desc_loja": 1190.91,
+   "desc_plataforma": 462.35,
+   "desc_manual": 243.59,
+   "comissao_ifood": 965.6,
+   "desc_loja_ifood": 947.32,
+   "receita_ifood": 7536.78,
+   "proprios": 12027.61,
+   "entregas_delivery": 162,
+   "canais": {
+    "Salão": [
+     47,
+     2660.16,
+     0
+    ],
+    "iFood": [
+     88,
+     7285.47,
+     0
+    ],
+    "App": [
+     86,
+     8789.65,
+     0
+    ],
+    "PDV delivery": [
+     5,
+     577.8,
+     0
+    ]
+   },
+   "ifood_lojas": {
+    "Pizzaria": [
+     44,
+     4165.28
+    ],
+    "Pizzaria 2.0": [
+     18,
+     1820.4
+    ],
+    "Burguer": [
+     26,
+     1299.79
+    ]
+   },
+   "motoboys": {
+    "Luis Matheus Timotio dos santos": 12,
+    "Mesaque D": 13,
+    "Ricardo Gomes Camilo": 10,
+    "Samuel Victor de matos barros": 19,
+    "Ian Mendes dos Santos": 14,
+    "Deivisson Santos D": 12,
+    "Bruno Giostry de Jesus": 10,
+    "Mateus Elias dos Santos": 12,
+    "João Vitor Santos Ramos": 9,
+    "Leandro tavares de Paula": 13,
+    "Adriano Santos de Assis Junior": 12,
+    "Breno Jesus de Souza": 10,
+    "Flavio Gabriel Magalhães dos Santos": 11,
+    "Kalyson de Oliveira Santos": 4
+   },
+   "tempos": {
+    "prod": [
+     13.0,
+     124
+    ],
+    "rua": [
+     16.0,
+     158
+    ],
+    "vida": [
+     34.0,
+     124
+    ]
+   },
+   "atrasos": 23
+  },
+  "sushi": {
+   "pedidos": 157,
+   "cancelados": 0,
+   "vendas": 10749.97,
+   "receita": 10754.5,
+   "desc_loja": 155.89,
+   "desc_plataforma": 50.2,
+   "desc_manual": 8.0,
+   "comissao_ifood": 203.84,
+   "desc_loja_ifood": 147.89,
+   "receita_ifood": 1592.48,
+   "proprios": 9162.02,
+   "entregas_delivery": 46,
+   "pecas": 2452,
+   "temakis": 53,
+   "canais": {
+    "Salão": [
+     108,
+     5997.34,
+     1570
+    ],
+    "iFood": [
+     15,
+     1587.95,
+     273
+    ],
+    "App": [
+     32,
+     3054.01,
+     578
+    ],
+    "PDV delivery": [
+     2,
+     110.67,
+     31
+    ]
+   },
+   "ifood_lojas": {
+    "Sushi & Poke": [
+     15,
+     1587.95
+    ]
+   },
+   "motoboys": {
+    "Adriano Santos de Assis Junior": 2,
+    "Ricardo Gomes Camilo": 7,
+    "Breno Jesus de Souza": 5,
+    "Leandro tavares de Paula": 2,
+    "Mateus Elias dos Santos": 2,
+    "Deivisson Santos D": 1,
+    "Kalyson de Oliveira Santos": 4,
+    "Samuel Victor de matos barros": 3,
+    "João Vitor Santos Ramos": 8,
+    "Bruno Giostry de Jesus": 2,
+    "Mesaque D": 2,
+    "Luis Matheus Timotio dos santos": 4,
+    "Ian Mendes dos Santos": 2,
+    "Flavio Gabriel Magalhães dos Santos": 2
+   },
+   "tempos": {
+    "prod": [
+     27.0,
+     32
+    ],
+    "rua": [
+     16.0,
+     45
+    ],
+    "vida": [
+     52.0,
+     32
+    ]
+   },
+   "atrasos": 23
+  }
+ }
+}

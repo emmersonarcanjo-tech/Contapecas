@@ -365,8 +365,11 @@ def calcula_dia(x: Dia) -> None:
     """Regras do dia (combinadas com o Emerson em 07/11/2026):
     - entrega = R$ 2 cada, Pizzaria ou Sushi, qualquer que seja a taxa gravada (a variável é do cliente);
       o Sushi conta pelos pedidos do Sushi entregues pelo motoboy;
-    - diária = a gravada no ALIV, acatada como está (50, 80, 100…); só se estiver zerada/ausente e o
-      motoboy tiver feito entregas, usa a padrão (R$ 100 seg–sex, R$ 120 sáb–dom);
+    - diária de segunda a sexta = a gravada no ALIV, acatada como está (50, 80, 100…); só se estiver
+      zerada/ausente e o motoboy tiver feito entregas, usa a padrão (R$ 100);
+    - diária de sábado e domingo = sempre R$ 120 (Emerson, 21/12/2026): se o ALIV gravou outro valor
+      (ex.: R$ 240, diária lançada em dobro), o relatório paga R$ 120 e lista a correção. Exceção
+      combinada só pelo arquivo de ajustes;
     - total do dia = diária + R$ 2 × entregas + ajustes manuais lançados no ALIV.
     O que não bater com o fechamento do ALIV vai só para a folha de conferência, nunca para a página do motoboy."""
     padrao = diaria_padrao(x.data)
@@ -374,7 +377,11 @@ def calcula_dia(x: Dia) -> None:
     x.sushi = len(x.sushi_pedidos)
     entregas = len(x.pizzaria) + x.sushi
     gravada = x.diaria_gravada or 0.0
-    if gravada > 0.009:
+    if gravada > 0.009 and x.data.weekday() >= 5 and abs(gravada - padrao) > 0.009:
+        x.diaria = padrao
+        x.correcoes.append((f"{d}: diária gravada no ALIV {brl(gravada)} → {brl(padrao)} "
+                            f"(sábado e domingo é sempre {brl(padrao)})", padrao - gravada))
+    elif gravada > 0.009:
         x.diaria = gravada
     elif x.extras and x.diaria_gravada is None:
         x.diaria = 0.0                               # lançaram outro valor no lugar da diária (ex.: ajuda de custo)
@@ -407,7 +414,7 @@ def calcula_dia(x: Dia) -> None:
                 motivos.append(f"o fechamento pagou {n_fech:g} entrega(s) do Sushi e o ALIV registra {x.sushi} "
                                f"entregue(s) por ele — pago o que foi entregue".replace(".", ","))
         if x.correcoes:
-            motivos.append("diária zerada no ALIV")
+            motivos.append("diária corrigida pelo relatório" if gravada > 0.009 else "diária zerada no ALIV")
         x.avisos.append(f"{d}: fechamento ALIV {brl(x.fechamento)} → pago {brl(x.correto)} "
                         f"({sinal(x.correto - x.fechamento)})" + (f" — {'; '.join(motivos)}" if motivos else ""))
 
@@ -436,7 +443,9 @@ def alertas(ps: list[Prestador]) -> list[str]:
 def mensagem(seg: date, ps: list[Prestador]) -> str:
     dom = seg + timedelta(days=6)
     tot = sum(p.total for p in ps)
-    linhas = [f"*Tili — Prestadores (MEI) semana {dm(seg)} a {dm(dom)}*", ""]
+    linhas = [f"*Tili — Prestadores (MEI) semana {dm(seg)} a {dm(dom)}*" + (" — *CORRIGIDO*" if CORRIGIDO else ""), ""]
+    if CORRIGIDO:
+        linhas += [f"Corrigido: {CORRIGIDO}. Substitui o relatório anterior desta semana.", ""]
     for p in ps:
         marca = " ⚠️" if any(a.startswith("CADASTRO") for a in p.avisos) else ""
         n = len(p.dias)
@@ -481,6 +490,9 @@ table.res td b { white-space: nowrap }
 """
 
 
+CORRIGIDO = ""     # motivo da correção (--corrigido): marca os PDFs e a mensagem como CORRIGIDO
+
+
 def _topo(seg: date, gerado: datetime, relatorio: str, logo: str) -> str:
     dom = seg + timedelta(days=6)
     fech = dom + timedelta(days=1)
@@ -490,7 +502,7 @@ def _topo(seg: date, gerado: datetime, relatorio: str, logo: str) -> str:
     return timbre + f"""<div class="topo">{f'<img src="{logo}">' if logo else ''}
 <div class="marca"><div class="nome">TILI PIZZARIA</div>
 <div class="emp">{EMPRESA} · CNPJ {CNPJ_EMPRESA}</div>
-<div class="rel">{relatorio}</div>
+<div class="rel">{relatorio}{' · CORRIGIDO' if CORRIGIDO else ''}</div>
 <div class="per">Período: {seg:%d/%m/%Y} ({DIAS_CURTO[0]}) a {dom:%d/%m/%Y} ({DIAS_CURTO[6]})</div></div>
 <div class="dir">Fechamento: <b>segunda-feira {fech:%d/%m/%Y}</b><br>
 Gerado em {gerado:%d/%m/%Y %H:%M}<br>Fonte: ALIV Hub · Turno Motoboys</div></div>"""
@@ -640,8 +652,13 @@ def main() -> int:
     ap.add_argument("--semana", help="qualquer data da semana (AAAA-MM-DD); padrão: a semana seg–dom que fechou")
     ap.add_argument("--dry-run", action="store_true", help="gera PDFs e mensagem, mas não envia nada")
     ap.add_argument("--sem-espera", action="store_true", help="não espera 10 min se o turno de domingo estiver aberto")
+    ap.add_argument("--corrigido", metavar="MOTIVO", help="reenvio corrigido: marca PDFs e mensagem como CORRIGIDO")
+    ap.add_argument("--so-emerson", action="store_true", help="envia só para WHATSAPP_EMERSON (sem o administrativo)")
     ap.add_argument("--raw", metavar="PASTA", help="salva as respostas cruas do ALIV (diagnóstico)")
     args = ap.parse_args()
+    global CORRIGIDO
+    CORRIGIDO = (args.corrigido or "").strip()
+    destinos = ("WHATSAPP_EMERSON",) if args.so_emerson else ("WHATSAPP_EMERSON", "WHATSAPP_ADMIN")
 
     user, pwd = os.environ.get("ALIV_USER"), os.environ.get("ALIV_PASS")
     if not user or not pwd:
@@ -668,7 +685,7 @@ def main() -> int:
     if not ps:
         texto = f"*Tili — Prestadores (MEI) semana {dm(seg)} a {dm(dom)}*\n\nNenhum prestador trabalhou na semana."
         print(f"Tili Prestadores {dm(seg)} a {dm(dom)} — sem prestadores\n\n{texto}")
-        return 0 if args.dry_run else (3 if enviar(api, texto, None) else 0)
+        return 0 if args.dry_run else (3 if enviar(api, texto, None, destinos=destinos) else 0)
 
     pasta = PASTA / f"{seg}"
     pasta.mkdir(parents=True, exist_ok=True)
@@ -684,8 +701,9 @@ def main() -> int:
     if args.dry_run:
         print("\nDRY-RUN: nada enviado.", file=sys.stderr)
         return 0
-    falhas = enviar(api, texto, completo, legenda=f"Prestadores semana {dm(seg)} a {dm(dom)} — PDF completo",
-                    extras=[(conf, f"Conferência interna semana {dm(seg)} a {dm(dom)} (uso interno)")])
+    falhas = enviar(api, texto, completo, legenda=f"Prestadores semana {dm(seg)} a {dm(dom)} — PDF completo" + (" (CORRIGIDO)" if CORRIGIDO else ""),
+                    extras=[(conf, f"Conferência interna semana {dm(seg)} a {dm(dom)} (uso interno)")],
+                    destinos=destinos)
     for f in falhas:
         print(f"WHATSAPP: {f}", file=sys.stderr)
     return 3 if falhas else 0

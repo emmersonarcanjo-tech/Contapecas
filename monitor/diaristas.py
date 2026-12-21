@@ -530,10 +530,10 @@ def gerar_pdf(dia: date, ds: list[Diarista], destino: Path, gerado: datetime) ->
 
 # ---------------------------------------------------------------- envio
 def enviar(api: Aliv, texto: str, pdf: Path | None, legenda: str | None = None,
-           extras: list | tuple = ()) -> list[str]:
-    """Envia lista (+PDF) para WHATSAPP_EMERSON e WHATSAPP_ADMIN. Devolve as falhas."""
+           extras: list | tuple = (), destinos: tuple = ("WHATSAPP_EMERSON", "WHATSAPP_ADMIN")) -> list[str]:
+    """Envia lista (+PDF) para WHATSAPP_EMERSON e WHATSAPP_ADMIN (ou só os `destinos`). Devolve as falhas."""
     falhas = []
-    fones = [(v, re.sub(r"\D", "", os.environ.get(v, ""))) for v in ("WHATSAPP_EMERSON", "WHATSAPP_ADMIN")]
+    fones = [(v, re.sub(r"\D", "", os.environ.get(v, ""))) for v in destinos]
     for var, fone in fones:
         if not fone:
             falhas.append(f"{var}: variável não definida")

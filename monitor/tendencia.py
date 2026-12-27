@@ -21,7 +21,7 @@ import sys
 from calendar import monthrange
 from datetime import date, datetime, timedelta
 
-from monitor import (SNAP_DIR, TZ, Aliv, AlivError, brl, janela_turno, lista_pedidos, num, parse_dt,
+from monitor import (SNAP_DIR, TZ, Aliv, AlivError, brl, janela_turno, num, parse_dt, pedidos_do_dia,
                      pct, status_de)
 
 CACHE = SNAP_DIR / "vendas_dias.json"
@@ -39,18 +39,7 @@ def aberto(loja: str, d: date) -> bool:
 
 def _pedidos(api: Aliv, ini: date, fim: date) -> list[dict]:
     """Lista (sem detalhe) dos pedidos criados de `ini` a `fim`, dias civis."""
-    out, page = {}, 1
-    while page < 400:
-        lote = lista_pedidos(api.get("/admin/api/orders/audit",
-                                     {"start_date": ini.isoformat(), "end_date": fim.isoformat(),
-                                      "page": page, "limit": 200}))
-        if not lote:
-            break
-        for o in lote:
-            if isinstance(o, dict) and o.get("id") is not None:
-                out.setdefault(o["id"], o)
-        page += 1
-    return list(out.values())
+    return list(pedidos_do_dia(api, ini, fim).values())
 
 
 def _valido(o: dict) -> bool:

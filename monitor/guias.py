@@ -8,7 +8,8 @@ Gmail e chama este script, que:
   - lança na Pizzaria (matriz + filial ficam numa loja só), categoria "Impostos e
     Encargos", forma "Boleto via DDA", EM ABERTO (a baixa vem do comprovante);
   - não duplica: pula se já existe conta com o mesmo nº de documento, ou com o mesmo
-    tipo + competência + empresa.
+    tipo + competência + empresa + valor. Mesma guia com outro valor: ICMS entra (matriz e
+    filial vêm separadas); as demais vão para o aviso, porque pode ser recálculo.
 Guia que não der para ler com certeza NÃO é lançada: vai para o aviso do Emerson.
 Recibos/holerites da folha NÃO entram aqui (a folha já é lançada pelo folha_clt.py).
 
@@ -37,9 +38,9 @@ from monitor import BASE_URL, Aliv, AlivError, brl  # noqa: E402
 
 ESTADO = Path(__file__).resolve().parent / "guias" / "estado.json"
 TIPOS = [  # (regex no nome do arquivo/assunto/texto, rótulo)
-    (r"PARC(\.|ELAMENTO)?\s*SIMPLIFICADO", "Parcelamento simplificado"),
+    (r"PARC(\.|ELAMENTO)?\s*(SIMPLIFICADO|PREV)", "Parcelamento simplificado"),   # a Mamed usa os dois nomes
     (r"PGFN|SISPAR", "Parcelamento PGFN"),
-    (r"PARCSN|PARC\.?\s*SIMPLES", "Parcelamento Simples Nacional"),
+    (r"PARC\.?\s*(SN\b|SIMPLES)", "Parcelamento Simples Nacional"),
     (r"\bDAS\b", "DAS Simples Nacional"),
     (r"FGTS|GFD", "FGTS"),
     (r"DCTF|DARF|INSS", "INSS/DARF"),
@@ -59,6 +60,15 @@ def num(v: str) -> float:
 
 def ler_pdf(caminho: str) -> str:
     return subprocess.run(["pdftotext", "-layout", caminho, "-"], capture_output=True, text=True, timeout=60).stdout
+
+
+def valor_codigo_barras(txt: str) -> float | None:
+    """Valor que o banco cobra, lido da linha digitável das guias de arrecadação (começa com 8).
+
+    São 4 blocos de 11 dígitos + verificador; os dígitos 5 a 15 (sem os verificadores) são o valor em
+    centavos quando o 3º dígito é 6 ou 8. Não depende de como o PDF quebra as linhas."""
+    m = re.search(r"\b(8\d[68]\d{8})[ -]+\d\s+(\d{11})[ -]+\d\s+\d{11}[ -]+\d\s+\d{11}[ -]+\d\b", txt)
+    return int((m.group(1) + m.group(2))[4:15]) / 100 or None if m else None
 
 
 def interpretar(item: dict) -> dict:
@@ -88,7 +98,13 @@ def interpretar(item: dict) -> dict:
         if mm:
             valor = num(mm.group(1))
             break
-    doc = re.search(r"(\d{2}\.\d{2}\.\d{5}\.\d{7}-\d)", txt)
+    barras = valor_codigo_barras(txt)
+    if barras and valor and abs(barras - valor) > 0.01:
+        return {"erro": f"o valor escrito ({brl(valor)}) é diferente do código de barras ({brl(barras)})", "tipo": tipo}
+    valor = valor or barras
+    # nº do documento: DAS/DARF "07.20.26344.9000545-4"; DAE da SEFAZ-BA: "Nº DE SÉRIE / NOSSO NÚMERO"
+    doc = re.search(r"(\d{2}\.\d{2}\.\d{5}\.\d{7}-\d)", txt) or \
+        re.search(r"NOSSO N[UÚ]MERO[^\n]*\n\s*(\d{8,12})\b", txt)
     comp = re.search(r"(\d{2})[./](20\d{2})", base) or re.search(
         r"(janeiro|fevereiro|mar[cç]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)/(20\d{2})", txt, re.I)
     meses = ["janeiro", "fevereiro", "marco", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro",
@@ -110,6 +126,30 @@ def interpretar(item: dict) -> dict:
 
 def chave(g: dict) -> str:
     return sem_acento(f"{g['tipo']} {g.get('competencia') or ''} {g.get('parcela') or ''} {g['empresa']}")
+
+
+def situacao(g: dict, contas: list[dict], lancadas: dict) -> tuple[str, float | None]:
+    """'repetida' (já está no ALIV), 'nova' ou 'conferir' (mesma guia com outro valor), e o outro valor.
+
+    ICMS: a Mamed manda uma guia da matriz e outra da filial, com o mesmo tipo e competência. Outro valor
+    com outro número = outra guia, lança. Nas demais, outro valor pode ser recálculo da que já está
+    lançada: não lança em dobro, avisa. (Em 26/12/2026 a menor entrou e a maior ficou de fora.)"""
+    if g.get("documento") and any(str(c.get("document_number") or "") == g["documento"] for c in contas):
+        return "repetida", None
+    alvo = sem_acento(f"{g['tipo']} {g.get('competencia') or ''}")
+    iguais = [c for c in contas if alvo in sem_acento(str(c.get("description") or ""))
+              and (not g.get("parcela") or g["parcela"] in str(c.get("description") or ""))
+              and (("TILI PIZZARIA E RESTAURANTE" in sem_acento(str(c.get("description") or "")))
+                   == g["empresa"].startswith("Tili"))]
+    outros = [float(c.get("amount") or 0) for c in iguais]
+    antes = lancadas.get(chave(g))
+    if antes:
+        outros.append(float(antes.get("valor") or 0))
+    if any(abs(v - g["valor"]) <= 0.01 for v in outros):
+        return "repetida", None
+    if outros and not g["tipo"].startswith("ICMS"):
+        return "conferir", outros[0]
+    return "nova", None
 
 
 def main() -> int:
@@ -135,8 +175,6 @@ def main() -> int:
     except (AlivError, OSError) as e:
         print(f"Tili — Guias — ERRO no ALIV\n\n{e}")
         return 1
-    docs = {str(c.get("document_number") or "") for c in contas}
-    descs = [sem_acento(str(c.get("description") or "")) for c in contas]
     ok, avisos = [], []
     for it in itens:
         g = interpretar(it)
@@ -149,11 +187,12 @@ def main() -> int:
         desc = (f"{g['tipo']} {g.get('competencia') or ''}" + (f" parcela {g['parcela']}" if g.get("parcela") else "")
                 + f" — {g['empresa']}").replace("  ", " ")
         k = chave(g)
-        comp_tipo = sem_acento(f"{g['tipo']} {g.get('competencia') or ''}")
-        repetida = (g.get("documento") and g["documento"] in docs) or k in est["lancadas"] or \
-            any(comp_tipo in d and (not g.get("parcela") or g["parcela"] in d) for d in descs)
+        sit, outro = situacao(g, contas, est["lancadas"])
         txt = f"{desc} · vence {g['vencimento'][8:]}/{g['vencimento'][5:7]} · {brl(g['valor'])}"
-        if repetida:
+        if sit == "repetida":
+            continue
+        if sit == "conferir":
+            avisos.append(f"{txt}: já existe no ALIV por {brl(outro)}. Se for recálculo, corrija o valor lá")
             continue
         if not a.confirmar:
             ok.append("(teste) " + txt)
@@ -170,7 +209,7 @@ def main() -> int:
         if st == 200 and isinstance(d, dict) and d.get("success"):
             ok.append("✓ " + txt + (" ⚠️ JÁ VENCIDA" if g["vencimento"] < date.today().isoformat() else ""))
             est["lancadas"][k] = {"valor": g["valor"], "venc": g["vencimento"]}
-            descs.append(sem_acento(desc))
+            contas.append({"description": desc, "amount": g["valor"], "document_number": g.get("documento") or ""})
         else:
             avisos.append(f"{txt}: ALIV recusou ({str(d)[:100]})")
     if a.confirmar:

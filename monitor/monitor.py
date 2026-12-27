@@ -27,6 +27,7 @@ import os
 import re
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -79,6 +80,10 @@ class AlivError(RuntimeError):
     pass
 
 
+class AlivSuspenso(AlivError):
+    """O ALIV bloqueou a loja (HTTP 402). Não adianta tentar de novo: só volta quando a mensalidade cair."""
+
+
 CANAL_RELATORIOS = Path(__file__).resolve().parent / "whatsapp_canal.json"
 AVISO_NUMERO_NOVO = ("📌 *Tili — número novo dos relatórios.* A partir de agora os relatórios da Tili saem por este "
                      "número. Salve o contato e responda *OK* aqui para os arquivos (PDF e imagens) também "
@@ -87,7 +92,15 @@ AVISO_NUMERO_NOVO = ("📌 *Tili — número novo dos relatórios.* A partir de 
 
 # ------------------------------------------------------------------ cliente
 class Aliv:
-    """Cliente HTTP só leitura, sessão por cookie, relogin em 401."""
+    """Cliente HTTP só leitura, sessão por cookie, relogin em 401.
+
+    Quando o ALIV pede calma (HTTP 429, "Muitas consultas seguidas da mesma tela", com retry_after
+    de 30 s), espera o tempo pedido e tenta de novo, até TENTATIVAS_429 vezes. A espera vale para
+    todas as consultas em paralelo da mesma sessão: antes cada uma insistia depois de 2 s e o
+    relatório inteiro caía (06, 21 e 27/12/2026)."""
+
+    TENTATIVAS_429 = 8
+    ESPERA_429 = (5, 90)         # mínimo e máximo de cada espera, em segundos
 
     def __init__(self, user: str, password: str, timeout: int = 30, raw_dir: Path | None = None):
         self.user, self.password, self.timeout = user, password, timeout
@@ -97,6 +110,8 @@ class Aliv:
                                   ("Accept", "application/json")]
         self.raw_dir = raw_dir
         self.logged = False
+        self._livre_em = 0.0                 # antes desse instante (time.monotonic) ninguém consulta
+        self._trava_espera = threading.Lock()
 
     def login(self) -> None:
         boundary = uuid.uuid4().hex
@@ -107,7 +122,7 @@ class Aliv:
         req = urllib.request.Request(
             BASE_URL + "/login-unified", data=body, method="POST",
             headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
-        status, data = self._send(req)
+        status, data = self._send_com_calma(req, "/login-unified")
         if status != 200:
             msg = data.get("message") if isinstance(data, dict) else None
             raise AlivError(f"Login falhou (HTTP {status}): {msg or 'sem detalhe'}")
@@ -129,7 +144,7 @@ class Aliv:
         url = BASE_URL + path + ("?" + urllib.parse.urlencode(params) if params else "")
         for tentativa in range(3):
             try:
-                status, data = self._send(urllib.request.Request(url))
+                status, data = self._send_com_calma(urllib.request.Request(url), path)
             except OSError as e:                  # conexão caiu/timeout: tenta de novo
                 if tentativa < 2:
                     time.sleep(3 * (tentativa + 1))
@@ -138,7 +153,7 @@ class Aliv:
             if status == 401 and tentativa < 2:      # "Sessão expirada" → relogin
                 self.login()
                 continue
-            if status in (429, 500, 502, 503, 504) and tentativa < 2:
+            if status in (500, 502, 503, 504) and tentativa < 2:
                 time.sleep(2 * (tentativa + 1))
                 continue
             if status != 200:
@@ -146,6 +161,29 @@ class Aliv:
             self._dump(path, params, data)
             return data
         raise AlivError(f"GET {path} falhou após novas tentativas")
+
+    def _send_com_calma(self, req, path: str):
+        """_send que respeita o 429 do ALIV e reconhece a loja suspensa (402)."""
+        for tentativa in range(1, self.TENTATIVAS_429 + 1):
+            while (falta := self._livre_em - time.monotonic()) > 0:
+                time.sleep(falta)
+            status, data = self._send(req)
+            if status == 402:
+                msg = str(data.get("message") or data.get("error") or "") if isinstance(data, dict) else ""
+                raise AlivSuspenso("ALIV suspenso (HTTP 402" + (f": {msg[:120]}" if msg else "") + "). Provável "
+                                   "mensalidade em aberto: pague pelo Pix da própria tela de bloqueio ou de "
+                                   "Configurações › Minha mensalidade. Nenhum relatório lê o ALIV até ele voltar.")
+            if status != 429 or tentativa == self.TENTATIVAS_429:
+                return status, data
+            pedido = num(data.get("retry_after")) if isinstance(data, dict) else 0
+            espera = min(max(pedido or 30, self.ESPERA_429[0]), self.ESPERA_429[1]) + 1
+            with self._trava_espera:
+                novo = time.monotonic() + espera > self._livre_em + 2      # só o primeiro da leva avisa
+                self._livre_em = max(self._livre_em, time.monotonic() + espera)
+            if novo:
+                print(f"aviso: ALIV pediu para esperar (429 em {path}); retomo em {espera:.0f}s "
+                      f"({tentativa}/{self.TENTATIVAS_429 - 1})", file=sys.stderr)
+        return status, data
 
     # ---- número exclusivo dos relatórios (Emerson, 16/11/2026) -----------------------------
     # Um segundo WhatsApp da loja (instância Evolution "Suporte gerencial"), só para relatórios e
@@ -403,6 +441,24 @@ def lista_pedidos(resp) -> list:
 
 
 # -------------------------------------------------------------------- coleta
+def pedidos_do_dia(api: Aliv, d: date, ate: date | None = None) -> dict:
+    """{id: pedido} da lista de pedidos do dia `d` (ou de `d` até `ate`), 200 por página.
+
+    O has_more do ALIV não é confiável (vem False antes da última página) e ele não devolve página
+    vazia no fim: repete a última. Por isso para quando a página não traz nenhum pedido novo. Antes
+    ia até a página 200 (~400 consultas por dia lido), o que fazia o ALIV recusar com HTTP 429."""
+    pedidos: dict = {}
+    for page in range(1, 400):
+        lote = lista_pedidos(api.get("/admin/api/orders/audit", {
+            "start_date": d.isoformat(), "end_date": (ate or d).isoformat(), "page": page, "limit": 200}))
+        novos = {o["id"]: o for o in lote if isinstance(o, dict) and o.get("id") is not None
+                 and o["id"] not in pedidos}
+        if not novos:
+            break
+        pedidos.update(novos)
+    return pedidos
+
+
 def pedidos_do_turno(api: Aliv, dia: date, ate: datetime) -> list[dict]:
     """Lista + detalhe dos pedidos do turno `dia`, criados até `ate`."""
     ini, fim = janela_turno(dia)
@@ -411,18 +467,8 @@ def pedidos_do_turno(api: Aliv, dia: date, ate: datetime) -> list[dict]:
     for d in (dia, dia + timedelta(days=1)):
         if datetime(d.year, d.month, d.day, tzinfo=TZ) > fim:
             break
-        page = 1
-        while page < 200:
-            resp = api.get("/admin/api/orders/audit",
-                           {"start_date": d.isoformat(), "end_date": d.isoformat(), "page": page})
-            lote = lista_pedidos(resp)
-            if not lote:
-                break
-            for o in lote:
-                if isinstance(o, dict) and o.get("id") is not None:
-                    brutos.setdefault(o["id"], o)
-            # has_more do ALIV não é confiável (vem False antes da última página).
-            page += 1
+        for i, o in pedidos_do_dia(api, d).items():
+            brutos.setdefault(i, o)
 
     with ThreadPoolExecutor(max_workers=6) as ex:
         detalhes = dict(zip(brutos, ex.map(lambda i: api.get(f"/admin/api/orders/{i}"), brutos)))

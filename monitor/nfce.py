@@ -50,7 +50,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from monitor import BASE_URL, TZ, Aliv, AlivError, brl, lista_pedidos, num, parse_dt  # noqa: E402
+from monitor import BASE_URL, TZ, Aliv, AlivError, brl, num, parse_dt, pedidos_do_dia  # noqa: E402
 
 PASTA = Path(__file__).resolve().parent / "nfce"
 PIZZARIA, SUSHI = 150, 155
@@ -197,17 +197,7 @@ def classificar(det: dict, loja_id: int = PIZZARIA) -> tuple[str, str]:
 # ---------------------------------------------------------------- coleta
 def coletar(api: Aliv, dia: date, loja_id: int = PIZZARIA) -> dict:
     """Pedidos criados em `dia` na loja `loja_id`, com detalhe e classificação."""
-    brutos: dict = {}
-    page = 1
-    while page < 200:
-        lote = lista_pedidos(api.get("/admin/api/orders/audit",
-                                     {"start_date": dia.isoformat(), "end_date": dia.isoformat(), "page": page}))
-        if not lote:
-            break
-        for o in lote:
-            if isinstance(o, dict) and o.get("id") is not None:
-                brutos.setdefault(o["id"], o)
-        page += 1   # has_more do ALIV não é confiável
+    brutos = pedidos_do_dia(api, dia)
 
     def detalhe(i):
         d = api.get(f"/admin/api/orders/{i}")

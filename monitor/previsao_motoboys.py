@@ -64,14 +64,15 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from monitor import Aliv, AlivError, TZ, lista_pedidos, num, parse_dt  # noqa: E402
+from monitor import Aliv, AlivError, TZ, num, parse_dt, pedidos_do_dia  # noqa: E402
 
 import http.client  # noqa: E402
 
 
 class AlivResiliente(Aliv):
     """Aliv que tenta de novo quando a conexão cai (10/11/2026: o ALIV fechou a conexão sem responder
-    no meio da coleta e a previsão inteira não saiu). Só leitura, como o Aliv."""
+    no meio da coleta e a previsão inteira não saiu). Só leitura, como o Aliv, que já espera sozinho
+    quando o ALIV recusa por excesso de consultas (HTTP 429)."""
     ESPERAS = (3, 8, 15, 30, 45, 60)
 
     def _tenta(self, f, *a, **k):
@@ -83,13 +84,6 @@ class AlivResiliente(Aliv):
                 if i == len(self.ESPERAS):
                     raise AlivError(f"ALIV não respondeu depois de {i + 1} tentativas: {e}") from e
                 print(f"aviso: ALIV caiu ({type(e).__name__}); tentando de novo em {self.ESPERAS[i]}s",
-                      file=sys.stderr)
-            except AlivError as e:
-                # 06/12/2026: o ALIV passou a recusar com HTTP 429 ("Muitas consultas seguidas da mesma
-                # tela", retry_after 30) e a previsão inteira não saía. Espera e tenta de novo.
-                if "HTTP 429" not in str(e) or i == len(self.ESPERAS):
-                    raise
-                print(f"aviso: ALIV pediu para esperar (429); tentando de novo em {self.ESPERAS[i]}s",
                       file=sys.stderr)
 
     def login(self) -> None:
@@ -476,24 +470,18 @@ def eh_gerente(nome: str) -> bool:
 def entregas_por_hora(api: Aliv, d: date) -> tuple[dict, dict]:
     """Pedidos delivery (não cancelados, não Pix pendente) criados de 16:00 a 23:59, por hora,
     e os motoboys (nome no audit) que levaram pedido criado em cada hora."""
-    por_h, motos_h, page = {}, {}, 1
-    while page < 50:
-        lote = lista_pedidos(api.get("/admin/api/orders/audit", {
-            "start_date": d.isoformat(), "end_date": d.isoformat(), "page": page, "limit": 200}))
-        if not lote:
-            break
-        for o in lote:
-            st = str(o.get("status") or "").upper()
-            if str(o.get("delivery_type") or "").lower() != "delivery" or st.startswith("CANCEL") \
-                    or st == "AGUARDANDO_PAGAMENTO":
-                continue
-            c = parse_dt(o.get("created_at"), d.year)
-            if c and c.date() == d and HORA_INI <= c.hour < HORA_FIM:
-                por_h[c.hour] = por_h.get(c.hour, 0) + 1
-                m = str(o.get("driver") or "").strip()
-                if m and m.lower() != "sem motoboy" and not eh_gerente(m):
-                    motos_h.setdefault(c.hour, set()).add(m.lower())
-        page += 1
+    por_h, motos_h = {}, {}
+    for o in pedidos_do_dia(api, d).values():
+        st = str(o.get("status") or "").upper()
+        if str(o.get("delivery_type") or "").lower() != "delivery" or st.startswith("CANCEL") \
+                or st == "AGUARDANDO_PAGAMENTO":
+            continue
+        c = parse_dt(o.get("created_at"), d.year)
+        if c and c.date() == d and HORA_INI <= c.hour < HORA_FIM:
+            por_h[c.hour] = por_h.get(c.hour, 0) + 1
+            m = str(o.get("driver") or "").strip()
+            if m and m.lower() != "sem motoboy" and not eh_gerente(m):
+                motos_h.setdefault(c.hour, set()).add(m.lower())
     return por_h, motos_h
 
 

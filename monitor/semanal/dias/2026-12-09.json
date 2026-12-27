@@ -1,0 +1,151 @@
+{
+ "v": 1,
+ "dia": "2026-12-09",
+ "lojas": {
+  "piz": {
+   "pedidos": 188,
+   "cancelados": 4,
+   "vendas": 11755.78,
+   "receita": 12277.44,
+   "desc_loja": 1967.17,
+   "desc_plataforma": 664.6,
+   "desc_manual": 138.68,
+   "comissao_ifood": 725.42,
+   "desc_loja_ifood": 1828.49,
+   "receita_ifood": 5620.36,
+   "proprios": 6657.08,
+   "entregas_delivery": 146,
+   "canais": {
+    "Salão": [
+     35,
+     1905.66,
+     0
+    ],
+    "iFood": [
+     103,
+     5098.7,
+     0
+    ],
+    "App": [
+     45,
+     4373.22,
+     0
+    ],
+    "PDV delivery": [
+     5,
+     378.2,
+     0
+    ]
+   },
+   "ifood_lojas": {
+    "Burguer": [
+     47,
+     1423.81
+    ],
+    "Pizzaria": [
+     36,
+     2262.28
+    ],
+    "Pizzaria 2.0": [
+     20,
+     1412.61
+    ]
+   },
+   "motoboys": {
+    "Crisley Junio do nascimento": 16,
+    "Samuel Victor de matos barros": 18,
+    "Luan Augusto Cora": 14,
+    "Matheus Emilio Ferreira": 14,
+    "Rodrigo Santana Massaranduba Filho": 14,
+    "Bruno Giostry de Jesus": 14,
+    "Adriano Santos de Assis Junior": 13,
+    "Kalyson de Oliveira Santos": 12,
+    "LEONARDOPINTO DO BOMFIM": 10,
+    "Breno Jesus de Souza": 16,
+    "Andre Vitor Silva dos Reis": 1
+   },
+   "tempos": {
+    "prod": [
+     12.0,
+     87
+    ],
+    "rua": [
+     14.0,
+     143
+    ],
+    "vida": [
+     36.0,
+     87
+    ]
+   },
+   "atrasos": 21
+  },
+  "sushi": {
+   "pedidos": 410,
+   "cancelados": 1,
+   "vendas": 23386.9,
+   "receita": 23421.51,
+   "desc_loja": 158.92,
+   "desc_plataforma": 44.5,
+   "desc_manual": 0.0,
+   "comissao_ifood": 64.83,
+   "desc_loja_ifood": 158.92,
+   "receita_ifood": 506.49,
+   "proprios": 22915.02,
+   "entregas_delivery": 23,
+   "pecas": 8371,
+   "temakis": 27,
+   "canais": {
+    "Salão": [
+     387,
+     21475.98,
+     7882
+    ],
+    "App": [
+     15,
+     1439.04,
+     330
+    ],
+    "iFood": [
+     8,
+     471.88,
+     159
+    ]
+   },
+   "ifood_lojas": {
+    "Sushi & Poke": [
+     8,
+     471.88
+    ]
+   },
+   "motoboys": {
+    "Matheus Emilio Ferreira": 3,
+    "Samuel Victor de matos barros": 2,
+    "Kalyson de Oliveira Santos": 2,
+    "Crisley Junio do nascimento": 4,
+    "Bruno Giostry de Jesus": 2,
+    "Adriano Santos de Assis Junior": 3,
+    "Luan Augusto Cora": 3,
+    "LEONARDOPINTO DO BOMFIM": 1,
+    "Breno Jesus de Souza": 1,
+    "Rodrigo Santana Massaranduba Filho": 1,
+    "Andre Vitor Silva dos Reis": 1
+   },
+   "tempos": {
+    "prod": [
+     25.0,
+     15
+    ],
+    "rua": [
+     18.0,
+     23
+    ],
+    "vida": [
+     57.0,
+     15
+    ]
+   },
+   "atrasos": 12
+  }
+ }
+}

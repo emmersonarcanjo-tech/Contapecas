@@ -1,0 +1,143 @@
+{
+ "v": 1,
+ "dia": "2026-11-26",
+ "lojas": {
+  "piz": {
+   "pedidos": 173,
+   "cancelados": 1,
+   "vendas": 12063.9,
+   "receita": 12498.79,
+   "desc_loja": 1083.3,
+   "desc_plataforma": 564.87,
+   "desc_manual": 2.99,
+   "comissao_ifood": 704.47,
+   "desc_loja_ifood": 1080.31,
+   "receita_ifood": 5479.68,
+   "proprios": 7019.11,
+   "entregas_delivery": 134,
+   "canais": {
+    "Salão": [
+     32,
+     1804.4,
+     0
+    ],
+    "iFood": [
+     86,
+     5044.79,
+     0
+    ],
+    "App": [
+     54,
+     5135.71,
+     0
+    ],
+    "PDV delivery": [
+     1,
+     79.0,
+     0
+    ]
+   },
+   "ifood_lojas": {
+    "Pizzaria": [
+     38,
+     2506.58
+    ],
+    "Burguer": [
+     33,
+     1308.64
+    ],
+    "Pizzaria 2.0": [
+     15,
+     1229.57
+    ]
+   },
+   "motoboys": {
+    "Guilherme Silva Nascimento": 30,
+    "Andre Vitor Silva dos Reis": 8,
+    "Rodrigo Santana Massaranduba Filho": 19,
+    "Ian Mendes dos Santos": 24,
+    "Nivaldo Lima Brandao Junior": 18,
+    "Ricardo Gomes Camilo": 17,
+    "Samuel Victor de matos barros": 12
+   },
+   "tempos": {
+    "prod": [
+     14.0,
+     90
+    ],
+    "rua": [
+     15.0,
+     134
+    ],
+    "vida": [
+     41.0,
+     90
+    ]
+   },
+   "atrasos": 39
+  },
+  "sushi": {
+   "pedidos": 140,
+   "cancelados": 0,
+   "vendas": 8489.08,
+   "receita": 8530.17,
+   "desc_loja": 133.92,
+   "desc_plataforma": 50.84,
+   "desc_manual": 0.0,
+   "comissao_ifood": 46.27,
+   "desc_loja_ifood": 133.92,
+   "receita_ifood": 361.46,
+   "proprios": 8168.71,
+   "entregas_delivery": 26,
+   "pecas": 2495,
+   "temakis": 11,
+   "canais": {
+    "Salão": [
+     112,
+     6463.51,
+     1937
+    ],
+    "App": [
+     20,
+     1705.2,
+     479
+    ],
+    "iFood": [
+     8,
+     320.37,
+     79
+    ]
+   },
+   "ifood_lojas": {
+    "Sushi & Poke": [
+     8,
+     320.37
+    ]
+   },
+   "motoboys": {
+    "Rodrigo Santana Massaranduba Filho": 2,
+    "Samuel Victor de matos barros": 4,
+    "Nivaldo Lima Brandao Junior": 3,
+    "Guilherme Silva Nascimento": 3,
+    "Ricardo Gomes Camilo": 9,
+    "Andre Vitor Silva dos Reis": 1,
+    "Ian Mendes dos Santos": 3
+   },
+   "tempos": {
+    "prod": [
+     21.0,
+     18
+    ],
+    "rua": [
+     15.0,
+     26
+    ],
+    "vida": [
+     49.0,
+     18
+    ]
+   },
+   "atrasos": 13
+  }
+ }
+}

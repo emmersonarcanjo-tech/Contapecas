@@ -1,0 +1,151 @@
+{
+ "v": 1,
+ "dia": "2026-12-13",
+ "lojas": {
+  "piz": {
+   "pedidos": 243,
+   "cancelados": 3,
+   "vendas": 19169.34,
+   "receita": 19695.69,
+   "desc_loja": 1021.17,
+   "desc_plataforma": 685.27,
+   "desc_manual": 160.58,
+   "comissao_ifood": 861.94,
+   "desc_loja_ifood": 860.59,
+   "receita_ifood": 6733.94,
+   "proprios": 12961.75,
+   "entregas_delivery": 169,
+   "canais": {
+    "Salão": [
+     56,
+     2871.6,
+     0
+    ],
+    "iFood": [
+     84,
+     6207.59,
+     0
+    ],
+    "App": [
+     103,
+     10090.15,
+     0
+    ]
+   },
+   "ifood_lojas": {
+    "Pizzaria": [
+     47,
+     3520.37
+    ],
+    "Burguer": [
+     22,
+     1342.68
+    ],
+    "Pizzaria 2.0": [
+     15,
+     1344.54
+    ]
+   },
+   "motoboys": {
+    "Breno Jesus de Souza": 7,
+    "Crisley Junio do nascimento": 11,
+    "Adriano Santos de Assis Junior": 11,
+    "Samuel Victor de matos barros": 18,
+    "Leandro tavares de Paula": 11,
+    "Andre Vitor Silva dos Reis": 11,
+    "Matheus Emilio Ferreira": 16,
+    "Bruno Giostry de Jesus": 13,
+    "Guilherme Silva Nascimento": 18,
+    "Flavio Gabriel Magalhães dos Santos": 11,
+    "Emanuel dos Santos Guedes": 13,
+    "Mesaque D": 9,
+    "Alessandro rodrigues santos": 7,
+    "Luan Augusto Cora": 12
+   },
+   "tempos": {
+    "prod": [
+     12.0,
+     134
+    ],
+    "rua": [
+     18.0,
+     167
+    ],
+    "vida": [
+     37.0,
+     134
+    ]
+   },
+   "atrasos": 23
+  },
+  "sushi": {
+   "pedidos": 162,
+   "cancelados": 0,
+   "vendas": 9773.98,
+   "receita": 9801.21,
+   "desc_loja": 157.25,
+   "desc_plataforma": 48.51,
+   "desc_manual": 0.96,
+   "comissao_ifood": 111.9,
+   "desc_loja_ifood": 156.29,
+   "receita_ifood": 874.21,
+   "proprios": 8927.0,
+   "entregas_delivery": 37,
+   "pecas": 2312,
+   "temakis": 18,
+   "canais": {
+    "Salão": [
+     124,
+     6735.26,
+     1743
+    ],
+    "App": [
+     26,
+     2191.74,
+     414
+    ],
+    "iFood": [
+     12,
+     846.98,
+     155
+    ]
+   },
+   "ifood_lojas": {
+    "Sushi & Poke": [
+     12,
+     846.98
+    ]
+   },
+   "motoboys": {
+    "Alessandro rodrigues santos": 4,
+    "Mesaque D": 9,
+    "Luan Augusto Cora": 2,
+    "Breno Jesus de Souza": 6,
+    "Samuel Victor de matos barros": 2,
+    "Flavio Gabriel Magalhães dos Santos": 3,
+    "Andre Vitor Silva dos Reis": 2,
+    "Matheus Emilio Ferreira": 1,
+    "Adriano Santos de Assis Junior": 1,
+    "Crisley Junio do nascimento": 3,
+    "Leandro tavares de Paula": 2,
+    "Emanuel dos Santos Guedes": 1,
+    "Guilherme Silva Nascimento": 1
+   },
+   "tempos": {
+    "prod": [
+     23.0,
+     26
+    ],
+    "rua": [
+     15.0,
+     37
+    ],
+    "vida": [
+     46.0,
+     26
+    ]
+   },
+   "atrasos": 9
+  }
+ }
+}

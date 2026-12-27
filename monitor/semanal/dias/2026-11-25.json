@@ -1,0 +1,153 @@
+{
+ "v": 1,
+ "dia": "2026-11-25",
+ "lojas": {
+  "piz": {
+   "pedidos": 128,
+   "cancelados": 2,
+   "vendas": 9312.89,
+   "receita": 9621.73,
+   "desc_loja": 558.73,
+   "desc_plataforma": 389.06,
+   "desc_manual": 11.0,
+   "comissao_ifood": 424.34,
+   "desc_loja_ifood": 547.73,
+   "receita_ifood": 3308.2,
+   "proprios": 6313.53,
+   "entregas_delivery": 90,
+   "canais": {
+    "iFood": [
+     50,
+     2999.36,
+     0
+    ],
+    "App": [
+     40,
+     4273.96,
+     0
+    ],
+    "PDV delivery": [
+     2,
+     161.99,
+     0
+    ],
+    "Salão": [
+     36,
+     1877.58,
+     0
+    ]
+   },
+   "ifood_lojas": {
+    "Pizzaria": [
+     21,
+     1408.4
+    ],
+    "Burguer": [
+     15,
+     709.58
+    ],
+    "Pizzaria 2.0": [
+     14,
+     881.38
+    ]
+   },
+   "motoboys": {
+    "Alexsandro Santana de Ecio": 4,
+    "Ian Mendes dos Santos": 12,
+    "Adriano Santos de Assis Junior": 7,
+    "Andre Vitor Silva dos Reis": 9,
+    "Guilherme Silva Nascimento": 11,
+    "Nivaldo Lima Brandao Junior": 12,
+    "Rodrigo Santana Massaranduba Filho": 10,
+    "Samuel Victor de matos barros": 11,
+    "Kalyson de Oliveira Santos": 5,
+    "Claudio Oliveira D": 9
+   },
+   "tempos": {
+    "prod": [
+     14.0,
+     61
+    ],
+    "rua": [
+     14.0,
+     90
+    ],
+    "vida": [
+     34.0,
+     61
+    ]
+   },
+   "atrasos": 11
+  },
+  "sushi": {
+   "pedidos": 330,
+   "cancelados": 2,
+   "vendas": 20999.95,
+   "receita": 21035.25,
+   "desc_loja": 125.89,
+   "desc_plataforma": 53.72,
+   "desc_manual": 0.0,
+   "comissao_ifood": 82.98,
+   "desc_loja_ifood": 125.89,
+   "receita_ifood": 648.26,
+   "proprios": 20386.99,
+   "entregas_delivery": 29,
+   "pecas": 8021,
+   "temakis": 15,
+   "canais": {
+    "Salão": [
+     296,
+     18229.01,
+     7426
+    ],
+    "iFood": [
+     11,
+     612.96,
+     101
+    ],
+    "App": [
+     22,
+     2108.12,
+     480
+    ],
+    "PDV delivery": [
+     1,
+     49.86,
+     14
+    ]
+   },
+   "ifood_lojas": {
+    "Sushi & Poke": [
+     11,
+     612.96
+    ]
+   },
+   "motoboys": {
+    "Samuel Victor de matos barros": 5,
+    "Alexsandro Santana de Ecio": 6,
+    "Adriano Santos de Assis Junior": 3,
+    "Claudio Oliveira D": 3,
+    "Andre Vitor Silva dos Reis": 4,
+    "Guilherme Silva Nascimento": 1,
+    "Rodrigo Santana Massaranduba Filho": 3,
+    "Ian Mendes dos Santos": 2,
+    "Kalyson de Oliveira Santos": 2
+   },
+   "tempos": {
+    "prod": [
+     22.0,
+     18
+    ],
+    "rua": [
+     18.0,
+     29
+    ],
+    "vida": [
+     45.0,
+     18
+    ]
+   },
+   "atrasos": 11
+  }
+ }
+}

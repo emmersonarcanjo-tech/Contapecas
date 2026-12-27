@@ -1,0 +1,100 @@
+<title>RH Tili</title>
+<meta name="claude:search" content="Demonstração do RH Tili, sistema de recursos humanos da Tili Pizzaria e Tili Sushi. Painel com colaboradores, admissões e pendências, e abas de Admissões, Adiantamentos e Folha. O vale do dia 20 é automático: 40% do salário para todos, com desconto no saldo do dia 5. É só uma demonstração: nada é enviado nem lançado.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: faixa de marca no topo, painel de 4 números, abas; adiantamento em duas colunas (pedido + fila). Cores da marca Tili: vermelho, dourado, preto. */
+:root{--bg:#faf7f2;--card:#ffffff;--fg:#1a1a1a;--mut:#6b6359;--line:#e6dfd3;--red:#c8102e;--gold:#b8860b;--goldbg:#fbf1d6;--ok:#1f7a4d;--okbg:#e3f3ea;--warn:#a15c00;--warnbg:#fdecd2;--head:#1a1a1a;--headfg:#ffffff;
+ --disp:"Space Grotesk","Inter",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141211;--card:#1f1c1a;--fg:#f3eee6;--mut:#a79d90;--line:#35302b;--red:#ff5a6f;--gold:#e3b23c;--goldbg:#3a2f12;--ok:#5fd39a;--okbg:#153426;--warn:#f0a94a;--warnbg:#3b2a12;--head:#0b0a09;--headfg:#f3eee6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141211;--card:#1f1c1a;--fg:#f3eee6;--mut:#a79d90;--line:#35302b;--red:#ff5a6f;--gold:#e3b23c;--goldbg:#3a2f12;--ok:#5fd39a;--okbg:#153426;--warn:#f0a94a;--warnbg:#3b2a12;--head:#0b0a09;--headfg:#f3eee6;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.45}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--head);color:var(--headfg);border-bottom:4px solid var(--red)}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:14px}
+.brand{font-family:var(--disp);font-weight:700;font-size:22px;letter-spacing:.01em}.brand b{color:var(--red)}
+.demo{background:var(--goldbg);color:var(--gold);font-weight:600;font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--gold)}
+main{padding-block:18px 40px;display:flex;flex-direction:column;gap:18px}
+.aviso{background:var(--goldbg);border:1px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:13.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .n{font-family:var(--disp);font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}.kpi .l{color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tabs button{font:600 15px var(--body);background:none;border:0;color:var(--mut);padding:10px 14px;border-bottom:3px solid transparent;cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--red)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+h2{font-family:var(--disp);font-size:18px;margin:0 0 10px;text-wrap:balance}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+label{display:block;font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 4px}
+select,input[type=number]{width:100%;font:500 16px var(--body);padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-sizing:border-box}
+.seg{display:flex;gap:8px}.seg button{flex:1;font:600 15px var(--body);padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.lim{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px dashed var(--line);font-size:14px}
+.bar{height:8px;border-radius:99px;background:var(--line);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}.bar i.over{background:var(--red)}
+.parc{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}.parc li{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:8px;background:var(--bg);font-variant-numeric:tabular-nums}
+.cta{margin-top:14px;width:100%;font:700 16px var(--body);padding:13px;border-radius:10px;border:0;background:var(--ok);color:#fff;cursor:pointer}.cta[disabled]{background:var(--line);color:var(--mut);cursor:not-allowed}
+:root[data-theme="dark"] .cta:not([disabled]){color:#0b0a09}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta:not([disabled]){color:#0b0a09}}
+.msg{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--okbg);color:var(--ok);font-size:14px;font-weight:500}
+.erro{color:var(--red);font-size:13.5px;margin-top:6px;font-weight:500}
+.ped{display:flex;flex-direction:column;gap:10px}.ped article{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.ped .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600}.sub{color:var(--mut);font-size:13px}
+.pill{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px}.p-pend{background:var(--warnbg);color:var(--warn)}.p-ok{background:var(--okbg);color:var(--ok)}.p-ex{background:var(--goldbg);color:var(--gold)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}td.r,th.r{text-align:right}
+.filtro{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.filtro button{font:600 13px var(--body);padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}.filtro button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+footer{color:var(--mut);font-size:12.5px;padding-block:0 30px}
+</style>
+<header><div class="wrap"><div class="brand"><b>RH</b> Tili</div><span class="demo">Demonstração · nada é enviado nem lançado</span></div></header>
+<div class="wrap"><main>
+<div class="aviso"><b>Primeira versão, só para ver como fica.</b> Os colaboradores e salários vêm do ALIV (lojas 150 e 155, só leitura, em <span id="gerado"></span>). Nenhuma mensagem sai para funcionário e nenhum desconto entra na folha.</div>
+<section class="kpis" id="kpis"></section>
+<nav class="tabs" role="tablist" id="tabs"></nav>
+
+<section id="t-adiant">
+ <div class="grid2">
+  <div class="box">
+   <h2>Vale do dia 20 — lote do mês</h2>
+   <div class="filtro" id="vloja"></div>
+   <div class="lim" id="vres"></div>
+   <ul class="parc" id="vplano"></ul>
+   <button class="cta" id="aprovar">Aprovar o lote e avisar no WhatsApp</button>
+   <div class="msg" id="msg" hidden></div>
+  </div>
+  <div class="box"><h2>Quem recebe</h2><div class="ped" id="pedidos"></div></div>
+ </div>
+ <p class="sub" style="margin-top:12px"><b>Regras (Emerson, 09/12/2026):</b> o vale do dia 20 é <b>automático para todos</b>, sem precisar pedir: <b>40% do salário</b>, de uma vez só. É o único adiantamento, não soma nada por fora. O desconto cai inteiro no saldo do dia 5. Para os gerentes, os 40% são só sobre o salário base, sem o adicional de gerência. Quem tem menos de 15 dias de casa no dia 20 não recebe vale e recebe tudo no dia 5 (regra que a folha da Tili já usa).</p>
+</section>
+
+<section id="t-adm" hidden><div class="box"><h2>Admissões dos últimos 90 dias</h2><div class="tw"><table id="tadm"></table></div><p class="sub" style="margin-top:10px">Lista pelo cadastro do ALIV. Documentos, contrato e envio à contabilidade ficam para a próxima etapa. Sem eSocial, e-CAC ou assinatura nesta versão.</p></div></section>
+
+<section id="t-folha" hidden><div class="box"><h2>Folha — prévia do mês</h2><div class="filtro" id="floja"></div><div class="tw"><table id="tfolha"></table></div><p class="sub" style="margin-top:10px">Vale automático de 40% do salário no dia 20 (gerentes: 40% do salário base); o saldo do dia 5 é o salário menos o vale. Não inclui descontos legais, faltas nem benefícios.</p></div></section>
+</main>
+<footer>RH Tili · Tili Pizzaria e Tili Sushi · Porto Seguro-BA · demonstração</footer></div>
+<script>
+const D=__DADOS__;
+const LIM=0.40, $=id=>document.getElementById(id), brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const hoje=new Date(D.gerado+'T12:00:00'); $('gerado').textContent=hoje.toLocaleDateString('pt-BR');
+const C=D.colab; let loja='Todas', vl='Todas', aprov=false;
+function folhas(n){const o=[];let m=hoje.getMonth()+1,a=hoje.getFullYear();for(let i=0;i<n;i++){if(m>11){m=0;a++}o.push('Saldo de 05/'+MES[m]+'/'+a);m++}return o}
+const dia20=new Date(hoje.getFullYear(),hoje.getMonth(),20,12);
+function vale(c){if(c.adm){const d=(dia20-new Date(c.adm+'T12:00:00'))/864e5;if(d<15)return 0}return Math.round((c.base||c.sal)*LIM*100)/100}
+function kpis(){$('kpis').innerHTML=[[C.length,'Colaboradores'],[D.adm.length,'Admissões (90 dias)'],[brl(C.reduce((s,c)=>s+vale(c),0)),'Vale do dia 20'],[D.pend,'Cadastros com pendência']].map(k=>`<div class="kpi"><div class="n">${k[0]}</div><div class="l">${k[1]}</div></div>`).join('')}
+const TABS=[['t-adiant','Vale do dia 20'],['t-adm','Admissões'],['t-folha','Folha']];
+$('tabs').innerHTML=TABS.map((t,i)=>`<button role="tab" id="tab-${t[0]}" aria-selected="${i==0}" data-t="${t[0]}">${t[1]}</button>`).join('');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;TABS.forEach(t=>{$(t[0]).hidden=t[0]!==b.dataset.t;$('tab-'+t[0]).setAttribute('aria-selected',t[0]===b.dataset.t)})};
+$('vloja').onclick=e=>{const b=e.target.closest('button');if(!b)return;vl=b.dataset.l;render()};
+$('aprovar').onclick=()=>{aprov=true;$('msg').hidden=false;$('msg').textContent='Demonstração: lote do vale aprovado só nesta tela. Nenhuma mensagem foi enviada aos funcionários e nada foi lançado na folha nem no ALIV.';render()};
+function render(){kpis();
+ const L=C.filter(c=>vl==='Todas'||c.loja===vl), rec=L.filter(c=>vale(c)>0), tot=rec.reduce((s,c)=>s+vale(c),0), mes=MES[hoje.getMonth()]+'/'+hoje.getFullYear();
+ $('vloja').innerHTML=['Todas','Pizzaria','Sushi'].map(l=>`<button type="button" aria-pressed="${l===vl}" data-l="${l}">${l}</button>`).join('');
+ $('vres').innerHTML=`Vale de 20/${mes}: <b>${rec.length} de ${L.length}</b> colaboradores recebem · total <b>${brl(tot)}</b><br>Regra: 40% do salário, automático, de uma vez só.`;
+ $('vplano').innerHTML=`<li><span>Pago no dia 20/${mes}</span><b>${brl(tot)}</b></li><li><span>Desconto de uma vez · ${folhas(1)[0]}</span><b>− ${brl(tot)}</b></li>`+(L.length-rec.length?`<li><span>Sem vale (menos de 15 dias de casa)</span><b>${L.length-rec.length}</b></li>`:'');
+ $('aprovar').disabled=aprov;
+ $('pedidos').innerHTML=L.map(c=>{const v=vale(c);return `<article><div class="top"><span>${c.nome}</span><span>${v?brl(v):'—'}</span></div><div class="sub">${c.cargo} · ${c.loja} · salário ${brl(c.sal)}${c.base&&c.base<c.sal?' (base '+brl(c.base)+')':''}${v?' · desconto em '+folhas(1)[0].replace('Saldo de ',''):' · recebe tudo no dia 5'}</div><div><span class="pill ${!v?'p-ex':aprov?'p-ok':'p-pend'}">${!v?'Sem vale: menos de 15 dias de casa':aprov?'Aprovado (demonstração)':'Automático · aguardando o dia 20'}</span></div></article>`}).join('');
+ $('floja').innerHTML=['Todas','Pizzaria','Sushi'].map(l=>`<button type="button" aria-pressed="${l===loja}" data-l="${l}">${l}</button>`).join('');
+ const rows=C.filter(c=>loja==='Todas'||c.loja===loja); let tv=0,ts=0,tsal=0;
+ $('tfolha').innerHTML='<tr><th>Colaborador</th><th>Cargo</th><th>Loja</th><th class="r">Salário</th><th class="r">Vale dia 20 (40%)</th><th class="r">Saldo dia 5</th></tr>'+rows.map(c=>{const v=vale(c),sd=c.sal-v;tv+=v;ts+=sd;tsal+=c.sal;return `<tr><td>${c.nome}</td><td>${c.cargo}</td><td>${c.loja}</td><td class="r">${brl(c.sal)}</td><td class="r">${v?brl(v):'—'}</td><td class="r"><b>${brl(sd)}</b></td></tr>`}).join('')+`<tr><td colspan="3"><b>Total (${rows.length})</b></td><td class="r"><b>${brl(tsal)}</b></td><td class="r"><b>${brl(tv)}</b></td><td class="r"><b>${brl(ts)}</b></td></tr>`;
+ $('tadm').innerHTML='<tr><th>Colaborador</th><th>Cargo</th><th>Loja</th><th>Admissão</th><th>Situação</th></tr>'+(D.adm.length?D.adm.map(a=>`<tr><td>${a.nome}</td><td>${a.cargo}</td><td>${a.loja}</td><td>${a.data.split('-').reverse().join('/')}</td><td><span class="pill ${a.pend?'p-pend':'p-ok'}">${a.pend?'Cadastro incompleto':'Cadastro completo'}</span></td></tr>`).join(''):'<tr><td colspan="5">Nenhuma admissão nos últimos 90 dias.</td></tr>')}
+$('floja').onclick=e=>{const b=e.target.closest('button');if(!b)return;loja=b.dataset.l;render()};
+render();
+</script>

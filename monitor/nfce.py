@@ -29,7 +29,7 @@ Códigos de saída (com as duas lojas, vale o mais grave: 1 > 2 > 3):
   0 ok (ou dry-run)
   1 erro de login/ALIV
   2 faltam as variáveis de login da loja pedida
-  3 tudo feito, mas o WhatsApp não aceitou a mensagem (a Rotina manda por e-mail)
+  3 tudo feito, mas o WhatsApp não aceitou a mensagem (a Rotina só registra a falha; nada vai por e-mail)
   4 emissão interrompida por LIMIT_REACHED (pacote de notas esgotado)
 """
 

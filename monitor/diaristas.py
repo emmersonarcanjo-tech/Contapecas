@@ -21,10 +21,10 @@ Uso:
 
 Códigos de saída:
   0 ok (enviado; ou dry-run; ou dia sem diarista, com aviso)
-  1 erro de login/ALIV (o motivo sai no stdout; a Rotina manda e-mail de erro)
+  1 erro de login/ALIV (o motivo sai no stdout; a Rotina avisa o Emerson pelo WhatsApp)
   2 faltam variáveis ALIV_USER / ALIV_PASS
   3 relatório gerado, mas o WhatsApp não aceitou o PDF ou a lista
-    (a Rotina manda a lista e o PDF por e-mail)
+    (a Rotina só registra a falha; nada vai por e-mail)
 """
 
 from __future__ import annotations

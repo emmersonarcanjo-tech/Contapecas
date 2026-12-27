@@ -41,7 +41,7 @@ Uso:
   python3 monitor/previsao_motoboys.py --promo          # força "tem promoção hoje"
 
 Códigos de saída: 0 ok · 1 erro no ALIV · 2 faltam ALIV_USER/ALIV_PASS ·
-3 previsão ok, mas nenhum WhatsApp enviado (a Rotina manda por e-mail).
+3 previsão ok, mas nenhum WhatsApp enviado (a Rotina só registra a falha; nada vai por e-mail).
 Não grava nada em arquivo e não mostra nomes, CPF ou CNPJ: só números.
 """
 

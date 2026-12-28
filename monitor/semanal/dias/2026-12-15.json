@@ -1,0 +1,148 @@
+{
+ "v": 1,
+ "dia": "2026-12-15",
+ "lojas": {
+  "piz": {
+   "pedidos": 182,
+   "cancelados": 2,
+   "vendas": 13061.66,
+   "receita": 13244.28,
+   "desc_loja": 894.59,
+   "desc_plataforma": 279.7,
+   "desc_manual": 305.88,
+   "comissao_ifood": 541.59,
+   "desc_loja_ifood": 588.71,
+   "receita_ifood": 4231.21,
+   "proprios": 9013.07,
+   "entregas_delivery": 126,
+   "canais": {
+    "iFood": [
+     52,
+     4048.59,
+     0
+    ],
+    "App": [
+     86,
+     6615.01,
+     0
+    ],
+    "Salão": [
+     42,
+     2175.28,
+     0
+    ],
+    "PDV delivery": [
+     2,
+     222.78,
+     0
+    ]
+   },
+   "ifood_lojas": {
+    "Pizzaria 2.0": [
+     15,
+     1458.45
+    ],
+    "Burguer": [
+     19,
+     986.85
+    ],
+    "Pizzaria": [
+     18,
+     1603.29
+    ]
+   },
+   "motoboys": {
+    "Adriano Santos de Assis Junior": 15,
+    "Ian Mendes dos Santos": 15,
+    "Breno Xavier Santana": 8,
+    "Luan Augusto Cora": 8,
+    "Crisley Junio do nascimento": 14,
+    "Leandro tavares de Paula": 12,
+    "Rodrigo Santana Massaranduba Filho": 11,
+    "João Vitor Santos Ramos": 10,
+    "Emanuel dos Santos Guedes": 12,
+    "Kalyson de Oliveira Santos": 10,
+    "João Vitor Muniz Lago": 11
+   },
+   "tempos": {
+    "prod": [
+     14.0,
+     97
+    ],
+    "rua": [
+     17.0,
+     125
+    ],
+    "vida": [
+     41.0,
+     97
+    ]
+   },
+   "atrasos": 37
+  },
+  "sushi": {
+   "pedidos": 101,
+   "cancelados": 0,
+   "vendas": 6875.12,
+   "receita": 6881.38,
+   "desc_loja": 67.64,
+   "desc_plataforma": 19.1,
+   "desc_manual": 2.7,
+   "comissao_ifood": 61.94,
+   "desc_loja_ifood": 64.94,
+   "receita_ifood": 483.94,
+   "proprios": 6397.44,
+   "entregas_delivery": 18,
+   "pecas": 1626,
+   "temakis": 20,
+   "canais": {
+    "Salão": [
+     81,
+     5009.29,
+     1219
+    ],
+    "App": [
+     14,
+     1388.15,
+     310
+    ],
+    "iFood": [
+     6,
+     477.68,
+     97
+    ]
+   },
+   "ifood_lojas": {
+    "Sushi & Poke": [
+     6,
+     477.68
+    ]
+   },
+   "motoboys": {
+    "Emanuel dos Santos Guedes": 4,
+    "Ian Mendes dos Santos": 2,
+    "Luan Augusto Cora": 3,
+    "Rodrigo Santana Massaranduba Filho": 4,
+    "Adriano Santos de Assis Junior": 1,
+    "Breno Xavier Santana": 1,
+    "Leandro tavares de Paula": 2,
+    "João Vitor Santos Ramos": 1
+   },
+   "tempos": {
+    "prod": [
+     28.0,
+     12
+    ],
+    "rua": [
+     15.0,
+     18
+    ],
+    "vida": [
+     53.0,
+     12
+    ]
+   },
+   "atrasos": 7
+  }
+ }
+}

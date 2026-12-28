@@ -32,7 +32,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from monitor import TZ, Aliv, AlivError, brl  # noqa: E402
+from monitor import TZ, Aliv, AlivError, brl, parse_dt  # noqa: E402
 
 PASTA = Path(__file__).resolve().parent / "boletos"
 LOJAS = {"Pizzaria": ("ALIV_USER", "ALIV_PASS"), "Sushi": ("ALIV_USER_SUSHI", "ALIV_PASS_SUSHI")}
@@ -151,6 +151,28 @@ def por_dia(itens: list[tuple[str, dict]], ini: date, fim: date) -> list[tuple[s
     return out
 
 
+def conferir(todas: list[tuple[str, dict]], hoje: date, enviados: set[str] | None) -> tuple[list | None, list]:
+    """(de fora, vencidos sem baixa) da semana, de sábado até `hoje`.
+
+    De fora = o que não estava na lista de segunda (`enviados`). Sem a lista gravada, usa a data em que
+    a conta foi lançada no ALIV (depois de segunda 07:00); se o ALIV não trouxer essa data, devolve
+    None: não dá para saber. Antes, sem a lista, TUDO saía como "de fora" (25/12/2026)."""
+    seg = hoje - timedelta(days=hoje.weekday())
+    semana = [(lj, b) for lj, b in todas if seg - timedelta(days=2) <= venc(b) <= hoje]
+    if enviados is not None:
+        fora = [(lj, b) for lj, b in semana if f"{lj}:{b['id']}" not in enviados]
+    else:
+        lancado = [parse_dt(b.get("created_at"), hoje.year) for _, b in semana]
+        if None in lancado:
+            fora = None
+        else:
+            corte = datetime(seg.year, seg.month, seg.day, 7, tzinfo=TZ)
+            fora = [x for x, d in zip(semana, lancado) if d >= corte]
+    ja = {f"{lj}:{b['id']}" for lj, b in fora or []}
+    abertos = [(lj, b) for lj, b in semana if venc(b) < hoje and f"{lj}:{b['id']}" not in ja]
+    return fora, abertos
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Lista semanal de boletos (PDF) para o WhatsApp")
     ap.add_argument("modo", choices=["segunda", "sexta"])
@@ -194,22 +216,30 @@ def main() -> int:
         seg = hoje - timedelta(days=hoje.weekday())
         sab = seg - timedelta(days=2)
         arq = PASTA / f"{seg.isoformat()}.json"
-        enviados = set(json.loads(arq.read_text()).get("enviados", [])) if arq.exists() else set()
-        fora = [(lj, b) for lj, b in todas if sab <= venc(b) <= hoje + timedelta(days=0)
-                and f"{lj}:{b['id']}" not in enviados]
-        abertos = [(lj, b) for lj, b in todas if venc(b) < hoje and f"{lj}:{b['id']}" in enviados]
-        atras = [(lj, b) for lj, b in todas if venc(b) < sab]
-        blocos = [("ficaram de fora da lista de segunda", fora),
+        enviados = set(json.loads(arq.read_text()).get("enviados", [])) if arq.exists() else None
+        fora, abertos = conferir(todas, hoje, enviados)
+        blocos = [("ficaram de fora da lista de segunda", fora or []),
                   ("já venceram e continuam sem baixa no ALIV", abertos)]
-        sub = (f"Semana {sab:%d/%m} a {hoje:%d/%m}"
-               + ("" if arq.exists() else " · ATENÇÃO: lista de segunda não encontrada, tudo entra como 'de fora'"))
-        p = pdf(html_lista("Conferência de boletos", sub, blocos, agora), pasta / f"Conferencia_boletos_{hoje:%d-%m}.pdf")
-        if fora or abertos:
-            envios = [(f"🔎 Conferência de boletos {hoje:%d/%m}: {len(fora)} fora da lista de segunda, "
-                       f"{len(abertos)} vencido(s) sem baixa · "
-                       f"{brl(sum(float(b['amount']) for _, it in blocos for _, b in it))}", p)]
+        sub = f"Semana {sab:%d/%m} a {hoje:%d/%m}"
+        if fora is None:
+            sub += " · a lista de segunda não ficou salva: não dá para dizer o que foi lançado depois dela"
+        elif enviados is None:
+            sub += " · de fora = lançados no ALIV depois de segunda 07:00"
+        total = brl(sum(float(b["amount"]) for _, it in blocos for _, b in it))
+        rot = f"Conferência de boletos {hoje:%d/%m}"
+        if fora is None:
+            aviso = "⚠️ a lista de segunda não ficou salva, então não dá para dizer o que foi lançado depois dela"
+            txt = f"🔎 {rot}: {len(abertos)} vencido(s) sem baixa" + (f" · {total}" if abertos else "") + f". {aviso}."
+            print("AVISO: a lista de segunda não ficou salva no GitHub; a conferência saiu só com os vencidos.")
         else:
-            envios = [(f"✅ Conferência de boletos {hoje:%d/%m}: nada ficou de fora e não há boleto vencido sem baixa.", None)]
+            txt = f"🔎 {rot}: {len(fora)} fora da lista de segunda, {len(abertos)} vencido(s) sem baixa · {total}"
+        if fora or abertos:
+            envios = [(txt, pdf(html_lista("Conferência de boletos", sub, blocos, agora),
+                                pasta / f"Conferencia_boletos_{hoje:%d-%m}.pdf"))]
+        elif fora is None:
+            envios = [(txt, None)]
+        else:
+            envios = [(f"✅ {rot}: nada ficou de fora e não há boleto vencido sem baixa.", None)]
 
     for txt, arq_pdf in envios:
         print(txt + (f"\nPDF: {arq_pdf}" if arq_pdf else ""))

@@ -37,7 +37,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from monitor import Aliv, AlivError, lista_pedidos, parse_dt  # noqa: E402
+from monitor import Aliv, AlivError, parse_dt, pedidos_do_dia  # noqa: E402
 from painel import ROTULOS  # noqa: E402
 
 TZ = ZoneInfo("America/Bahia")
@@ -204,16 +204,8 @@ def pedidos(api: Aliv, dia: date) -> list[dict]:
     ini, fim = janela(dia)
     brutos: dict = {}
     for d in (dia, dia + timedelta(days=1)):
-        page = 1
-        while page < 200:
-            lote = lista_pedidos(api.get("/admin/api/orders/audit",
-                                         {"start_date": d.isoformat(), "end_date": d.isoformat(), "page": page}))
-            if not lote:
-                break
-            for o in lote:
-                if isinstance(o, dict) and o.get("id") is not None:
-                    brutos.setdefault(o["id"], o)
-            page += 1
+        for i, o in pedidos_do_dia(api, d).items():
+            brutos.setdefault(i, o)
     alvo = {}
     for oid, o in brutos.items():
         criado = parse_dt(o.get("created_at"), dia.year)

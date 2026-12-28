@@ -113,7 +113,7 @@ Se a sessão expirar (401 "Sessão expirada"), o script faz login de novo sozinh
   - `discount_origins` é uma lista de `{kind, label, value}`, com `kind` = `plataforma`, `loja` ou `manual`. Antes o script não lia `kind` e jogava tudo em "loja".
   - `operation-monitor`: `range_kind=today` é o dia do calendário (desde 00:00), então vinha vazio de madrugada. Agora usa `custom` do início do turno (16:00) até agora. `start`/`end` são em horário local.
   - Cards das colunas: `code`, `elapsed_min`, `driver`, `neighborhood`. As colunas vêm por `label` ("Esperando preparo", "Preparo", "Finalização", "Pronto p/ despacho", "Em rota", "A finalizar", "Finalizado").
-  - `orders/audit`: lista traz `created_at` ("06/11/2026 23:42"), `wabiz_id`, `total`; o detalhe traz `total_value`, `subtotal`, `delivery_fee`, `service_fee`, `platform_slug`, `branch_label`, `created_at_fmt` ("30/10/2026 às 17:52"). O `has_more` **não é confiável** (vem `false` antes da última página), por isso a paginação segue até a página vazia.
+  - `orders/audit`: lista traz `created_at` ("06/11/2026 23:42"), `wabiz_id`, `total`; o detalhe traz `total_value`, `subtotal`, `delivery_fee`, `service_fee`, `platform_slug`, `branch_label`, `created_at_fmt` ("30/10/2026 às 17:52"). O `has_more` **não é confiável** (vem `false` antes da última página), e no fim o ALIV repete a última página em vez de devolver uma vazia: use `monitor.pedidos_do_dia` (200 por página, para quando não vem pedido novo).
   - `drivers-live`: depois do turno todos ficam `Offline` (`start_ts` = 9999999999). O snapshot agora guarda os motoboys online de cada rodada, e o custo usa o máximo do turno.
   - Os detalhes dos pedidos são buscados em paralelo (6 por vez): a rodada caiu de ~6 min para ~1,5 min.
 - **Sushi testado no ALIV real em 07/11/2026 (02:13)**, turno 06/11: 224 pedidos · R$ 14.565,10 · 2.810 peças + 164 temakis (Salão 157 · App 51 · iFood 14 · PDV delivery 2). A conta do Sushi usa os mesmos endpoints; os itens vêm em `items_json` (`title`, `quantity`, `price`, `category_name`). A rodada completa (Pizzaria + Sushi + semana passada) levou ~2,5 min.
@@ -594,9 +594,15 @@ Uso: `python3 monitor/baixa_motoboys.py [--ate AAAA-MM-DD] [--confirmar] [--what
 ## Boletos da semana (`boletos.py`) e comprovantes (`comprovantes.py`)
 
 - `boletos.py segunda --para FONE`: dois PDFs prontos para imprimir (boletos de sábado a segunda; de terça a sexta), Pizzaria e Sushi juntos, por dia, com fornecedor, NF, parcela, valor e quadrinho "pago". Grava a lista em `monitor/boletos/AAAA-MM-DD.json`.
-- `boletos.py sexta --para FONE`: conferência — boletos da semana que ficaram de fora da lista de segunda e os que venceram sem baixa. Boletos vencidos antes de sábado ficam fora das listas (só aviso).
+- `boletos.py sexta --para FONE`: conferência — boletos da semana que ficaram de fora da lista de segunda e os que venceram sem baixa. Boletos vencidos antes de sábado ficam fora das listas (só aviso). Se a lista de segunda não ficou salva no GitHub, usa a data de lançamento da conta no ALIV; sem ela, diz no WhatsApp que não dá para saber o que entrou depois, em vez de listar tudo.
 - `comprovantes.py ler --de FONE`: baixa as fotos/PDFs novos do financeiro (o ALIV guarda mídia por 24 h). A Rotina lê cada comprovante e monta o JSON.
-- `comprovantes.py baixar ENTRADA.json --confirmar --whatsapp`: acha a conta pelo valor, data/vencimento e fornecedor e dá baixa saindo do Bradesco da loja. Sem certeza, não baixa e avisa o Emerson. Estado em `monitor/comprovantes/estado.json`.
+- `comprovantes.py baixar ENTRADA.json --confirmar --whatsapp`: acha a conta pelo valor, data/vencimento e fornecedor e dá baixa saindo do Bradesco da loja. Sem certeza, não baixa e avisa o Emerson. Estado em `monitor/comprovantes/estado.json`; se ele não ficou salvo, o comprovante que já quitou uma conta é reconhecido pela própria baixa no ALIV (valor, fornecedor e data) e não volta.
+
+## Quando o ALIV recusa (429 e 402)
+
+- **429 "Muitas consultas seguidas da mesma tela"**: `monitor.Aliv` espera o `retry_after` (30 s) e tenta de novo, até 8 vezes; a espera vale para todas as consultas em paralelo da mesma sessão. A lista de pedidos de um dia sai por `monitor.pedidos_do_dia`.
+- **402 "Acesso suspenso"**: levanta `AlivSuspenso` na hora, com o caminho para pagar (Configurações › Minha mensalidade). Não adianta repetir.
+- Testes sem rede: `python3 -m unittest discover monitor/testes`.
 
 ## iFood da semana (`ifood_semanal.py`)
 

@@ -239,6 +239,8 @@ def coletar(api: Aliv, agora: datetime, jan: list | None = None) -> list[Item]:
     for i in ing:
         if i.get("is_recipe") or i.get("is_paused"):
             continue
+        if sem_acento(str(i.get("display_name") or i.get("name") or "")).strip().startswith("combo"):
+            continue                               # combo é produto que a loja vende, não compra (25/12/2026)
         por_sem = [s.get(str(i["id"]), 0.0) for s in semanas]
         giro = sum(por_sem) / len(jan)
         if giro < GIRO_MIN:                        # saída quase nula: não vale um pedido

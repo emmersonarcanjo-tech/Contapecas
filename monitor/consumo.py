@@ -68,6 +68,7 @@ def ciclo(hoje: date) -> tuple[date, date]:
 
 
 def calcular(api: Aliv, hoje: date) -> dict:
+    from monitor import pedidos_do_dia
     ini, fim = ciclo(hoje)
     INI, HOJE = ini.isoformat(), hoje.isoformat()
 
@@ -90,15 +91,8 @@ def calcular(api: Aliv, hoje: date) -> dict:
                 ja_na_carteira.add(str(x["related_order_id"]))
         total[f["id"]] = {"nome": f.get("name", "?"), "carteira": c, "fiado": 0.0}
 
-    pedidos, page, more = [], 1, True
-    while more and page < 60:
-        r = api.get("/admin/api/orders/audit", {"start_date": INI, "end_date": HOJE,
-                                                "platform": "all", "page": page})
-        pedidos += r.get("orders", [])
-        more, page = bool(r.get("has_more")), page + 1
-
     nomes = [(f["id"], norm(f.get("name"))) for f in func]
-    for o in pedidos:
+    for o in pedidos_do_dia(api, ini, hoje).values():     # todas as páginas (o has_more do ALIV para antes do fim)
         if re.search(r"CANCEL", str(o.get("status") or ""), re.I):
             continue
         if str(o.get("id")) in ja_na_carteira:

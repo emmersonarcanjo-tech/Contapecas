@@ -114,10 +114,36 @@ def cmd_ler(a) -> int:
     return 0
 
 
-def contas(api: Aliv) -> list[dict]:
+def contas(api: Aliv) -> tuple[list[dict], list[dict]]:
+    """(em aberto, já pagas) das contas a pagar da loja."""
     d = api.get("/admin/finance/bills", {"bill_type": "payable", "status": "all"})
-    d = d if isinstance(d, list) else d.get("bills", [])
-    return [b for b in d if not b.get("paid_at") and b.get("due_date") and float(b.get("amount") or 0) > 0]
+    d = [b for b in (d if isinstance(d, list) else d.get("bills", []))
+         if b.get("due_date") and float(b.get("amount") or 0) > 0]
+    return [b for b in d if not b.get("paid_at")], [b for b in d if b.get("paid_at")]
+
+
+def dia_da_baixa(b: dict) -> date | None:
+    """Data do paid_at, em ISO ou dd/mm/aaaa, com ou sem hora."""
+    s = str(b.get("paid_at") or "").strip()
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", s)
+    if m:
+        return date(*map(int, m.groups()))
+    m = re.match(r"(\d{2})/(\d{2})/(\d{4})", s)
+    return date(int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else None
+
+
+def ja_baixado(c: dict, pagas: dict[str, list[dict]]) -> tuple[str, dict] | None:
+    """A conta que este comprovante já quitou, se a baixa foi feita numa rodada anterior.
+
+    O estado.json nem sempre é gravado (a Rotina roda 3× por dia e relê 30 h de mensagens). Sem isto, o
+    mesmo comprovante voltava como "não achei a conta" ou, pior, podia quitar a parcela seguinte de
+    mesmo valor. Exige mesmo valor, fornecedor parecido e baixa na data do pagamento ou até 4 dias depois."""
+    pago = date.fromisoformat(c["data"])
+    for loja, b, nota in candidatos(c, pagas):
+        baixa = dia_da_baixa(b)
+        if nota >= 0.45 and baixa and -1 <= (baixa - pago).days <= 4:      # -1: hora em UTC vira a véspera
+            return loja, b
+    return None
 
 
 def candidatos(c: dict, abertas: dict[str, list[dict]]) -> list[tuple[str, dict, float]]:
@@ -164,11 +190,13 @@ def pagar(api: Aliv, b: dict, banco_id: int, dia: str) -> tuple[bool, str]:
 def cmd_baixar(a) -> int:
     entrada = json.loads(Path(a.entrada).read_text())
     est = estado()
-    apis, abertas, bancos = {}, {}, {}
+    apis, abertas, pagas, bancos = {}, {}, {}, {}
+    ja_usadas = {(t.get("loja"), t.get("conta")) for t in est["tratados"].values() if t.get("conta")}
     try:
         for loja, (u, p) in LOJAS.items():
             apis[loja] = Aliv(os.environ[u], os.environ[p])
-            abertas[loja] = contas(apis[loja])
+            abertas[loja], quitadas = contas(apis[loja])
+            pagas[loja] = [b for b in quitadas if (loja, b["id"]) not in ja_usadas]
             bl = apis[loja].get("/admin/api/finance/banking/accounts/list")
             bl = bl if isinstance(bl, list) else bl.get("accounts", [])
             bancos[loja] = next((x["id"] for x in bl if BANCO in str(x.get("name", "")).upper()), None)
@@ -189,6 +217,13 @@ def cmd_baixar(a) -> int:
             avisar.append(f"comprovante {c.get('data', '?')} {c.get('hora', '')}: não consegui ler valor/data")
             continue
         tag = f"{brl(float(c['valor']))} pago {date.fromisoformat(c['data']):%d/%m} · {str(c.get('beneficiario') or '?')[:30]}"
+        antes = ja_baixado(c, pagas)
+        if antes:                       # cada conta paga explica um comprovante só
+            loja, b = antes
+            pagas[loja] = [x for x in pagas[loja] if x["id"] != b["id"]]
+            est["tratados"][w] = {"loja": loja, "conta": b["id"], "valor": float(c["valor"]), "data": c["data"]}
+            print(f"já baixado antes: {loja} · {desc_curta(b)} · {tag}", file=sys.stderr)
+            continue
         cand = candidatos(c, abertas)
         boa = [x for x in cand if x[2] >= 0.45]
         escolha = boa[0] if len(boa) == 1 or (len(boa) > 1 and boa[0][2] - boa[1][2] >= 0.2) else (

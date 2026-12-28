@@ -40,7 +40,6 @@ import os
 import re
 import sys
 import tempfile
-import threading
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -49,7 +48,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from monitor import (CARTAO, CMV, DIARIA_FDS, DIARIA_SEMANA, IMPOSTO, META_CANCEL,  # noqa: E402
                      META_CUSTO_IFOOD, META_ENTREGA, META_PREPARO, META_TICKET, POR_ENTREGA,
                      STATUS_FINALIZADO, TZ, Aliv, AlivError, brl, calcular, calcular_sushi,
-                     canal_sushi, janela_turno, lista_pedidos, lucro, monitor_tempos, num, pct, pedidos_do_turno,
+                     canal_sushi, janela_turno, lucro, monitor_tempos, num, pct, pedidos_do_turno,
                      resumo, status_de)
 from previsao_motoboys import DIAS, DIAS_CURTO, LIMITE_MIN, conta_atrasos, eh_gerente, feriados  # noqa: E402
 
@@ -63,28 +62,7 @@ SOMAS = ("pedidos", "cancelados", "vendas", "receita", "desc_loja", "desc_plataf
 
 
 # -------------------------------------------------------------------- coleta
-class AlivSemanal(Aliv):
-    """O mesmo cliente do monitor, com a paginação do audit mais econômica: 200 pedidos por
-    página e para quando a página só repete pedidos já vistos. (O ALIV não devolve página
-    vazia no fim; sem isso o pedidos_do_turno do monitor vai até a página 200, ~400 GETs/dia.)"""
-
-    def __init__(self, *a, **k):
-        super().__init__(*a, **k)
-        self._vistos: dict = {}
-        self._trava = threading.Lock()
-
-    def get(self, path: str, params: dict | None = None):
-        if path != "/admin/api/orders/audit" or not params:
-            return super().get(path, params)
-        params = {**params, "limit": 200}
-        chave = (threading.get_ident(), params.get("start_date"), params.get("end_date"))
-        resp = super().get(path, params)
-        ids = {o.get("id") for o in lista_pedidos(resp) if isinstance(o, dict)}
-        with self._trava:
-            vistos = set() if int(params.get("page", 1)) == 1 else self._vistos.get(chave, set())
-            novo = bool(ids - vistos)
-            self._vistos[chave] = vistos | ids
-        return resp if novo else {"orders": []}
+AlivSemanal = Aliv      # nome antigo (o rateio.py importa); a paginação econômica agora está em monitor.pedidos_do_dia
 
 
 def limpa_motoboy(nome) -> str:

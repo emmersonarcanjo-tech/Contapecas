@@ -1,0 +1,153 @@
+{
+ "v": 1,
+ "dia": "2026-12-22",
+ "lojas": {
+  "piz": {
+   "pedidos": 198,
+   "cancelados": 1,
+   "vendas": 15127.29,
+   "receita": 15384.68,
+   "desc_loja": 812.97,
+   "desc_plataforma": 376.53,
+   "desc_manual": 100.37,
+   "comissao_ifood": 603.6,
+   "desc_loja_ifood": 712.6,
+   "receita_ifood": 4715.64,
+   "proprios": 10669.04,
+   "entregas_delivery": 151,
+   "canais": {
+    "App": [
+     105,
+     8444.55,
+     0
+    ],
+    "iFood": [
+     58,
+     4458.25,
+     0
+    ],
+    "Salão": [
+     31,
+     1756.84,
+     0
+    ],
+    "PDV delivery": [
+     4,
+     467.65,
+     0
+    ]
+   },
+   "ifood_lojas": {
+    "Pizzaria 2.0": [
+     15,
+     1431.67
+    ],
+    "Pizzaria": [
+     25,
+     2247.59
+    ],
+    "Burguer": [
+     18,
+     778.99
+    ]
+   },
+   "motoboys": {
+    "Guilherme Silva Nascimento": 14,
+    "Luan Augusto Cora": 17,
+    "Mateus Elias dos Santos": 14,
+    "Emanuel dos Santos Guedes": 12,
+    "Ian Mendes dos Santos": 15,
+    "Rodrigo Santana Massaranduba Filho": 12,
+    "Alexsandro Santana de Ecio": 17,
+    "Matheus Emilio Ferreira": 19,
+    "Crisley Junio do nascimento": 14,
+    "Adriano Santos de Assis Junior": 13
+   },
+   "tempos": {
+    "prod": [
+     15.0,
+     123
+    ],
+    "rua": [
+     16.0,
+     149
+    ],
+    "vida": [
+     40.0,
+     123
+    ]
+   },
+   "atrasos": 48
+  },
+  "sushi": {
+   "pedidos": 138,
+   "cancelados": 0,
+   "vendas": 8989.09,
+   "receita": 9006.35,
+   "desc_loja": 162.15,
+   "desc_plataforma": 43.17,
+   "desc_manual": 42.25,
+   "comissao_ifood": 136.78,
+   "desc_loja_ifood": 119.9,
+   "receita_ifood": 1068.63,
+   "proprios": 7937.72,
+   "entregas_delivery": 27,
+   "pecas": 2176,
+   "temakis": 27,
+   "canais": {
+    "Salão": [
+     111,
+     6048.5,
+     1514
+    ],
+    "App": [
+     14,
+     1583.7,
+     345
+    ],
+    "iFood": [
+     11,
+     1051.37,
+     261
+    ],
+    "PDV delivery": [
+     2,
+     305.52,
+     56
+    ]
+   },
+   "ifood_lojas": {
+    "Sushi & Poke": [
+     11,
+     1051.37
+    ]
+   },
+   "motoboys": {
+    "Matheus Emilio Ferreira": 2,
+    "Adriano Santos de Assis Junior": 2,
+    "Crisley Junio do nascimento": 5,
+    "Mateus Elias dos Santos": 2,
+    "Luan Augusto Cora": 2,
+    "Ian Mendes dos Santos": 3,
+    "Emanuel dos Santos Guedes": 3,
+    "Alexsandro Santana de Ecio": 2,
+    "Guilherme Silva Nascimento": 4
+   },
+   "tempos": {
+    "prod": [
+     29.0,
+     16
+    ],
+    "rua": [
+     16.0,
+     27
+    ],
+    "vida": [
+     57.0,
+     16
+    ]
+   },
+   "atrasos": 13
+  }
+ }
+}

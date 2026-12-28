@@ -1,0 +1,161 @@
+{
+ "v": 1,
+ "dia": "2026-12-25",
+ "lojas": {
+  "piz": {
+   "pedidos": 276,
+   "cancelados": 5,
+   "vendas": 23900.3,
+   "receita": 24161.18,
+   "desc_loja": 1304.28,
+   "desc_plataforma": 518.23,
+   "desc_manual": 53.22,
+   "comissao_ifood": 1466.04,
+   "desc_loja_ifood": 1251.06,
+   "receita_ifood": 11453.43,
+   "proprios": 12707.75,
+   "entregas_delivery": 214,
+   "canais": {
+    "App": [
+     105,
+     9621.34,
+     0
+    ],
+    "iFood": [
+     120,
+     11192.55,
+     0
+    ],
+    "Salão": [
+     49,
+     2919.81,
+     0
+    ],
+    "PDV delivery": [
+     2,
+     166.6,
+     0
+    ]
+   },
+   "ifood_lojas": {
+    "Burguer": [
+     36,
+     1709.64
+    ],
+    "Pizzaria 2.0": [
+     21,
+     1887.42
+    ],
+    "Pizzaria": [
+     63,
+     7595.49
+    ]
+   },
+   "motoboys": {
+    "Flavio Gabriel Magalhães dos Santos": 18,
+    "Enzo emanuel matos martins": 16,
+    "Luan Augusto Cora": 9,
+    "Jose Alves da Silva Junior": 16,
+    "Samuel Victor de matos barros": 11,
+    "Claudio Da Costa Nolasso": 9,
+    "Bruno Giostry de Jesus": 11,
+    "Agnaldo Lima D": 13,
+    "Crisley Junio do nascimento": 12,
+    "Ricardo Gomes Camilo": 15,
+    "Marcos Alexandre de Sousa Batista": 13,
+    "Matheus Emilio Ferreira": 17,
+    "Ian Mendes dos Santos": 12,
+    "Rodrigo Santana Massaranduba Filho": 18,
+    "Mateus Elias dos Santos": 12,
+    "Alessandro rodrigues santos": 12
+   },
+   "tempos": {
+    "prod": [
+     14.0,
+     158
+    ],
+    "rua": [
+     16.0,
+     213
+    ],
+    "vida": [
+     38.0,
+     158
+    ]
+   },
+   "atrasos": 46
+  },
+  "sushi": {
+   "pedidos": 181,
+   "cancelados": 0,
+   "vendas": 12656.54,
+   "receita": 12648.41,
+   "desc_loja": 90.02,
+   "desc_plataforma": 19.61,
+   "desc_manual": 3.07,
+   "comissao_ifood": 109.8,
+   "desc_loja_ifood": 86.95,
+   "receita_ifood": 857.81,
+   "proprios": 11790.6,
+   "entregas_delivery": 60,
+   "pecas": 2386,
+   "temakis": 124,
+   "canais": {
+    "Salão": [
+     119,
+     6400.3,
+     1448
+    ],
+    "App": [
+     54,
+     5390.3,
+     777
+    ],
+    "iFood": [
+     8,
+     865.94,
+     161
+    ]
+   },
+   "ifood_lojas": {
+    "Sushi & Poke": [
+     8,
+     865.94
+    ]
+   },
+   "motoboys": {
+    "Samuel Victor de matos barros": 2,
+    "Agnaldo Lima D": 6,
+    "Rodrigo Santana Massaranduba Filho": 2,
+    "Marcos Alexandre de Sousa Batista": 2,
+    "Alessandro rodrigues santos": 3,
+    "Jose Alves da Silva Junior": 3,
+    "Bruno Giostry de Jesus": 3,
+    "Ricardo Gomes Camilo": 7,
+    "Crisley Junio do nascimento": 6,
+    "Luan Augusto Cora": 5,
+    "Mateus Elias dos Santos": 4,
+    "Claudio Da Costa Nolasso": 6,
+    "Flavio Gabriel Magalhães dos Santos": 3,
+    "Enzo emanuel matos martins": 4,
+    "Matheus Emilio Ferreira": 1,
+    "Ian Mendes dos Santos": 3
+   },
+   "tempos": {
+    "prod": [
+     32.0,
+     53
+    ],
+    "rua": [
+     18.0,
+     60
+    ],
+    "vida": [
+     62.0,
+     53
+    ]
+   },
+   "atrasos": 41
+  }
+ }
+}

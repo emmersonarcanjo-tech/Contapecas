@@ -1,0 +1,159 @@
+{
+ "v": 1,
+ "dia": "2026-12-18",
+ "lojas": {
+  "piz": {
+   "pedidos": 196,
+   "cancelados": 3,
+   "vendas": 16426.67,
+   "receita": 16665.82,
+   "desc_loja": 899.0,
+   "desc_plataforma": 385.11,
+   "desc_manual": 96.71,
+   "comissao_ifood": 865.43,
+   "desc_loja_ifood": 802.29,
+   "receita_ifood": 6761.2,
+   "proprios": 9904.62,
+   "entregas_delivery": 138,
+   "canais": {
+    "Salão": [
+     47,
+     2639.14,
+     0
+    ],
+    "iFood": [
+     74,
+     6522.05,
+     0
+    ],
+    "App": [
+     74,
+     7198.78,
+     0
+    ],
+    "PDV delivery": [
+     1,
+     66.7,
+     0
+    ]
+   },
+   "ifood_lojas": {
+    "Burguer": [
+     19,
+     820.8
+    ],
+    "Pizzaria 2.0": [
+     18,
+     1431.82
+    ],
+    "Pizzaria": [
+     37,
+     4269.43
+    ]
+   },
+   "motoboys": {
+    "Matheus Emilio Ferreira": 14,
+    "Samuel Victor de matos barros": 13,
+    "Kalyson de Oliveira Santos": 8,
+    "Ian Mendes dos Santos": 9,
+    "Luan Augusto Cora": 10,
+    "Pablo Deivid D": 6,
+    "Bruno Giostry de Jesus": 9,
+    "Flavio Gabriel Magalhães dos Santos": 9,
+    "Ricardo Gomes Camilo": 10,
+    "Emanuel dos Santos Guedes": 8,
+    "Adriano Santos de Assis Junior": 7,
+    "João Vitor Santos Ramos": 9,
+    "Mateus Elias dos Santos": 10,
+    "Alessandro rodrigues santos": 9,
+    "Breno Jesus de Souza": 7
+   },
+   "tempos": {
+    "prod": [
+     11.0,
+     108
+    ],
+    "rua": [
+     17.0,
+     138
+    ],
+    "vida": [
+     36.0,
+     108
+    ]
+   },
+   "atrasos": 19
+  },
+  "sushi": {
+   "pedidos": 184,
+   "cancelados": 3,
+   "vendas": 12749.97,
+   "receita": 12749.02,
+   "desc_loja": 159.89,
+   "desc_plataforma": 28.77,
+   "desc_manual": 0.0,
+   "comissao_ifood": 146.77,
+   "desc_loja_ifood": 159.89,
+   "receita_ifood": 1146.63,
+   "proprios": 11602.39,
+   "entregas_delivery": 45,
+   "pecas": 2509,
+   "temakis": 117,
+   "canais": {
+    "Salão": [
+     125,
+     7348.11,
+     1565
+    ],
+    "iFood": [
+     13,
+     1147.58,
+     235
+    ],
+    "App": [
+     46,
+     4254.28,
+     709
+    ]
+   },
+   "ifood_lojas": {
+    "Sushi & Poke": [
+     13,
+     1147.58
+    ]
+   },
+   "motoboys": {
+    "Alessandro rodrigues santos": 3,
+    "Breno Jesus de Souza": 6,
+    "Emanuel dos Santos Guedes": 2,
+    "Matheus Emilio Ferreira": 2,
+    "Adriano Santos de Assis Junior": 2,
+    "Ian Mendes dos Santos": 5,
+    "Pablo Deivid D": 6,
+    "Bruno Giostry de Jesus": 2,
+    "Ricardo Gomes Camilo": 4,
+    "Flavio Gabriel Magalhães dos Santos": 3,
+    "João Vitor Santos Ramos": 3,
+    "Luan Augusto Cora": 2,
+    "Samuel Victor de matos barros": 3,
+    "Kalyson de Oliveira Santos": 1,
+    "Mateus Elias dos Santos": 1
+   },
+   "tempos": {
+    "prod": [
+     32.0,
+     33
+    ],
+    "rua": [
+     15.0,
+     45
+    ],
+    "vida": [
+     58.0,
+     33
+    ]
+   },
+   "atrasos": 27
+  }
+ }
+}

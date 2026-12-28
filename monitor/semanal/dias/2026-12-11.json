@@ -1,0 +1,149 @@
+{
+ "v": 1,
+ "dia": "2026-12-11",
+ "lojas": {
+  "piz": {
+   "pedidos": 168,
+   "cancelados": 0,
+   "vendas": 14616.59,
+   "receita": 14852.45,
+   "desc_loja": 691.07,
+   "desc_plataforma": 372.89,
+   "desc_manual": 113.99,
+   "comissao_ifood": 723.64,
+   "desc_loja_ifood": 577.08,
+   "receita_ifood": 5653.45,
+   "proprios": 9199.0,
+   "entregas_delivery": 127,
+   "canais": {
+    "iFood": [
+     59,
+     5417.59,
+     0
+    ],
+    "Salão": [
+     27,
+     1731.58,
+     0
+    ],
+    "App": [
+     80,
+     7284.52,
+     0
+    ],
+    "PDV delivery": [
+     2,
+     182.9,
+     0
+    ]
+   },
+   "ifood_lojas": {
+    "Burguer": [
+     15,
+     825.87
+    ],
+    "Pizzaria": [
+     34,
+     3542.92
+    ],
+    "Pizzaria 2.0": [
+     10,
+     1048.8
+    ]
+   },
+   "motoboys": {
+    "Bruno Giostry de Jesus": 13,
+    "Crisley Junio do nascimento": 14,
+    "Adriano Santos de Assis Junior": 15,
+    "Samuel Victor de matos barros": 10,
+    "Carlos Silva Dos Santos Junior": 16,
+    "Breno Jesus de Souza": 14,
+    "Mateus Elias dos Santos": 10,
+    "Rodrigo Santana Massaranduba Filho": 14,
+    "Luan Augusto Cora": 12,
+    "Flavio Gabriel Magalhães dos Santos": 5
+   },
+   "tempos": {
+    "prod": [
+     12.0,
+     101
+    ],
+    "rua": [
+     17.0,
+     126
+    ],
+    "vida": [
+     39.0,
+     101
+    ]
+   },
+   "atrasos": 31
+  },
+  "sushi": {
+   "pedidos": 216,
+   "cancelados": 2,
+   "vendas": 13975.19,
+   "receita": 13962.6,
+   "desc_loja": 162.83,
+   "desc_plataforma": 12.99,
+   "desc_manual": 2.93,
+   "comissao_ifood": 130.5,
+   "desc_loja_ifood": 159.9,
+   "receita_ifood": 1019.54,
+   "proprios": 12943.06,
+   "entregas_delivery": 56,
+   "pecas": 2537,
+   "temakis": 155,
+   "canais": {
+    "Salão": [
+     147,
+     8747.53,
+     1821
+    ],
+    "App": [
+     57,
+     4195.53,
+     520
+    ],
+    "iFood": [
+     12,
+     1032.13,
+     196
+    ]
+   },
+   "ifood_lojas": {
+    "Sushi & Poke": [
+     12,
+     1032.13
+    ]
+   },
+   "motoboys": {
+    "Samuel Victor de matos barros": 8,
+    "Mateus Elias dos Santos": 9,
+    "Flavio Gabriel Magalhães dos Santos": 8,
+    "Breno Jesus de Souza": 6,
+    "Adriano Santos de Assis Junior": 5,
+    "Carlos Silva Dos Santos Junior": 5,
+    "Luan Augusto Cora": 6,
+    "Bruno Giostry de Jesus": 4,
+    "Rodrigo Santana Massaranduba Filho": 2,
+    "Crisley Junio do nascimento": 3
+   },
+   "tempos": {
+    "prod": [
+     30.0,
+     45
+    ],
+    "rua": [
+     14.0,
+     56
+    ],
+    "vida": [
+     53.0,
+     45
+    ]
+   },
+   "atrasos": 34
+  }
+ }
+}

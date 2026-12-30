@@ -1,0 +1,727 @@
+{
+ "data": "2026-12-29",
+ "loja": 155,
+ "automatica": true,
+ "lista": {
+  "gerada_em": "2026-12-30T02:18:35-03:00",
+  "pedidos": [
+   {
+    "id": 522115,
+    "codigo": "M-16",
+    "hora": "19:05",
+    "valor": 49.88,
+    "pagamento": "Dinheiro: 23.00 | Pix: 26.88",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "misto com dinheiro"
+   },
+   {
+    "id": 522214,
+    "codigo": "M-25",
+    "hora": "19:17",
+    "valor": 5.98,
+    "pagamento": "Dinheiro (Troco -> R$ 4.02): 5.98",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 522252,
+    "codigo": "M-29",
+    "hora": "19:21",
+    "valor": 42.89,
+    "pagamento": "Dinheiro (Troco -> R$ 57.11): 42.89",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 522260,
+    "codigo": "M-30",
+    "hora": "19:22",
+    "valor": 33.9,
+    "pagamento": "Dinheiro (Troco -> R$ 16.10): 33.90",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 522339,
+    "codigo": "M-35",
+    "hora": "19:29",
+    "valor": 150.11,
+    "pagamento": "Dinheiro: 150.11",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 522515,
+    "codigo": "M-43",
+    "hora": "19:46",
+    "valor": 13.96,
+    "pagamento": "Dinheiro (Troco -> R$ 0.04): 13.96",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 522600,
+    "codigo": "M-47",
+    "hora": "19:54",
+    "valor": 6.0,
+    "pagamento": "Dinheiro (Troco -> R$ 4.00): 6.00",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 522698,
+    "codigo": "M-50",
+    "hora": "20:03",
+    "valor": 157.59,
+    "pagamento": "Dinheiro (Troco -> R$ 2.41): 157.59",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 522715,
+    "codigo": "M-54",
+    "hora": "20:04",
+    "valor": 23.92,
+    "pagamento": "Dinheiro (Troco -> R$ 0.08): 23.92",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 522910,
+    "codigo": "M-61",
+    "hora": "20:20",
+    "valor": 66.29,
+    "pagamento": "Dinheiro: 30.00 | Crédito: 36.29",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "misto com dinheiro"
+   },
+   {
+    "id": 523202,
+    "codigo": "M-75",
+    "hora": "20:42",
+    "valor": 122.59,
+    "pagamento": "Dinheiro: 100.00 | Débito: 22.59",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "misto com dinheiro"
+   },
+   {
+    "id": 523214,
+    "codigo": "M-76",
+    "hora": "20:43",
+    "valor": 7.0,
+    "pagamento": "Dinheiro: 7.00",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 523348,
+    "codigo": "M-82",
+    "hora": "20:53",
+    "valor": 25.0,
+    "pagamento": "Dinheiro: 25.00",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 523944,
+    "codigo": "M-108",
+    "hora": "21:42",
+    "valor": 104.7,
+    "pagamento": "Dinheiro (Troco -> R$ 45.30): 104.70",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 523993,
+    "codigo": "M-112",
+    "hora": "21:47",
+    "valor": 56.34,
+    "pagamento": "Dinheiro (Troco -> R$ 0.66): 56.34",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 524403,
+    "codigo": "M-130",
+    "hora": "22:38",
+    "valor": 145.58,
+    "pagamento": "Pix: 145.58",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 524418,
+    "codigo": "M-131",
+    "hora": "22:40",
+    "valor": 208.99,
+    "pagamento": "Débito: 208.99",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 524438,
+    "codigo": "APP-132",
+    "hora": "22:42",
+    "valor": 40.89,
+    "pagamento": "Dinheiro (Troco -> R$ 9.11)",
+    "loja": "Sushi (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 524531,
+    "codigo": "M-133",
+    "hora": "22:57",
+    "valor": 5.98,
+    "pagamento": "Crédito: 5.98",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 524537,
+    "codigo": "M-134",
+    "hora": "22:58",
+    "valor": 15.98,
+    "pagamento": "Crédito: 4.00 | Pix: 8.98 | Pix: 3.00",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 524581,
+    "codigo": "APP-135",
+    "hora": "23:06",
+    "valor": 161.59,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Sushi (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 524639,
+    "codigo": "APP-136",
+    "hora": "23:17",
+    "valor": 76.8,
+    "pagamento": "Dinheiro (Troco -> R$ 23.20): 76.80",
+    "loja": "Sushi (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 524662,
+    "codigo": "M-137",
+    "hora": "23:23",
+    "valor": 32.89,
+    "pagamento": "Crédito: 32.89",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 524694,
+    "codigo": "APP-138",
+    "hora": "23:29",
+    "valor": 104.59,
+    "pagamento": "Dinheiro: 104.59",
+    "loja": "Sushi (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 524699,
+    "codigo": "M-139",
+    "hora": "23:31",
+    "valor": 69.8,
+    "pagamento": "Débito: 69.80",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 524714,
+    "codigo": "M-140",
+    "hora": "23:34",
+    "valor": 29.9,
+    "pagamento": "Débito: 29.90",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 524716,
+    "codigo": "M-141",
+    "hora": "23:35",
+    "valor": 14.95,
+    "pagamento": "Débito: 14.95",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 524720,
+    "codigo": "M-142",
+    "hora": "23:37",
+    "valor": 20.93,
+    "pagamento": "Pix: 20.93",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 524723,
+    "codigo": "M-143",
+    "hora": "23:38",
+    "valor": 11.96,
+    "pagamento": "Dinheiro (Troco -> R$ 0.04): 11.96",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 524725,
+    "codigo": "M-144",
+    "hora": "23:38",
+    "valor": 29.9,
+    "pagamento": "Pix: 29.90",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 524730,
+    "codigo": "M-145",
+    "hora": "23:39",
+    "valor": 23.92,
+    "pagamento": "Débito: 23.92",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 524777,
+    "codigo": "M-146",
+    "hora": "23:51",
+    "valor": 77.74,
+    "pagamento": "Débito: 77.74",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 524789,
+    "codigo": "M-147",
+    "hora": "23:56",
+    "valor": 12.5,
+    "pagamento": "Débito: 12.50",
+    "loja": "Sushi (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   }
+  ],
+  "contagem": {
+   "cancelados": 0,
+   "abertos": 0,
+   "ja_emitidos": 114,
+   "outra_loja": 0,
+   "outro_dia": 0
+  }
+ },
+ "emissoes": [
+  {
+   "executada_em": "2026-12-30T02:19:45-03:00",
+   "dry_run": false,
+   "resultados": [
+    {
+     "id": 522115,
+     "codigo": "M-16",
+     "hora": "19:05",
+     "valor": 49.88,
+     "pagamento": "Dinheiro: 23.00 | Pix: 26.88",
+     "loja": "Sushi (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ do Sushi",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ do Sushi"
+    },
+    {
+     "id": 522910,
+     "codigo": "M-61",
+     "hora": "20:20",
+     "valor": 66.29,
+     "pagamento": "Dinheiro: 30.00 | Crédito: 36.29",
+     "loja": "Sushi (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ do Sushi",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ do Sushi"
+    },
+    {
+     "id": 523202,
+     "codigo": "M-75",
+     "hora": "20:42",
+     "valor": 122.59,
+     "pagamento": "Dinheiro: 100.00 | Débito: 22.59",
+     "loja": "Sushi (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ do Sushi",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ do Sushi"
+    },
+    {
+     "id": 524403,
+     "codigo": "M-130",
+     "hora": "22:38",
+     "valor": 145.58,
+     "pagamento": "Pix: 145.58",
+     "loja": "Sushi (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ do Sushi",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ do Sushi"
+    },
+    {
+     "id": 524418,
+     "codigo": "M-131",
+     "hora": "22:40",
+     "valor": 208.99,
+     "pagamento": "Débito: 208.99",
+     "loja": "Sushi (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ do Sushi",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ do Sushi"
+    },
+    {
+     "id": 524531,
+     "codigo": "M-133",
+     "hora": "22:57",
+     "valor": 5.98,
+     "pagamento": "Crédito: 5.98",
+     "loja": "Sushi (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ do Sushi",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ do Sushi"
+    },
+    {
+     "id": 524537,
+     "codigo": "M-134",
+     "hora": "22:58",
+     "valor": 15.98,
+     "pagamento": "Crédito: 4.00 | Pix: 8.98 | Pix: 3.00",
+     "loja": "Sushi (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ do Sushi",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ do Sushi"
+    },
+    {
+     "id": 524581,
+     "codigo": "APP-135",
+     "hora": "23:06",
+     "valor": 161.59,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Sushi (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 524662,
+     "codigo": "M-137",
+     "hora": "23:23",
+     "valor": 32.89,
+     "pagamento": "Crédito: 32.89",
+     "loja": "Sushi (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ do Sushi",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ do Sushi"
+    },
+    {
+     "id": 524699,
+     "codigo": "M-139",
+     "hora": "23:31",
+     "valor": 69.8,
+     "pagamento": "Débito: 69.80",
+     "loja": "Sushi (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ do Sushi",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ do Sushi"
+    },
+    {
+     "id": 524714,
+     "codigo": "M-140",
+     "hora": "23:34",
+     "valor": 29.9,
+     "pagamento": "Débito: 29.90",
+     "loja": "Sushi (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ do Sushi",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ do Sushi"
+    },
+    {
+     "id": 524716,
+     "codigo": "M-141",
+     "hora": "23:35",
+     "valor": 14.95,
+     "pagamento": "Débito: 14.95",
+     "loja": "Sushi (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ do Sushi",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ do Sushi"
+    },
+    {
+     "id": 524720,
+     "codigo": "M-142",
+     "hora": "23:37",
+     "valor": 20.93,
+     "pagamento": "Pix: 20.93",
+     "loja": "Sushi (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ do Sushi",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ do Sushi"
+    },
+    {
+     "id": 524725,
+     "codigo": "M-144",
+     "hora": "23:38",
+     "valor": 29.9,
+     "pagamento": "Pix: 29.90",
+     "loja": "Sushi (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ do Sushi",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ do Sushi"
+    },
+    {
+     "id": 524730,
+     "codigo": "M-145",
+     "hora": "23:39",
+     "valor": 23.92,
+     "pagamento": "Débito: 23.92",
+     "loja": "Sushi (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ do Sushi",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ do Sushi"
+    },
+    {
+     "id": 524777,
+     "codigo": "M-146",
+     "hora": "23:51",
+     "valor": 77.74,
+     "pagamento": "Débito: 77.74",
+     "loja": "Sushi (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ do Sushi",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ do Sushi"
+    },
+    {
+     "id": 524789,
+     "codigo": "M-147",
+     "hora": "23:56",
+     "valor": 12.5,
+     "pagamento": "Débito: 12.50",
+     "loja": "Sushi (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ do Sushi",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ do Sushi"
+    }
+   ],
+   "avisos": []
+  }
+ ]
+}

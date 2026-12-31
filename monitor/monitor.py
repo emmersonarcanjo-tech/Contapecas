@@ -27,6 +27,7 @@ import os
 import re
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -79,6 +80,34 @@ class AlivError(RuntimeError):
     pass
 
 
+class LojaErrada(AlivError):
+    """O login está (ou pode estar) em outra loja: a Rotina para sem ler nem gravar."""
+
+
+# ---- trava de loja (Emerson, 31/12/2026) --------------------------------------------------
+# No ALIV um mesmo login navega entre as duas lojas e a loja ativa fica guardada NO USUÁRIO
+# (não no cookie): se alguém troca de loja na tela, tudo que a Rotina lê ou grava cai na outra
+# loja. Por isso cada login tem a sua loja esperada e TODO pedido ao ALIV (leitura ou gravação,
+# inclusive os feitos direto pelo `opener`) confere antes qual é a loja ativa. Loja diferente,
+# ou sem conseguir confirmar: para na hora, sem gravar nada, e avisa o Emerson pelo 3203.
+LOJA_DO_LOGIN = (("ALIV_USER", 150, "Tili Pizzaria"), ("ALIV_USER_SUSHI", 155, "Tili Sushi"))
+TRAVA_VALE_S = 15            # leitura: reaproveita a conferência por 15 s; gravação confere sempre
+TRAVA_LIVRES = ("/login-unified", "/admin/api/stores/data")
+
+
+class _TravaLoja(urllib.request.BaseHandler):
+    handler_order = 100      # antes de montar o pedido de verdade
+
+    def __init__(self, aliv):
+        self.aliv = aliv
+
+    def http_request(self, req):
+        self.aliv._antes_do_pedido(req)
+        return req
+
+    https_request = http_request
+
+
 CANAL_RELATORIOS = Path(__file__).resolve().parent / "whatsapp_canal.json"
 AVISO_NUMERO_NOVO = ("📌 *Tili — número novo dos relatórios.* A partir de agora os relatórios da Tili saem por este "
                      "número. Salve o contato e responda *OK* aqui para os arquivos (PDF e imagens) também "
@@ -92,13 +121,87 @@ class Aliv:
     def __init__(self, user: str, password: str, timeout: int = 30, raw_dir: Path | None = None):
         self.user, self.password, self.timeout = user, password, timeout
         self.jar = http.cookiejar.CookieJar()
-        self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.jar))
+        self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.jar),
+                                                  _TravaLoja(self))
         self.opener.addheaders = [("User-Agent", "tili-monitor/1.0"),
                                   ("Accept", "application/json")]
         self.raw_dir = raw_dir
         self.logged = False
+        # loja que este login tem de estar usando (None = login sem loja, ex.: só envio pela Evolution)
+        self.loja_esperada, self.loja_nome = next(
+            ((i, n) for var, i, n in LOJA_DO_LOGIN if user and os.environ.get(var) == user), (None, ""))
+        self._loja_ok_em, self._loja_avisada = 0.0, False
+        self._conferindo, self._trava = threading.local(), threading.RLock()
+
+    # ---- trava de loja ----------------------------------------------------------------------
+    def _antes_do_pedido(self, req) -> None:
+        if self.loja_esperada is None or not self.logged or getattr(self._conferindo, "sim", False):
+            return
+        url = req.full_url
+        if not url.startswith(BASE_URL) or urllib.parse.urlsplit(url).path in TRAVA_LIVRES:
+            return
+        self.conferir_loja(sempre=req.get_method() != "GET")
+
+    def loja_ativa(self) -> int | None:
+        """Loja em que o login está agora, segundo o ALIV (None = não deu para saber)."""
+        self._conferindo.sim = True
+        try:
+            for tentativa in range(3):
+                try:
+                    st, d = self._send(urllib.request.Request(BASE_URL + "/admin/api/stores/data"))
+                except OSError:
+                    st, d = 0, None
+                if st == 401 and tentativa < 2:
+                    self._login_cru()
+                    continue
+                if st == 200:
+                    lojas = d.get("stores") if isinstance(d, dict) else d
+                    atuais = [x.get("id") for x in lojas or [] if isinstance(x, dict) and x.get("is_current")]
+                    return atuais[0] if len(atuais) == 1 else None
+                time.sleep(2 * (tentativa + 1))
+            return None
+        finally:
+            self._conferindo.sim = False
+
+    def conferir_loja(self, sempre: bool = True) -> None:
+        """Levanta LojaErrada se o login não estiver na loja esperada. `sempre=False` aceita uma
+        conferência feita há poucos segundos (leituras em sequência)."""
+        if self.loja_esperada is None:
+            return
+        with self._trava:
+            if not sempre and time.monotonic() - self._loja_ok_em < TRAVA_VALE_S:
+                return
+            ativa = self.loja_ativa()
+            if ativa == self.loja_esperada:
+                self._loja_ok_em = time.monotonic()
+                return
+        self._loja_ok_em = 0.0
+        msg = (f"o login da {self.loja_nome} está na loja {ativa} do ALIV, e não na {self.loja_esperada}"
+               if ativa else f"não consegui confirmar a loja ativa do login da {self.loja_nome} no ALIV")
+        self._avisar_loja_errada(msg)
+        raise LojaErrada(f"TRAVA DE LOJA: {msg}. Parei sem ler nem gravar nada.")
+
+    def _avisar_loja_errada(self, msg: str) -> None:
+        if self._loja_avisada:
+            return
+        self._loja_avisada = True
+        fone = os.environ.get("WHATSAPP_EMERSON")
+        if not fone or os.environ.get("TILI_TRAVA_SEM_AVISO"):
+            return
+        rotina = Path(sys.argv[0]).name if sys.argv and sys.argv[0] else "rotina"
+        try:
+            Aliv("-", "-").enviar_whatsapp(
+                fone, f"⚠️ *Tili — rotina parada ({rotina})*\n{msg[0].upper() + msg[1:]}.\n"
+                      f"A rotina parou sem gravar nada. No ALIV, volte esse login para a "
+                      f"{self.loja_nome} e a próxima execução segue normal.")
+        except Exception as e:                       # o aviso nunca pode esconder a trava
+            print(f"aviso: não consegui avisar da trava de loja: {e}", file=sys.stderr)
 
     def login(self) -> None:
+        self._login_cru()
+        self.conferir_loja()
+
+    def _login_cru(self) -> None:
         boundary = uuid.uuid4().hex
         parts = []
         for k, v in (("username", self.user), ("password", self.password)):

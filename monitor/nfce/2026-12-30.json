@@ -1,0 +1,6783 @@
+{
+ "data": "2026-12-30",
+ "loja": 150,
+ "automatica": true,
+ "lista": {
+  "gerada_em": "2026-12-31T02:07:56-03:00",
+  "pedidos": [
+   {
+    "id": 524802,
+    "codigo": "M-254",
+    "hora": "00:01",
+    "valor": 4.0,
+    "pagamento": "Pix: 4.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525389,
+    "codigo": "M-2",
+    "hora": "15:32",
+    "valor": 20.7,
+    "pagamento": "Dinheiro (Troco -> R$ 29.30): 20.70",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 525397,
+    "codigo": "M-3",
+    "hora": "15:45",
+    "valor": 7.0,
+    "pagamento": "Pix Online (PAGO): 7.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525432,
+    "codigo": "APP-4",
+    "hora": "16:46",
+    "valor": 66.9,
+    "pagamento": "Crédito: 66.90",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525434,
+    "codigo": "iF-0639",
+    "hora": "16:48",
+    "valor": 154.75,
+    "pagamento": "Débito: 154.75",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525441,
+    "codigo": "M-6",
+    "hora": "17:01",
+    "valor": 35.0,
+    "pagamento": "Pix: 35.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525461,
+    "codigo": "APP-7",
+    "hora": "17:34",
+    "valor": 209.8,
+    "pagamento": "Cartão Crédito",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525465,
+    "codigo": "APP-8",
+    "hora": "17:38",
+    "valor": 110.9,
+    "pagamento": "Cartão Crédito",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525484,
+    "codigo": "APP-9",
+    "hora": "17:56",
+    "valor": 24.9,
+    "pagamento": "Pix: 24.90",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525485,
+    "codigo": "APP-10",
+    "hora": "17:57",
+    "valor": 36.8,
+    "pagamento": "Dinheiro (Troco -> R$ 13.20)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 525488,
+    "codigo": "iF-3041",
+    "hora": "17:58",
+    "valor": 274.94,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 525507,
+    "codigo": "iF-4635",
+    "hora": "18:04",
+    "valor": 74.91,
+    "pagamento": "iFood Online (Alelo)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525514,
+    "codigo": "iF-6563",
+    "hora": "18:06",
+    "valor": 114.37,
+    "pagamento": "iFood Online (Mastercard)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525524,
+    "codigo": "APP-14",
+    "hora": "18:10",
+    "valor": 110.4,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525532,
+    "codigo": "M-15",
+    "hora": "18:12",
+    "valor": 13.0,
+    "pagamento": "Pix: 13.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525536,
+    "codigo": "APP-16",
+    "hora": "18:13",
+    "valor": 155.89,
+    "pagamento": "Crédito: 155.89",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525544,
+    "codigo": "iF-0390",
+    "hora": "18:16",
+    "valor": 154.71,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 525548,
+    "codigo": "iF-2704",
+    "hora": "18:16",
+    "valor": 72.74,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525552,
+    "codigo": "APP-19",
+    "hora": "18:17",
+    "valor": 191.4,
+    "pagamento": "Débito: 191.40",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525583,
+    "codigo": "M-20",
+    "hora": "18:24",
+    "valor": 7.0,
+    "pagamento": "Dinheiro: 7.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 525590,
+    "codigo": "APP-21",
+    "hora": "18:26",
+    "valor": 155.8,
+    "pagamento": "Crédito: 155.80",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525666,
+    "codigo": "iF-6825",
+    "hora": "18:41",
+    "valor": 100.5,
+    "pagamento": "iFood Online (Visa)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 525694,
+    "codigo": "M-24",
+    "hora": "18:46",
+    "valor": 109.0,
+    "pagamento": "Débito: 109.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525702,
+    "codigo": "iF-2663",
+    "hora": "18:47",
+    "valor": 36.97,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525708,
+    "codigo": "iF-8376",
+    "hora": "18:48",
+    "valor": 106.58,
+    "pagamento": "iFood Online (Visa)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 525714,
+    "codigo": "M-27",
+    "hora": "18:49",
+    "valor": 32.99,
+    "pagamento": "Débito: 32.99",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525729,
+    "codigo": "APP-28",
+    "hora": "18:51",
+    "valor": 153.3,
+    "pagamento": "Dinheiro (Troco -> R$ 46.70)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 525733,
+    "codigo": "M-29",
+    "hora": "18:52",
+    "valor": 11.0,
+    "pagamento": "Crédito: 11.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525734,
+    "codigo": "APP-30",
+    "hora": "18:52",
+    "valor": 96.3,
+    "pagamento": "Débito: 96.30",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525742,
+    "codigo": "APP-31",
+    "hora": "18:52",
+    "valor": 68.4,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525758,
+    "codigo": "M-32",
+    "hora": "18:54",
+    "valor": 94.5,
+    "pagamento": "Pix: 94.50",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525770,
+    "codigo": "APP-33",
+    "hora": "18:55",
+    "valor": 83.9,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525780,
+    "codigo": "APP-34",
+    "hora": "18:56",
+    "valor": 80.9,
+    "pagamento": "Dinheiro (Troco -> R$ 19.10): 80.90",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 525849,
+    "codigo": "iF-1168",
+    "hora": "19:05",
+    "valor": 107.28,
+    "pagamento": "iFood Online (Mastercard): 94.28 | Cartão Crédito: 13.00",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "ATENCAO",
+    "regra": "iFood Tili Pizzaria misto online + maquininha"
+   },
+   {
+    "id": 525872,
+    "codigo": "iF-6898",
+    "hora": "19:08",
+    "valor": 102.58,
+    "pagamento": "iFood Online (Nubank)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525882,
+    "codigo": "M-37",
+    "hora": "19:09",
+    "valor": 67.0,
+    "pagamento": "Pix: 67.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525883,
+    "codigo": "iF-2910",
+    "hora": "19:09",
+    "valor": 198.95,
+    "pagamento": "iFood Online (Mastercard)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 525886,
+    "codigo": "M-39",
+    "hora": "19:09",
+    "valor": 13.0,
+    "pagamento": "Débito: 13.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525902,
+    "codigo": "iF-7810",
+    "hora": "19:11",
+    "valor": 62.64,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 525951,
+    "codigo": "APP-41",
+    "hora": "19:16",
+    "valor": 54.8,
+    "pagamento": "Débito: 54.80",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525957,
+    "codigo": "iF-1863",
+    "hora": "19:17",
+    "valor": 234.56,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 525973,
+    "codigo": "iF-3366",
+    "hora": "19:18",
+    "valor": 108.63,
+    "pagamento": "iFood Online (Nubank)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 525975,
+    "codigo": "iF-3726",
+    "hora": "19:19",
+    "valor": 58.41,
+    "pagamento": "iFood Online (Mastercard)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 526006,
+    "codigo": "APP-45",
+    "hora": "19:21",
+    "valor": 155.89,
+    "pagamento": "Pix: 155.89",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526009,
+    "codigo": "IA-46",
+    "hora": "19:21",
+    "valor": 90.9,
+    "pagamento": "Crédito: 90.90",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526022,
+    "codigo": "iF-6767",
+    "hora": "19:22",
+    "valor": 38.98,
+    "pagamento": "iFood Online (Visa_Electron)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526032,
+    "codigo": "M-48",
+    "hora": "19:23",
+    "valor": 35.99,
+    "pagamento": "Crédito: 35.99",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526048,
+    "codigo": "IA-49",
+    "hora": "19:25",
+    "valor": 72.9,
+    "pagamento": "Dinheiro: 72.90",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 526056,
+    "codigo": "APP-50",
+    "hora": "19:25",
+    "valor": 122.8,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526057,
+    "codigo": "IA-51",
+    "hora": "19:25",
+    "valor": 166.4,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526058,
+    "codigo": "iF-5276",
+    "hora": "19:25",
+    "valor": 249.07,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 526073,
+    "codigo": "iF-5121",
+    "hora": "19:27",
+    "valor": 90.18,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 526091,
+    "codigo": "IA-54",
+    "hora": "19:28",
+    "valor": 59.9,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526100,
+    "codigo": "iF-5179",
+    "hora": "19:29",
+    "valor": 77.65,
+    "pagamento": "iFood Online (Visa)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 526154,
+    "codigo": "iF-1078",
+    "hora": "19:34",
+    "valor": 209.95,
+    "pagamento": "iFood Online (Visa)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 526157,
+    "codigo": "iF-5579",
+    "hora": "19:34",
+    "valor": 157.12,
+    "pagamento": "iFood Online (Nubank)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526160,
+    "codigo": "M-58",
+    "hora": "19:34",
+    "valor": 34.0,
+    "pagamento": "Cartão: 34.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "ATENCAO",
+    "regra": "forma de pagamento não reconhecida"
+   },
+   {
+    "id": 526163,
+    "codigo": "iF-8450",
+    "hora": "19:34",
+    "valor": 95.3,
+    "pagamento": "Crédito: 95.30",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526165,
+    "codigo": "iF-6826",
+    "hora": "19:34",
+    "valor": 113.24,
+    "pagamento": "Crédito: 113.24",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526176,
+    "codigo": "iF-3507",
+    "hora": "19:35",
+    "valor": 116.27,
+    "pagamento": "iFood Online (Mastercard)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 526232,
+    "codigo": "iF-6544",
+    "hora": "19:40",
+    "valor": 121.14,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 526233,
+    "codigo": "iF-4819",
+    "hora": "19:40",
+    "valor": 145.71,
+    "pagamento": "iFood Online (Movile_Pay)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 526244,
+    "codigo": "iF-1744",
+    "hora": "19:41",
+    "valor": 37.99,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526269,
+    "codigo": "iF-1474",
+    "hora": "19:43",
+    "valor": 198.88,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526273,
+    "codigo": "APP-66",
+    "hora": "19:43",
+    "valor": 123.9,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526275,
+    "codigo": "M-67",
+    "hora": "19:44",
+    "valor": 84.0,
+    "pagamento": "Pix: 56.00 | Pix: 28.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526288,
+    "codigo": "iF-1634",
+    "hora": "19:45",
+    "valor": 48.93,
+    "pagamento": "iFood Online (Alelo)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 526298,
+    "codigo": "iF-7398",
+    "hora": "19:46",
+    "valor": 48.93,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 526342,
+    "codigo": "iF-9680",
+    "hora": "19:49",
+    "valor": 140.91,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526376,
+    "codigo": "iF-6212",
+    "hora": "19:51",
+    "valor": 167.98,
+    "pagamento": "iFood Online (Visa)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 526477,
+    "codigo": "IA-72",
+    "hora": "19:57",
+    "valor": 36.8,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526491,
+    "codigo": "APP-73",
+    "hora": "19:58",
+    "valor": 87.9,
+    "pagamento": "Crédito: 87.90",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526510,
+    "codigo": "iF-9498",
+    "hora": "19:59",
+    "valor": 132.71,
+    "pagamento": "iFood Online (Ifood)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526512,
+    "codigo": "iF-8381",
+    "hora": "19:59",
+    "valor": 139.29,
+    "pagamento": "iFood Online (Mastercard)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526516,
+    "codigo": "IA-76",
+    "hora": "19:59",
+    "valor": 134.9,
+    "pagamento": "Dinheiro (Troco -> R$ 65.10)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 526536,
+    "codigo": "iF-5608",
+    "hora": "20:00",
+    "valor": 39.06,
+    "pagamento": "Débito: 39.06",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526539,
+    "codigo": "APP-78",
+    "hora": "20:00",
+    "valor": 136.8,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526551,
+    "codigo": "APP-79",
+    "hora": "20:01",
+    "valor": 105.4,
+    "pagamento": "Débito: 105.40",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526558,
+    "codigo": "APP-80",
+    "hora": "20:01",
+    "valor": 36.8,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526566,
+    "codigo": "M-81",
+    "hora": "20:02",
+    "valor": 99.0,
+    "pagamento": "Crédito: 99.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526615,
+    "codigo": "M-82",
+    "hora": "20:05",
+    "valor": 62.0,
+    "pagamento": "Débito: 51.00 | Cartão Débito: 11.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526638,
+    "codigo": "iF-6462",
+    "hora": "20:06",
+    "valor": 134.86,
+    "pagamento": "Crédito: 134.86",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526644,
+    "codigo": "iF-9350",
+    "hora": "20:07",
+    "valor": 58.55,
+    "pagamento": "iFood Online (Mastercard)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526646,
+    "codigo": "iF-2889",
+    "hora": "20:07",
+    "valor": 195.45,
+    "pagamento": "Débito: 195.45",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526653,
+    "codigo": "IA-87",
+    "hora": "20:07",
+    "valor": 154.9,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526656,
+    "codigo": "iF-6070",
+    "hora": "20:07",
+    "valor": 77.88,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526708,
+    "codigo": "APP-89",
+    "hora": "20:10",
+    "valor": 176.4,
+    "pagamento": "Crédito: 176.40",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526712,
+    "codigo": "iF-3723",
+    "hora": "20:11",
+    "valor": 67.89,
+    "pagamento": "iFood Online (Visa)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 526715,
+    "codigo": "M-91",
+    "hora": "20:11",
+    "valor": 239.0,
+    "pagamento": "Crédito: 79.67 | Pix: 79.66 | Dinheiro (Troco -> R$ 20.33): 79.67",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "misto com dinheiro"
+   },
+   {
+    "id": 526724,
+    "codigo": "iF-2937",
+    "hora": "20:11",
+    "valor": 80.94,
+    "pagamento": "iFood Online (Mastercard)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526755,
+    "codigo": "iF-7061",
+    "hora": "20:13",
+    "valor": 151.79,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526764,
+    "codigo": "M-95",
+    "hora": "20:14",
+    "valor": 4.0,
+    "pagamento": "Crédito: 4.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526767,
+    "codigo": "iF-2213",
+    "hora": "20:14",
+    "valor": 123.07,
+    "pagamento": "iFood Online (Mastercard)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 526789,
+    "codigo": "APP-97",
+    "hora": "20:15",
+    "valor": 432.4,
+    "pagamento": "Crédito: 432.40",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526823,
+    "codigo": "APP-98",
+    "hora": "20:17",
+    "valor": 389.88,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526825,
+    "codigo": "iF-3787",
+    "hora": "20:17",
+    "valor": 102.6,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 526837,
+    "codigo": "M-100",
+    "hora": "20:18",
+    "valor": 4.0,
+    "pagamento": "Crédito: 4.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526846,
+    "codigo": "APP-101",
+    "hora": "20:18",
+    "valor": 92.9,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526859,
+    "codigo": "M-102",
+    "hora": "20:19",
+    "valor": 20.0,
+    "pagamento": "Crédito: 20.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526894,
+    "codigo": "M-103",
+    "hora": "20:21",
+    "valor": 59.9,
+    "pagamento": "Cartão: 46.90 | Pix: 13.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "ATENCAO",
+    "regra": "forma de pagamento não reconhecida"
+   },
+   {
+    "id": 526903,
+    "codigo": "iF-7371",
+    "hora": "20:21",
+    "valor": 28.98,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526920,
+    "codigo": "M-105",
+    "hora": "20:22",
+    "valor": 54.49,
+    "pagamento": "Dinheiro (Troco -> R$ 45.51): 54.49",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 526922,
+    "codigo": "APP-106",
+    "hora": "20:22",
+    "valor": 77.8,
+    "pagamento": "Crédito: 77.80",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526934,
+    "codigo": "iF-9434",
+    "hora": "20:23",
+    "valor": 62.5,
+    "pagamento": "iFood Online (Visa)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526937,
+    "codigo": "M-108",
+    "hora": "20:23",
+    "valor": 14.0,
+    "pagamento": "Pix: 14.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526949,
+    "codigo": "APP-109",
+    "hora": "20:23",
+    "valor": 84.9,
+    "pagamento": "Débito: 84.90",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526956,
+    "codigo": "APP-110",
+    "hora": "20:24",
+    "valor": 69.4,
+    "pagamento": "Débito: 69.40",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 526994,
+    "codigo": "iF-0215",
+    "hora": "20:26",
+    "valor": 80.45,
+    "pagamento": "iFood Online (Mastercard)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 527024,
+    "codigo": "M-112",
+    "hora": "20:28",
+    "valor": 22.0,
+    "pagamento": "Conta Func. (Emerson Nascimento dos Santos): 22.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "ATENCAO",
+    "regra": "fiado / carteira / conta func. — decidir manualmente"
+   },
+   {
+    "id": 527048,
+    "codigo": "APP-113",
+    "hora": "20:29",
+    "valor": 74.4,
+    "pagamento": "Débito: 74.40",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527101,
+    "codigo": "IA-114",
+    "hora": "20:31",
+    "valor": 64.0,
+    "pagamento": "Dinheiro (Troco -> R$ 36.00): 64.00",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 527107,
+    "codigo": "iF-4178",
+    "hora": "20:32",
+    "valor": 104.14,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527154,
+    "codigo": "APP-116",
+    "hora": "20:35",
+    "valor": 36.8,
+    "pagamento": "Dinheiro",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 527159,
+    "codigo": "iF-2588",
+    "hora": "20:35",
+    "valor": 64.64,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 527172,
+    "codigo": "APP-118",
+    "hora": "20:36",
+    "valor": 47.89,
+    "pagamento": "Vale Refeição: 47.89",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527192,
+    "codigo": "APP-119",
+    "hora": "20:37",
+    "valor": 95.4,
+    "pagamento": "Pix: 95.40",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527216,
+    "codigo": "APP-120",
+    "hora": "20:39",
+    "valor": 167.9,
+    "pagamento": "Crédito: 167.90",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527220,
+    "codigo": "iF-3700",
+    "hora": "20:39",
+    "valor": 157.98,
+    "pagamento": "iFood Online (Mastercard_Maestro)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 527246,
+    "codigo": "APP-122",
+    "hora": "20:40",
+    "valor": 122.8,
+    "pagamento": "Crédito: 122.80",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527260,
+    "codigo": "IA-123",
+    "hora": "20:41",
+    "valor": 86.9,
+    "pagamento": "Crédito: 86.90",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527264,
+    "codigo": "M-124",
+    "hora": "20:42",
+    "valor": 43.0,
+    "pagamento": "Dinheiro (Troco -> R$ 7.00): 43.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 527320,
+    "codigo": "APP-125",
+    "hora": "20:45",
+    "valor": 70.9,
+    "pagamento": "Cartão Crédito",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527323,
+    "codigo": "iF-2874",
+    "hora": "20:45",
+    "valor": 67.12,
+    "pagamento": "iFood Online (Mastercard)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 527336,
+    "codigo": "iF-9812",
+    "hora": "20:46",
+    "valor": 143.39,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527338,
+    "codigo": "iF-0404",
+    "hora": "20:46",
+    "valor": 122.42,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 527343,
+    "codigo": "APP-129",
+    "hora": "20:46",
+    "valor": 74.5,
+    "pagamento": "Pix: 74.50",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527383,
+    "codigo": "iF-3044",
+    "hora": "20:49",
+    "valor": 85.82,
+    "pagamento": "iFood Online (Mastercard_Maestro)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 527416,
+    "codigo": "APP-131",
+    "hora": "20:51",
+    "valor": 155.89,
+    "pagamento": "Débito: 155.89",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527422,
+    "codigo": "iF-4387",
+    "hora": "20:52",
+    "valor": 84.97,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 527434,
+    "codigo": "M-133",
+    "hora": "20:53",
+    "valor": 11.0,
+    "pagamento": "Débito: 11.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527461,
+    "codigo": "iF-4778",
+    "hora": "20:55",
+    "valor": 122.54,
+    "pagamento": "iFood Online (Nubank)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 527464,
+    "codigo": "M-135",
+    "hora": "20:55",
+    "valor": 39.0,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527490,
+    "codigo": "iF-3727",
+    "hora": "20:56",
+    "valor": 93.19,
+    "pagamento": "Débito: 93.19",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527494,
+    "codigo": "APP-137",
+    "hora": "20:57",
+    "valor": 91.9,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527508,
+    "codigo": "iF-7575",
+    "hora": "20:57",
+    "valor": 40.64,
+    "pagamento": "iFood Online (Movile_Pay)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 527531,
+    "codigo": "iF-4719",
+    "hora": "20:58",
+    "valor": 132.71,
+    "pagamento": "iFood Online (Mastercard_Maestro)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527552,
+    "codigo": "iF-6933",
+    "hora": "20:59",
+    "valor": 198.95,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527566,
+    "codigo": "iF-8714",
+    "hora": "21:00",
+    "valor": 125.02,
+    "pagamento": "Crédito: 125.02",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527567,
+    "codigo": "APP-142",
+    "hora": "21:00",
+    "valor": 66.9,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527572,
+    "codigo": "iF-0717",
+    "hora": "21:01",
+    "valor": 107.29,
+    "pagamento": "Dinheiro: 107.29",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 527575,
+    "codigo": "IA-144",
+    "hora": "21:01",
+    "valor": 104.4,
+    "pagamento": "Pix: 104.40",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527594,
+    "codigo": "iF-7560",
+    "hora": "21:02",
+    "valor": 100.63,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527602,
+    "codigo": "APP-146",
+    "hora": "21:03",
+    "valor": 263.4,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527617,
+    "codigo": "M-147",
+    "hora": "21:03",
+    "valor": 13.0,
+    "pagamento": "Dinheiro (Troco -> R$ 7.00): 13.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 527690,
+    "codigo": "iF-8596",
+    "hora": "21:07",
+    "valor": 76.61,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527706,
+    "codigo": "IA-150",
+    "hora": "21:08",
+    "valor": 106.9,
+    "pagamento": "Débito: 106.90",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527716,
+    "codigo": "IA-151",
+    "hora": "21:08",
+    "valor": 142.0,
+    "pagamento": "Dinheiro (Troco -> R$ 8.00): 142.00",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 527778,
+    "codigo": "APP-152",
+    "hora": "21:12",
+    "valor": 35.0,
+    "pagamento": "Pix: 35.00",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527781,
+    "codigo": "APP-153",
+    "hora": "21:12",
+    "valor": 152.4,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527828,
+    "codigo": "APP-154",
+    "hora": "21:15",
+    "valor": 42.9,
+    "pagamento": "Débito: 42.90",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527846,
+    "codigo": "M-155",
+    "hora": "21:16",
+    "valor": 6.99,
+    "pagamento": "Dinheiro (Troco -> R$ 13.01): 6.99",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 527852,
+    "codigo": "iF-7610",
+    "hora": "21:16",
+    "valor": 39.38,
+    "pagamento": "iFood Online (Nubank)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 527863,
+    "codigo": "IA-157",
+    "hora": "21:17",
+    "valor": 87.5,
+    "pagamento": "Cartão Crédito: 87.50",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527890,
+    "codigo": "iF-4691",
+    "hora": "21:19",
+    "valor": 101.14,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527942,
+    "codigo": "iF-9222",
+    "hora": "21:22",
+    "valor": 229.96,
+    "pagamento": "iFood Online (Mastercard)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527955,
+    "codigo": "iF-5753",
+    "hora": "21:23",
+    "valor": 85.05,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527977,
+    "codigo": "M-161",
+    "hora": "21:24",
+    "valor": 93.0,
+    "pagamento": "Pix: 80.00 | Pix Online (PAGO): 13.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527982,
+    "codigo": "APP-162",
+    "hora": "21:24",
+    "valor": 244.89,
+    "pagamento": "Pix",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 527983,
+    "codigo": "APP-163",
+    "hora": "21:24",
+    "valor": 66.7,
+    "pagamento": "Pluxee Refeição / Alimentação",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528016,
+    "codigo": "iF-3594",
+    "hora": "21:25",
+    "valor": 31.98,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528020,
+    "codigo": "IA-165",
+    "hora": "21:26",
+    "valor": 88.9,
+    "pagamento": "Dinheiro (Troco -> R$ 11.10)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 528058,
+    "codigo": "iF-5219",
+    "hora": "21:28",
+    "valor": 110.68,
+    "pagamento": "iFood Online (Nubank)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 528061,
+    "codigo": "M-167",
+    "hora": "21:28",
+    "valor": 159.0,
+    "pagamento": "Crédito: 155.00 | Cartão Débito: 4.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528063,
+    "codigo": "APP-168",
+    "hora": "21:28",
+    "valor": 87.9,
+    "pagamento": "Débito: 87.90",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528065,
+    "codigo": "iF-2977",
+    "hora": "21:28",
+    "valor": 214.05,
+    "pagamento": "iFood Online (Mastercard)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528068,
+    "codigo": "iF-6335",
+    "hora": "21:29",
+    "valor": 25.98,
+    "pagamento": "iFood Online (Visa)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528071,
+    "codigo": "IA-171",
+    "hora": "21:29",
+    "valor": 128.9,
+    "pagamento": "Pix Online (PAGO): 128.90",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528102,
+    "codigo": "M-172",
+    "hora": "21:31",
+    "valor": 31.99,
+    "pagamento": "Pluxee Refeição / Alimentação: 31.99",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528132,
+    "codigo": "IA-173",
+    "hora": "21:33",
+    "valor": 163.0,
+    "pagamento": "Crédito: 163.00",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528141,
+    "codigo": "iF-6078",
+    "hora": "21:33",
+    "valor": 38.98,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528161,
+    "codigo": "APP-175",
+    "hora": "21:34",
+    "valor": 91.9,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528163,
+    "codigo": "iF-8694",
+    "hora": "21:35",
+    "valor": 78.38,
+    "pagamento": "iFood Online (Nubank)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528203,
+    "codigo": "M-178",
+    "hora": "21:37",
+    "valor": 81.0,
+    "pagamento": "Pix: 81.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528240,
+    "codigo": "M-179",
+    "hora": "21:39",
+    "valor": 35.0,
+    "pagamento": "Crédito: 35.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528337,
+    "codigo": "iF-2228",
+    "hora": "21:45",
+    "valor": 178.6,
+    "pagamento": "iFood Online (Visa)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 528342,
+    "codigo": "M-181",
+    "hora": "21:46",
+    "valor": 135.89,
+    "pagamento": "Crédito: 135.89",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528352,
+    "codigo": "iF-0724",
+    "hora": "21:46",
+    "valor": 59.68,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528361,
+    "codigo": "iF-5032",
+    "hora": "21:47",
+    "valor": 97.33,
+    "pagamento": "iFood Online (Visa)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528370,
+    "codigo": "IA-184",
+    "hora": "21:47",
+    "valor": 101.9,
+    "pagamento": "Crédito: 101.90",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528450,
+    "codigo": "M-187",
+    "hora": "21:52",
+    "valor": 76.99,
+    "pagamento": "Pix: 76.99",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528582,
+    "codigo": "APP-190",
+    "hora": "22:01",
+    "valor": 75.9,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528672,
+    "codigo": "IA-191",
+    "hora": "22:09",
+    "valor": 46.89,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528935,
+    "codigo": "M-192",
+    "hora": "22:27",
+    "valor": 69.99,
+    "pagamento": "Cartão Débito: 69.99",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528958,
+    "codigo": "APP-193",
+    "hora": "22:29",
+    "valor": 137.9,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528985,
+    "codigo": "iF-2246",
+    "hora": "22:31",
+    "valor": 46.36,
+    "pagamento": "iFood Online (Nubank)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528989,
+    "codigo": "IA-195",
+    "hora": "22:32",
+    "valor": 92.4,
+    "pagamento": "Crédito: 92.40",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 528990,
+    "codigo": "iF-7995",
+    "hora": "22:32",
+    "valor": 73.0,
+    "pagamento": "iFood Online (Nubank)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 529028,
+    "codigo": "APP-197",
+    "hora": "22:34",
+    "valor": 70.9,
+    "pagamento": "Crédito: 70.90",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529031,
+    "codigo": "iF-0680",
+    "hora": "22:34",
+    "valor": 24.23,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529038,
+    "codigo": "APP-199",
+    "hora": "22:35",
+    "valor": 121.4,
+    "pagamento": "Pix",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529039,
+    "codigo": "iF-8360",
+    "hora": "22:35",
+    "valor": 101.02,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 529057,
+    "codigo": "iF-1840",
+    "hora": "22:37",
+    "valor": 76.48,
+    "pagamento": "iFood Online (Visa)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529059,
+    "codigo": "M-202",
+    "hora": "22:37",
+    "valor": 181.5,
+    "pagamento": "Pix: 181.50",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529064,
+    "codigo": "iF-0280",
+    "hora": "22:37",
+    "valor": 51.14,
+    "pagamento": "iFood Online (Mastercard)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529067,
+    "codigo": "APP-204",
+    "hora": "22:38",
+    "valor": 159.4,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529069,
+    "codigo": "iF-9054",
+    "hora": "22:38",
+    "valor": 120.13,
+    "pagamento": "Cartão Débito: 120.13",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529073,
+    "codigo": "iF-8015",
+    "hora": "22:38",
+    "valor": 73.0,
+    "pagamento": "iFood Online (Alelo)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 529080,
+    "codigo": "M-207",
+    "hora": "22:39",
+    "valor": 64.0,
+    "pagamento": "Débito: 64.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529088,
+    "codigo": "iF-3035",
+    "hora": "22:39",
+    "valor": 77.88,
+    "pagamento": "Crédito: 77.88",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529095,
+    "codigo": "iF-5837",
+    "hora": "22:40",
+    "valor": 30.83,
+    "pagamento": "iFood Online (Nubank)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529099,
+    "codigo": "iF-7433",
+    "hora": "22:40",
+    "valor": 72.1,
+    "pagamento": "Cartão Débito: 72.10",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529108,
+    "codigo": "M-211",
+    "hora": "22:41",
+    "valor": 49.0,
+    "pagamento": "Débito: 49.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529110,
+    "codigo": "M-212",
+    "hora": "22:41",
+    "valor": 69.0,
+    "pagamento": "Crédito: 69.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529111,
+    "codigo": "APP-213",
+    "hora": "22:41",
+    "valor": 80.9,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529118,
+    "codigo": "M-214",
+    "hora": "22:42",
+    "valor": 37.0,
+    "pagamento": "Crédito: 37.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529129,
+    "codigo": "IA-215",
+    "hora": "22:43",
+    "valor": 234.9,
+    "pagamento": "Débito: 234.90",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529130,
+    "codigo": "iF-1471",
+    "hora": "22:43",
+    "valor": 108.61,
+    "pagamento": "iFood Online (Visa)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529132,
+    "codigo": "M-217",
+    "hora": "22:43",
+    "valor": 37.0,
+    "pagamento": "Crédito: 37.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529133,
+    "codigo": "APP-218",
+    "hora": "22:43",
+    "valor": 84.9,
+    "pagamento": "Dinheiro",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 529149,
+    "codigo": "M-219",
+    "hora": "22:44",
+    "valor": 78.0,
+    "pagamento": "Crédito: 78.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529153,
+    "codigo": "iF-5772",
+    "hora": "22:44",
+    "valor": 109.64,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529172,
+    "codigo": "iF-1806",
+    "hora": "22:46",
+    "valor": 43.04,
+    "pagamento": "iFood Online (Nubank)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529189,
+    "codigo": "iF-0507",
+    "hora": "22:48",
+    "valor": 137.54,
+    "pagamento": "Crédito: 137.54",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529196,
+    "codigo": "M-223",
+    "hora": "22:49",
+    "valor": 118.8,
+    "pagamento": "Dinheiro (Troco -> R$ 31.20): 118.80",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 529214,
+    "codigo": "iF-9892",
+    "hora": "22:50",
+    "valor": 88.12,
+    "pagamento": "iFood Online (Nubank)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 529228,
+    "codigo": "iF-2435",
+    "hora": "22:51",
+    "valor": 91.84,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529240,
+    "codigo": "M-226",
+    "hora": "22:53",
+    "valor": 89.0,
+    "pagamento": "Pix: 89.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529245,
+    "codigo": "iF-8890",
+    "hora": "22:53",
+    "valor": 51.14,
+    "pagamento": "iFood Online (Elo)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529246,
+    "codigo": "IA-228",
+    "hora": "22:53",
+    "valor": 50.9,
+    "pagamento": "Débito: 50.90",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529252,
+    "codigo": "iF-5463",
+    "hora": "22:54",
+    "valor": 153.12,
+    "pagamento": "iFood Online (Nubank)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 529269,
+    "codigo": "M-230",
+    "hora": "22:55",
+    "valor": 4.0,
+    "pagamento": "Cartão Débito: 4.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529272,
+    "codigo": "APP-231",
+    "hora": "22:55",
+    "valor": 70.9,
+    "pagamento": "Dinheiro (Troco -> R$ 29.10)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 529280,
+    "codigo": "iF-9935",
+    "hora": "22:56",
+    "valor": 31.98,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529283,
+    "codigo": "iF-6157",
+    "hora": "22:56",
+    "valor": 176.46,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529286,
+    "codigo": "M-234",
+    "hora": "22:57",
+    "valor": 10.9,
+    "pagamento": "Débito: 10.90",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529294,
+    "codigo": "IA-235",
+    "hora": "22:57",
+    "valor": 126.9,
+    "pagamento": "Vale Refeição: 126.90",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529301,
+    "codigo": "M-236",
+    "hora": "22:58",
+    "valor": 28.0,
+    "pagamento": "Dinheiro (Troco -> R$ 22.00): 28.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 529303,
+    "codigo": "M-237",
+    "hora": "22:58",
+    "valor": 88.0,
+    "pagamento": "Débito: 88.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529304,
+    "codigo": "iF-2986",
+    "hora": "22:58",
+    "valor": 96.82,
+    "pagamento": "iFood Online (Mastercard)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529329,
+    "codigo": "M-239",
+    "hora": "23:01",
+    "valor": 69.0,
+    "pagamento": "Dinheiro (Troco -> R$ 31.00): 69.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 529330,
+    "codigo": "APP-240",
+    "hora": "23:01",
+    "valor": 36.8,
+    "pagamento": "Pix Online (PAGO)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529331,
+    "codigo": "iF-6625",
+    "hora": "23:01",
+    "valor": 73.78,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529337,
+    "codigo": "iF-9705",
+    "hora": "23:01",
+    "valor": 35.99,
+    "pagamento": "Crédito: 35.99",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529341,
+    "codigo": "iF-2053",
+    "hora": "23:02",
+    "valor": 109.61,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 529350,
+    "codigo": "M-244",
+    "hora": "23:03",
+    "valor": 91.0,
+    "pagamento": "Débito: 91.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529356,
+    "codigo": "APP-245",
+    "hora": "23:03",
+    "valor": 79.8,
+    "pagamento": "Cartão Débito",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529370,
+    "codigo": "iF-0443",
+    "hora": "23:05",
+    "valor": 33.98,
+    "pagamento": "iFood Online (Visa)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529381,
+    "codigo": "iF-2650",
+    "hora": "23:06",
+    "valor": 104.53,
+    "pagamento": "Vale Refeição: 104.53",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529399,
+    "codigo": "iF-6635",
+    "hora": "23:09",
+    "valor": 104.97,
+    "pagamento": "Fiado / Carteira: 52.48 | Crédito: 52.49",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "ATENCAO",
+    "regra": "fiado / carteira / conta func. — decidir manualmente"
+   },
+   {
+    "id": 529406,
+    "codigo": "APP-249",
+    "hora": "23:10",
+    "valor": 97.9,
+    "pagamento": "Dinheiro (Troco -> R$ 2.10): 97.90",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 529407,
+    "codigo": "iF-1076",
+    "hora": "23:10",
+    "valor": 52.09,
+    "pagamento": "iFood Online (Vr)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 529413,
+    "codigo": "iF-1422",
+    "hora": "23:11",
+    "valor": 75.83,
+    "pagamento": "iFood Online (Nubank)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529420,
+    "codigo": "iF-9343",
+    "hora": "23:12",
+    "valor": 40.98,
+    "pagamento": "iFood Online (Mastercard_Maestro): 40.98",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529423,
+    "codigo": "iF-8371",
+    "hora": "23:13",
+    "valor": 83.33,
+    "pagamento": "iFood Online (Visa)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529437,
+    "codigo": "iF-2106",
+    "hora": "23:15",
+    "valor": 79.23,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529445,
+    "codigo": "iF-5784",
+    "hora": "23:16",
+    "valor": 92.6,
+    "pagamento": "Dinheiro (Troco -> R$ 7.40): 92.60",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 529458,
+    "codigo": "M-256",
+    "hora": "23:18",
+    "valor": 7.0,
+    "pagamento": "Débito: 7.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529463,
+    "codigo": "M-257",
+    "hora": "23:19",
+    "valor": 4.0,
+    "pagamento": "Débito: 4.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529467,
+    "codigo": "iF-8332",
+    "hora": "23:20",
+    "valor": 48.81,
+    "pagamento": "iFood Online (Mastercard)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529478,
+    "codigo": "iF-8848",
+    "hora": "23:22",
+    "valor": 47.13,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529484,
+    "codigo": "APP-260",
+    "hora": "23:23",
+    "valor": 92.9,
+    "pagamento": "Cartão Débito",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529486,
+    "codigo": "iF-4064",
+    "hora": "23:23",
+    "valor": 155.95,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529487,
+    "codigo": "iF-6631",
+    "hora": "23:23",
+    "valor": 38.97,
+    "pagamento": "iFood Online (Nubank)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529491,
+    "codigo": "IA-263",
+    "hora": "23:24",
+    "valor": 79.8,
+    "pagamento": "Crédito: 79.80",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529504,
+    "codigo": "iF-8499",
+    "hora": "23:26",
+    "valor": 52.42,
+    "pagamento": "iFood Online (Mastercard)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529508,
+    "codigo": "iF-8346",
+    "hora": "23:27",
+    "valor": 60.29,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529509,
+    "codigo": "APP-266",
+    "hora": "23:27",
+    "valor": 147.9,
+    "pagamento": "Cartão Débito",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529514,
+    "codigo": "iF-1763",
+    "hora": "23:28",
+    "valor": 80.0,
+    "pagamento": "iFood Online (Alelo)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529518,
+    "codigo": "M-268",
+    "hora": "23:29",
+    "valor": 87.0,
+    "pagamento": "Crédito: 87.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529522,
+    "codigo": "iF-9407",
+    "hora": "23:29",
+    "valor": 251.93,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "pagamento online iFood (Tili Pizzaria)"
+   },
+   {
+    "id": 529535,
+    "codigo": "iF-8178",
+    "hora": "23:31",
+    "valor": 152.71,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529541,
+    "codigo": "iF-2210",
+    "hora": "23:33",
+    "valor": 132.71,
+    "pagamento": "iFood Online (Visa)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529545,
+    "codigo": "iF-3143",
+    "hora": "23:33",
+    "valor": 54.0,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529552,
+    "codigo": "iF-7839",
+    "hora": "23:34",
+    "valor": 39.19,
+    "pagamento": "iFood Online (Pix)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529558,
+    "codigo": "M-274",
+    "hora": "23:35",
+    "valor": 71.0,
+    "pagamento": "Dinheiro: 71.00",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 529566,
+    "codigo": "IA-275",
+    "hora": "23:37",
+    "valor": 28.9,
+    "pagamento": "Dinheiro (Troco -> R$ 21.10)",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 529578,
+    "codigo": "iF-2361",
+    "hora": "23:38",
+    "valor": 99.47,
+    "pagamento": "iFood Online (Mastercard_Maestro)",
+    "loja": "iFood Tili Pizzaria 2.0",
+    "merchant": "c1577426-a0fd-420f-ad1e-cfbade3d7740",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529587,
+    "codigo": "iF-3976",
+    "hora": "23:41",
+    "valor": 102.55,
+    "pagamento": "Cartão Débito: 102.55",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529588,
+    "codigo": "iF-1956",
+    "hora": "23:41",
+    "valor": 76.64,
+    "pagamento": "Cartão Débito: 76.64",
+    "loja": "iFood Tili Pizzaria",
+    "merchant": "21f5f70c-dd67-4f86-b6b5-961ac09161ff",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529591,
+    "codigo": "APP-280",
+    "hora": "23:42",
+    "valor": 78.9,
+    "pagamento": "Cartão Débito",
+    "loja": "Loja (app próprio)",
+    "merchant": null,
+    "canal": "app",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529600,
+    "codigo": "iF-7094",
+    "hora": "23:44",
+    "valor": 53.29,
+    "pagamento": "Dinheiro (Troco -> R$ 46.71): 53.29",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   },
+   {
+    "id": 529603,
+    "codigo": "iF-2744",
+    "hora": "23:44",
+    "valor": 41.24,
+    "pagamento": "iFood Online (Nubank)",
+    "loja": "iFood Tili Burguer",
+    "merchant": "34e58883-b578-4dde-812f-95ca1a14d373",
+    "canal": "ifood",
+    "delivery": true,
+    "grupo": "EMITIR",
+    "regra": "ok"
+   },
+   {
+    "id": 529633,
+    "codigo": "M-283",
+    "hora": "23:54",
+    "valor": 6.99,
+    "pagamento": "Dinheiro (Troco -> R$ 3.01): 6.99",
+    "loja": "Loja (PDV/balcão)",
+    "merchant": null,
+    "canal": "pdv",
+    "delivery": false,
+    "grupo": "NAO_EMITIR",
+    "regra": "dinheiro"
+   }
+  ],
+  "contagem": {
+   "cancelados": 9,
+   "abertos": 0,
+   "ja_emitidos": 1,
+   "outra_loja": 0,
+   "outro_dia": 1
+  }
+ },
+ "emissoes": [
+  {
+   "executada_em": "2026-12-31T02:18:37-03:00",
+   "dry_run": false,
+   "resultados": [
+    {
+     "id": 524802,
+     "codigo": "M-254",
+     "hora": "00:01",
+     "valor": 4.0,
+     "pagamento": "Pix: 4.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525397,
+     "codigo": "M-3",
+     "hora": "15:45",
+     "valor": 7.0,
+     "pagamento": "Pix Online (PAGO): 7.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525432,
+     "codigo": "APP-4",
+     "hora": "16:46",
+     "valor": 66.9,
+     "pagamento": "Crédito: 66.90",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525434,
+     "codigo": "iF-0639",
+     "hora": "16:48",
+     "valor": 154.75,
+     "pagamento": "Débito: 154.75",
+     "loja": "iFood Tili Pizzaria",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525441,
+     "codigo": "M-6",
+     "hora": "17:01",
+     "valor": 35.0,
+     "pagamento": "Pix: 35.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525461,
+     "codigo": "APP-7",
+     "hora": "17:34",
+     "valor": 209.8,
+     "pagamento": "Cartão Crédito",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525465,
+     "codigo": "APP-8",
+     "hora": "17:38",
+     "valor": 110.9,
+     "pagamento": "Cartão Crédito",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525484,
+     "codigo": "APP-9",
+     "hora": "17:56",
+     "valor": 24.9,
+     "pagamento": "Pix: 24.90",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525507,
+     "codigo": "iF-4635",
+     "hora": "18:04",
+     "valor": 74.91,
+     "pagamento": "iFood Online (Alelo)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525514,
+     "codigo": "iF-6563",
+     "hora": "18:06",
+     "valor": 114.37,
+     "pagamento": "iFood Online (Mastercard)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525524,
+     "codigo": "APP-14",
+     "hora": "18:10",
+     "valor": 110.4,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525532,
+     "codigo": "M-15",
+     "hora": "18:12",
+     "valor": 13.0,
+     "pagamento": "Pix: 13.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525536,
+     "codigo": "APP-16",
+     "hora": "18:13",
+     "valor": 155.89,
+     "pagamento": "Crédito: 155.89",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525548,
+     "codigo": "iF-2704",
+     "hora": "18:16",
+     "valor": 72.74,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525552,
+     "codigo": "APP-19",
+     "hora": "18:17",
+     "valor": 191.4,
+     "pagamento": "Débito: 191.40",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525590,
+     "codigo": "APP-21",
+     "hora": "18:26",
+     "valor": 155.8,
+     "pagamento": "Crédito: 155.80",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525694,
+     "codigo": "M-24",
+     "hora": "18:46",
+     "valor": 109.0,
+     "pagamento": "Débito: 109.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525702,
+     "codigo": "iF-2663",
+     "hora": "18:47",
+     "valor": 36.97,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525714,
+     "codigo": "M-27",
+     "hora": "18:49",
+     "valor": 32.99,
+     "pagamento": "Débito: 32.99",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525733,
+     "codigo": "M-29",
+     "hora": "18:52",
+     "valor": 11.0,
+     "pagamento": "Crédito: 11.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525734,
+     "codigo": "APP-30",
+     "hora": "18:52",
+     "valor": 96.3,
+     "pagamento": "Débito: 96.30",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525742,
+     "codigo": "APP-31",
+     "hora": "18:52",
+     "valor": 68.4,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525758,
+     "codigo": "M-32",
+     "hora": "18:54",
+     "valor": 94.5,
+     "pagamento": "Pix: 94.50",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525770,
+     "codigo": "APP-33",
+     "hora": "18:55",
+     "valor": 83.9,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525872,
+     "codigo": "iF-6898",
+     "hora": "19:08",
+     "valor": 102.58,
+     "pagamento": "iFood Online (Nubank)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525882,
+     "codigo": "M-37",
+     "hora": "19:09",
+     "valor": 67.0,
+     "pagamento": "Pix: 67.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525886,
+     "codigo": "M-39",
+     "hora": "19:09",
+     "valor": 13.0,
+     "pagamento": "Débito: 13.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525951,
+     "codigo": "APP-41",
+     "hora": "19:16",
+     "valor": 54.8,
+     "pagamento": "Débito: 54.80",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 525957,
+     "codigo": "iF-1863",
+     "hora": "19:17",
+     "valor": 234.56,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526006,
+     "codigo": "APP-45",
+     "hora": "19:21",
+     "valor": 155.89,
+     "pagamento": "Pix: 155.89",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526009,
+     "codigo": "IA-46",
+     "hora": "19:21",
+     "valor": 90.9,
+     "pagamento": "Crédito: 90.90",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526022,
+     "codigo": "iF-6767",
+     "hora": "19:22",
+     "valor": 38.98,
+     "pagamento": "iFood Online (Visa_Electron)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526032,
+     "codigo": "M-48",
+     "hora": "19:23",
+     "valor": 35.99,
+     "pagamento": "Crédito: 35.99",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526056,
+     "codigo": "APP-50",
+     "hora": "19:25",
+     "valor": 122.8,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526057,
+     "codigo": "IA-51",
+     "hora": "19:25",
+     "valor": 166.4,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526091,
+     "codigo": "IA-54",
+     "hora": "19:28",
+     "valor": 59.9,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526157,
+     "codigo": "iF-5579",
+     "hora": "19:34",
+     "valor": 157.12,
+     "pagamento": "iFood Online (Nubank)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526163,
+     "codigo": "iF-8450",
+     "hora": "19:34",
+     "valor": 95.3,
+     "pagamento": "Crédito: 95.30",
+     "loja": "iFood Tili Pizzaria",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526165,
+     "codigo": "iF-6826",
+     "hora": "19:34",
+     "valor": 113.24,
+     "pagamento": "Crédito: 113.24",
+     "loja": "iFood Tili Pizzaria",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526244,
+     "codigo": "iF-1744",
+     "hora": "19:41",
+     "valor": 37.99,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526269,
+     "codigo": "iF-1474",
+     "hora": "19:43",
+     "valor": 198.88,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526273,
+     "codigo": "APP-66",
+     "hora": "19:43",
+     "valor": 123.9,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526275,
+     "codigo": "M-67",
+     "hora": "19:44",
+     "valor": 84.0,
+     "pagamento": "Pix: 56.00 | Pix: 28.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526342,
+     "codigo": "iF-9680",
+     "hora": "19:49",
+     "valor": 140.91,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526477,
+     "codigo": "IA-72",
+     "hora": "19:57",
+     "valor": 36.8,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526491,
+     "codigo": "APP-73",
+     "hora": "19:58",
+     "valor": 87.9,
+     "pagamento": "Crédito: 87.90",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526510,
+     "codigo": "iF-9498",
+     "hora": "19:59",
+     "valor": 132.71,
+     "pagamento": "iFood Online (Ifood)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526512,
+     "codigo": "iF-8381",
+     "hora": "19:59",
+     "valor": 139.29,
+     "pagamento": "iFood Online (Mastercard)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526536,
+     "codigo": "iF-5608",
+     "hora": "20:00",
+     "valor": 39.06,
+     "pagamento": "Débito: 39.06",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526539,
+     "codigo": "APP-78",
+     "hora": "20:00",
+     "valor": 136.8,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526551,
+     "codigo": "APP-79",
+     "hora": "20:01",
+     "valor": 105.4,
+     "pagamento": "Débito: 105.40",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526558,
+     "codigo": "APP-80",
+     "hora": "20:01",
+     "valor": 36.8,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526566,
+     "codigo": "M-81",
+     "hora": "20:02",
+     "valor": 99.0,
+     "pagamento": "Crédito: 99.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526615,
+     "codigo": "M-82",
+     "hora": "20:05",
+     "valor": 62.0,
+     "pagamento": "Débito: 51.00 | Cartão Débito: 11.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526638,
+     "codigo": "iF-6462",
+     "hora": "20:06",
+     "valor": 134.86,
+     "pagamento": "Crédito: 134.86",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526644,
+     "codigo": "iF-9350",
+     "hora": "20:07",
+     "valor": 58.55,
+     "pagamento": "iFood Online (Mastercard)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526646,
+     "codigo": "iF-2889",
+     "hora": "20:07",
+     "valor": 195.45,
+     "pagamento": "Débito: 195.45",
+     "loja": "iFood Tili Pizzaria",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526653,
+     "codigo": "IA-87",
+     "hora": "20:07",
+     "valor": 154.9,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526656,
+     "codigo": "iF-6070",
+     "hora": "20:07",
+     "valor": 77.88,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526708,
+     "codigo": "APP-89",
+     "hora": "20:10",
+     "valor": 176.4,
+     "pagamento": "Crédito: 176.40",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526715,
+     "codigo": "M-91",
+     "hora": "20:11",
+     "valor": 239.0,
+     "pagamento": "Crédito: 79.67 | Pix: 79.66 | Dinheiro (Troco -> R$ 20.33): 79.67",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526724,
+     "codigo": "iF-2937",
+     "hora": "20:11",
+     "valor": 80.94,
+     "pagamento": "iFood Online (Mastercard)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526755,
+     "codigo": "iF-7061",
+     "hora": "20:13",
+     "valor": 151.79,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526764,
+     "codigo": "M-95",
+     "hora": "20:14",
+     "valor": 4.0,
+     "pagamento": "Crédito: 4.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526789,
+     "codigo": "APP-97",
+     "hora": "20:15",
+     "valor": 432.4,
+     "pagamento": "Crédito: 432.40",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526823,
+     "codigo": "APP-98",
+     "hora": "20:17",
+     "valor": 389.88,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526837,
+     "codigo": "M-100",
+     "hora": "20:18",
+     "valor": 4.0,
+     "pagamento": "Crédito: 4.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526846,
+     "codigo": "APP-101",
+     "hora": "20:18",
+     "valor": 92.9,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526859,
+     "codigo": "M-102",
+     "hora": "20:19",
+     "valor": 20.0,
+     "pagamento": "Crédito: 20.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526903,
+     "codigo": "iF-7371",
+     "hora": "20:21",
+     "valor": 28.98,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526922,
+     "codigo": "APP-106",
+     "hora": "20:22",
+     "valor": 77.8,
+     "pagamento": "Crédito: 77.80",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526934,
+     "codigo": "iF-9434",
+     "hora": "20:23",
+     "valor": 62.5,
+     "pagamento": "iFood Online (Visa)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526937,
+     "codigo": "M-108",
+     "hora": "20:23",
+     "valor": 14.0,
+     "pagamento": "Pix: 14.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526949,
+     "codigo": "APP-109",
+     "hora": "20:23",
+     "valor": 84.9,
+     "pagamento": "Débito: 84.90",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 526956,
+     "codigo": "APP-110",
+     "hora": "20:24",
+     "valor": 69.4,
+     "pagamento": "Débito: 69.40",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527048,
+     "codigo": "APP-113",
+     "hora": "20:29",
+     "valor": 74.4,
+     "pagamento": "Débito: 74.40",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527107,
+     "codigo": "iF-4178",
+     "hora": "20:32",
+     "valor": 104.14,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527172,
+     "codigo": "APP-118",
+     "hora": "20:36",
+     "valor": 47.89,
+     "pagamento": "Vale Refeição: 47.89",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527192,
+     "codigo": "APP-119",
+     "hora": "20:37",
+     "valor": 95.4,
+     "pagamento": "Pix: 95.40",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527216,
+     "codigo": "APP-120",
+     "hora": "20:39",
+     "valor": 167.9,
+     "pagamento": "Crédito: 167.90",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527246,
+     "codigo": "APP-122",
+     "hora": "20:40",
+     "valor": 122.8,
+     "pagamento": "Crédito: 122.80",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527260,
+     "codigo": "IA-123",
+     "hora": "20:41",
+     "valor": 86.9,
+     "pagamento": "Crédito: 86.90",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527320,
+     "codigo": "APP-125",
+     "hora": "20:45",
+     "valor": 70.9,
+     "pagamento": "Cartão Crédito",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527336,
+     "codigo": "iF-9812",
+     "hora": "20:46",
+     "valor": 143.39,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527343,
+     "codigo": "APP-129",
+     "hora": "20:46",
+     "valor": 74.5,
+     "pagamento": "Pix: 74.50",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527416,
+     "codigo": "APP-131",
+     "hora": "20:51",
+     "valor": 155.89,
+     "pagamento": "Débito: 155.89",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527434,
+     "codigo": "M-133",
+     "hora": "20:53",
+     "valor": 11.0,
+     "pagamento": "Débito: 11.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527464,
+     "codigo": "M-135",
+     "hora": "20:55",
+     "valor": 39.0,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527490,
+     "codigo": "iF-3727",
+     "hora": "20:56",
+     "valor": 93.19,
+     "pagamento": "Débito: 93.19",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527494,
+     "codigo": "APP-137",
+     "hora": "20:57",
+     "valor": 91.9,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527531,
+     "codigo": "iF-4719",
+     "hora": "20:58",
+     "valor": 132.71,
+     "pagamento": "iFood Online (Mastercard_Maestro)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527552,
+     "codigo": "iF-6933",
+     "hora": "20:59",
+     "valor": 198.95,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527566,
+     "codigo": "iF-8714",
+     "hora": "21:00",
+     "valor": 125.02,
+     "pagamento": "Crédito: 125.02",
+     "loja": "iFood Tili Pizzaria",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527567,
+     "codigo": "APP-142",
+     "hora": "21:00",
+     "valor": 66.9,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527575,
+     "codigo": "IA-144",
+     "hora": "21:01",
+     "valor": 104.4,
+     "pagamento": "Pix: 104.40",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527594,
+     "codigo": "iF-7560",
+     "hora": "21:02",
+     "valor": 100.63,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527602,
+     "codigo": "APP-146",
+     "hora": "21:03",
+     "valor": 263.4,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527690,
+     "codigo": "iF-8596",
+     "hora": "21:07",
+     "valor": 76.61,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527706,
+     "codigo": "IA-150",
+     "hora": "21:08",
+     "valor": 106.9,
+     "pagamento": "Débito: 106.90",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527778,
+     "codigo": "APP-152",
+     "hora": "21:12",
+     "valor": 35.0,
+     "pagamento": "Pix: 35.00",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527781,
+     "codigo": "APP-153",
+     "hora": "21:12",
+     "valor": 152.4,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527828,
+     "codigo": "APP-154",
+     "hora": "21:15",
+     "valor": 42.9,
+     "pagamento": "Débito: 42.90",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527863,
+     "codigo": "IA-157",
+     "hora": "21:17",
+     "valor": 87.5,
+     "pagamento": "Cartão Crédito: 87.50",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527890,
+     "codigo": "iF-4691",
+     "hora": "21:19",
+     "valor": 101.14,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527942,
+     "codigo": "iF-9222",
+     "hora": "21:22",
+     "valor": 229.96,
+     "pagamento": "iFood Online (Mastercard)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527955,
+     "codigo": "iF-5753",
+     "hora": "21:23",
+     "valor": 85.05,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527977,
+     "codigo": "M-161",
+     "hora": "21:24",
+     "valor": 93.0,
+     "pagamento": "Pix: 80.00 | Pix Online (PAGO): 13.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527982,
+     "codigo": "APP-162",
+     "hora": "21:24",
+     "valor": 244.89,
+     "pagamento": "Pix",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 527983,
+     "codigo": "APP-163",
+     "hora": "21:24",
+     "valor": 66.7,
+     "pagamento": "Pluxee Refeição / Alimentação",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528016,
+     "codigo": "iF-3594",
+     "hora": "21:25",
+     "valor": 31.98,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528061,
+     "codigo": "M-167",
+     "hora": "21:28",
+     "valor": 159.0,
+     "pagamento": "Crédito: 155.00 | Cartão Débito: 4.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528063,
+     "codigo": "APP-168",
+     "hora": "21:28",
+     "valor": 87.9,
+     "pagamento": "Débito: 87.90",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528065,
+     "codigo": "iF-2977",
+     "hora": "21:28",
+     "valor": 214.05,
+     "pagamento": "iFood Online (Mastercard)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528068,
+     "codigo": "iF-6335",
+     "hora": "21:29",
+     "valor": 25.98,
+     "pagamento": "iFood Online (Visa)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528071,
+     "codigo": "IA-171",
+     "hora": "21:29",
+     "valor": 128.9,
+     "pagamento": "Pix Online (PAGO): 128.90",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528102,
+     "codigo": "M-172",
+     "hora": "21:31",
+     "valor": 31.99,
+     "pagamento": "Pluxee Refeição / Alimentação: 31.99",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528132,
+     "codigo": "IA-173",
+     "hora": "21:33",
+     "valor": 163.0,
+     "pagamento": "Crédito: 163.00",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528141,
+     "codigo": "iF-6078",
+     "hora": "21:33",
+     "valor": 38.98,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528161,
+     "codigo": "APP-175",
+     "hora": "21:34",
+     "valor": 91.9,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528163,
+     "codigo": "iF-8694",
+     "hora": "21:35",
+     "valor": 78.38,
+     "pagamento": "iFood Online (Nubank)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528203,
+     "codigo": "M-178",
+     "hora": "21:37",
+     "valor": 81.0,
+     "pagamento": "Pix: 81.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528240,
+     "codigo": "M-179",
+     "hora": "21:39",
+     "valor": 35.0,
+     "pagamento": "Crédito: 35.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528342,
+     "codigo": "M-181",
+     "hora": "21:46",
+     "valor": 135.89,
+     "pagamento": "Crédito: 135.89",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528352,
+     "codigo": "iF-0724",
+     "hora": "21:46",
+     "valor": 59.68,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528361,
+     "codigo": "iF-5032",
+     "hora": "21:47",
+     "valor": 97.33,
+     "pagamento": "iFood Online (Visa)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528370,
+     "codigo": "IA-184",
+     "hora": "21:47",
+     "valor": 101.9,
+     "pagamento": "Crédito: 101.90",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528450,
+     "codigo": "M-187",
+     "hora": "21:52",
+     "valor": 76.99,
+     "pagamento": "Pix: 76.99",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528582,
+     "codigo": "APP-190",
+     "hora": "22:01",
+     "valor": 75.9,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528672,
+     "codigo": "IA-191",
+     "hora": "22:09",
+     "valor": 46.89,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528935,
+     "codigo": "M-192",
+     "hora": "22:27",
+     "valor": 69.99,
+     "pagamento": "Cartão Débito: 69.99",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528958,
+     "codigo": "APP-193",
+     "hora": "22:29",
+     "valor": 137.9,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528985,
+     "codigo": "iF-2246",
+     "hora": "22:31",
+     "valor": 46.36,
+     "pagamento": "iFood Online (Nubank)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 528989,
+     "codigo": "IA-195",
+     "hora": "22:32",
+     "valor": 92.4,
+     "pagamento": "Crédito: 92.40",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529028,
+     "codigo": "APP-197",
+     "hora": "22:34",
+     "valor": 70.9,
+     "pagamento": "Crédito: 70.90",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529031,
+     "codigo": "iF-0680",
+     "hora": "22:34",
+     "valor": 24.23,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529038,
+     "codigo": "APP-199",
+     "hora": "22:35",
+     "valor": 121.4,
+     "pagamento": "Pix",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529057,
+     "codigo": "iF-1840",
+     "hora": "22:37",
+     "valor": 76.48,
+     "pagamento": "iFood Online (Visa)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529059,
+     "codigo": "M-202",
+     "hora": "22:37",
+     "valor": 181.5,
+     "pagamento": "Pix: 181.50",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529064,
+     "codigo": "iF-0280",
+     "hora": "22:37",
+     "valor": 51.14,
+     "pagamento": "iFood Online (Mastercard)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529067,
+     "codigo": "APP-204",
+     "hora": "22:38",
+     "valor": 159.4,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529069,
+     "codigo": "iF-9054",
+     "hora": "22:38",
+     "valor": 120.13,
+     "pagamento": "Cartão Débito: 120.13",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529080,
+     "codigo": "M-207",
+     "hora": "22:39",
+     "valor": 64.0,
+     "pagamento": "Débito: 64.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529088,
+     "codigo": "iF-3035",
+     "hora": "22:39",
+     "valor": 77.88,
+     "pagamento": "Crédito: 77.88",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529095,
+     "codigo": "iF-5837",
+     "hora": "22:40",
+     "valor": 30.83,
+     "pagamento": "iFood Online (Nubank)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529099,
+     "codigo": "iF-7433",
+     "hora": "22:40",
+     "valor": 72.1,
+     "pagamento": "Cartão Débito: 72.10",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529108,
+     "codigo": "M-211",
+     "hora": "22:41",
+     "valor": 49.0,
+     "pagamento": "Débito: 49.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529110,
+     "codigo": "M-212",
+     "hora": "22:41",
+     "valor": 69.0,
+     "pagamento": "Crédito: 69.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529111,
+     "codigo": "APP-213",
+     "hora": "22:41",
+     "valor": 80.9,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529118,
+     "codigo": "M-214",
+     "hora": "22:42",
+     "valor": 37.0,
+     "pagamento": "Crédito: 37.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529129,
+     "codigo": "IA-215",
+     "hora": "22:43",
+     "valor": 234.9,
+     "pagamento": "Débito: 234.90",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529130,
+     "codigo": "iF-1471",
+     "hora": "22:43",
+     "valor": 108.61,
+     "pagamento": "iFood Online (Visa)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529132,
+     "codigo": "M-217",
+     "hora": "22:43",
+     "valor": 37.0,
+     "pagamento": "Crédito: 37.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529149,
+     "codigo": "M-219",
+     "hora": "22:44",
+     "valor": 78.0,
+     "pagamento": "Crédito: 78.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529153,
+     "codigo": "iF-5772",
+     "hora": "22:44",
+     "valor": 109.64,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529172,
+     "codigo": "iF-1806",
+     "hora": "22:46",
+     "valor": 43.04,
+     "pagamento": "iFood Online (Nubank)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529189,
+     "codigo": "iF-0507",
+     "hora": "22:48",
+     "valor": 137.54,
+     "pagamento": "Crédito: 137.54",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529228,
+     "codigo": "iF-2435",
+     "hora": "22:51",
+     "valor": 91.84,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529240,
+     "codigo": "M-226",
+     "hora": "22:53",
+     "valor": 89.0,
+     "pagamento": "Pix: 89.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529245,
+     "codigo": "iF-8890",
+     "hora": "22:53",
+     "valor": 51.14,
+     "pagamento": "iFood Online (Elo)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529246,
+     "codigo": "IA-228",
+     "hora": "22:53",
+     "valor": 50.9,
+     "pagamento": "Débito: 50.90",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529269,
+     "codigo": "M-230",
+     "hora": "22:55",
+     "valor": 4.0,
+     "pagamento": "Cartão Débito: 4.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529280,
+     "codigo": "iF-9935",
+     "hora": "22:56",
+     "valor": 31.98,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529283,
+     "codigo": "iF-6157",
+     "hora": "22:56",
+     "valor": 176.46,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529286,
+     "codigo": "M-234",
+     "hora": "22:57",
+     "valor": 10.9,
+     "pagamento": "Débito: 10.90",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529294,
+     "codigo": "IA-235",
+     "hora": "22:57",
+     "valor": 126.9,
+     "pagamento": "Vale Refeição: 126.90",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529303,
+     "codigo": "M-237",
+     "hora": "22:58",
+     "valor": 88.0,
+     "pagamento": "Débito: 88.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529304,
+     "codigo": "iF-2986",
+     "hora": "22:58",
+     "valor": 96.82,
+     "pagamento": "iFood Online (Mastercard)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529330,
+     "codigo": "APP-240",
+     "hora": "23:01",
+     "valor": 36.8,
+     "pagamento": "Pix Online (PAGO)",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529331,
+     "codigo": "iF-6625",
+     "hora": "23:01",
+     "valor": 73.78,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529337,
+     "codigo": "iF-9705",
+     "hora": "23:01",
+     "valor": 35.99,
+     "pagamento": "Crédito: 35.99",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529350,
+     "codigo": "M-244",
+     "hora": "23:03",
+     "valor": 91.0,
+     "pagamento": "Débito: 91.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529356,
+     "codigo": "APP-245",
+     "hora": "23:03",
+     "valor": 79.8,
+     "pagamento": "Cartão Débito",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529370,
+     "codigo": "iF-0443",
+     "hora": "23:05",
+     "valor": 33.98,
+     "pagamento": "iFood Online (Visa)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529381,
+     "codigo": "iF-2650",
+     "hora": "23:06",
+     "valor": 104.53,
+     "pagamento": "Vale Refeição: 104.53",
+     "loja": "iFood Tili Pizzaria",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529413,
+     "codigo": "iF-1422",
+     "hora": "23:11",
+     "valor": 75.83,
+     "pagamento": "iFood Online (Nubank)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529420,
+     "codigo": "iF-9343",
+     "hora": "23:12",
+     "valor": 40.98,
+     "pagamento": "iFood Online (Mastercard_Maestro): 40.98",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529423,
+     "codigo": "iF-8371",
+     "hora": "23:13",
+     "valor": 83.33,
+     "pagamento": "iFood Online (Visa)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529437,
+     "codigo": "iF-2106",
+     "hora": "23:15",
+     "valor": 79.23,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529458,
+     "codigo": "M-256",
+     "hora": "23:18",
+     "valor": 7.0,
+     "pagamento": "Débito: 7.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529463,
+     "codigo": "M-257",
+     "hora": "23:19",
+     "valor": 4.0,
+     "pagamento": "Débito: 4.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529467,
+     "codigo": "iF-8332",
+     "hora": "23:20",
+     "valor": 48.81,
+     "pagamento": "iFood Online (Mastercard)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529478,
+     "codigo": "iF-8848",
+     "hora": "23:22",
+     "valor": 47.13,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529484,
+     "codigo": "APP-260",
+     "hora": "23:23",
+     "valor": 92.9,
+     "pagamento": "Cartão Débito",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529486,
+     "codigo": "iF-4064",
+     "hora": "23:23",
+     "valor": 155.95,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529487,
+     "codigo": "iF-6631",
+     "hora": "23:23",
+     "valor": 38.97,
+     "pagamento": "iFood Online (Nubank)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529491,
+     "codigo": "IA-263",
+     "hora": "23:24",
+     "valor": 79.8,
+     "pagamento": "Crédito: 79.80",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529504,
+     "codigo": "iF-8499",
+     "hora": "23:26",
+     "valor": 52.42,
+     "pagamento": "iFood Online (Mastercard)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529508,
+     "codigo": "iF-8346",
+     "hora": "23:27",
+     "valor": 60.29,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529509,
+     "codigo": "APP-266",
+     "hora": "23:27",
+     "valor": 147.9,
+     "pagamento": "Cartão Débito",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529514,
+     "codigo": "iF-1763",
+     "hora": "23:28",
+     "valor": 80.0,
+     "pagamento": "iFood Online (Alelo)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529518,
+     "codigo": "M-268",
+     "hora": "23:29",
+     "valor": 87.0,
+     "pagamento": "Crédito: 87.00",
+     "loja": "Loja (PDV/balcão)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529535,
+     "codigo": "iF-8178",
+     "hora": "23:31",
+     "valor": 152.71,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529541,
+     "codigo": "iF-2210",
+     "hora": "23:33",
+     "valor": 132.71,
+     "pagamento": "iFood Online (Visa)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529545,
+     "codigo": "iF-3143",
+     "hora": "23:33",
+     "valor": 54.0,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529552,
+     "codigo": "iF-7839",
+     "hora": "23:34",
+     "valor": 39.19,
+     "pagamento": "iFood Online (Pix)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529578,
+     "codigo": "iF-2361",
+     "hora": "23:38",
+     "valor": 99.47,
+     "pagamento": "iFood Online (Mastercard_Maestro)",
+     "loja": "iFood Tili Pizzaria 2.0",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529587,
+     "codigo": "iF-3976",
+     "hora": "23:41",
+     "valor": 102.55,
+     "pagamento": "Cartão Débito: 102.55",
+     "loja": "iFood Tili Pizzaria",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529588,
+     "codigo": "iF-1956",
+     "hora": "23:41",
+     "valor": 76.64,
+     "pagamento": "Cartão Débito: 76.64",
+     "loja": "iFood Tili Pizzaria",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529591,
+     "codigo": "APP-280",
+     "hora": "23:42",
+     "valor": 78.9,
+     "pagamento": "Cartão Débito",
+     "loja": "Loja (app próprio)",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    },
+    {
+     "id": 529603,
+     "codigo": "iF-2744",
+     "hora": "23:44",
+     "valor": 41.24,
+     "pagamento": "iFood Online (Nubank)",
+     "loja": "iFood Tili Burguer",
+     "tentativas": [
+      "sem CPF"
+     ],
+     "resultado": "AUTORIZADA",
+     "motivo": "",
+     "perfil_emitido": "CNPJ único (Pizzaria)",
+     "perfil_ok": true,
+     "perfil_esperado": "CNPJ único (Pizzaria)"
+    }
+   ],
+   "avisos": []
+  },
+  {
+   "executada_em": "2026-12-31T02:19:11-03:00",
+   "dry_run": false,
+   "resultados": [],
+   "avisos": [
+    "Saíram da fila: 524802: não está mais pendente (já emitido, cancelado ou reaberto); 525397: não está mais pendente (já emitido, cancelado ou reaberto); 525432: não está mais pendente (já emitido, cancelado ou reaberto); 525434: não está mais pendente (já emitido, cancelado ou reaberto); 525441: não está mais pendente (já emitido, cancelado ou reaberto); 525461: não está mais pendente (já emitido, cancelado ou reaberto); 525465: não está mais pendente (já emitido, cancelado ou reaberto); 525484: não está mais pendente (já emitido, cancelado ou reaberto); 525507: não está mais pendente (já emitido, cancelado ou reaberto); 525514: não está mais pendente (já emitido, cancelado ou reaberto); 525524: não está mais pendente (já emitido, cancelado ou reaberto); 525532: não está mais pendente (já emitido, cancelado ou reaberto); 525536: não está mais pendente (já emitido, cancelado ou reaberto); 525548: não está mais pendente (já emitido, cancelado ou reaberto); 525552: não está mais pendente (já emitido, cancelado ou reaberto); 525590: não está mais pendente (já emitido, cancelado ou reaberto); 525694: não está mais pendente (já emitido, cancelado ou reaberto); 525702: não está mais pendente (já emitido, cancelado ou reaberto); 525714: não está mais pendente (já emitido, cancelado ou reaberto); 525733: não está mais pendente (já emitido, cancelado ou reaberto); 525734: não está mais pendente (já emitido, cancelado ou reaberto); 525742: não está mais pendente (já emitido, cancelado ou reaberto); 525758: não está mais pendente (já emitido, cancelado ou reaberto); 525770: não está mais pendente (já emitido, cancelado ou reaberto); 525872: não está mais pendente (já emitido, cancelado ou reaberto); 525882: não está mais pendente (já emitido, cancelado ou reaberto); 525886: não está mais pendente (já emitido, cancelado ou reaberto); 525951: não está mais pendente (já emitido, cancelado ou reaberto); 525957: não está mais pendente (já emitido, cancelado ou reaberto); 526006: não está mais pendente (já emitido, cancelado ou reaberto); 526009: não está mais pendente (já emitido, cancelado ou reaberto); 526022: não está mais pendente (já emitido, cancelado ou reaberto); 526032: não está mais pendente (já emitido, cancelado ou reaberto); 526056: não está mais pendente (já emitido, cancelado ou reaberto); 526057: não está mais pendente (já emitido, cancelado ou reaberto); 526091: não está mais pendente (já emitido, cancelado ou reaberto); 526157: não está mais pendente (já emitido, cancelado ou reaberto); 526163: não está mais pendente (já emitido, cancelado ou reaberto); 526165: não está mais pendente (já emitido, cancelado ou reaberto); 526244: não está mais pendente (já emitido, cancelado ou reaberto); 526269: não está mais pendente (já emitido, cancelado ou reaberto); 526273: não está mais pendente (já emitido, cancelado ou reaberto); 526275: não está mais pendente (já emitido, cancelado ou reaberto); 526342: não está mais pendente (já emitido, cancelado ou reaberto); 526477: não está mais pendente (já emitido, cancelado ou reaberto); 526491: não está mais pendente (já emitido, cancelado ou reaberto); 526510: não está mais pendente (já emitido, cancelado ou reaberto); 526512: não está mais pendente (já emitido, cancelado ou reaberto); 526536: não está mais pendente (já emitido, cancelado ou reaberto); 526539: não está mais pendente (já emitido, cancelado ou reaberto); 526551: não está mais pendente (já emitido, cancelado ou reaberto); 526558: não está mais pendente (já emitido, cancelado ou reaberto); 526566: não está mais pendente (já emitido, cancelado ou reaberto); 526615: não está mais pendente (já emitido, cancelado ou reaberto); 526638: não está mais pendente (já emitido, cancelado ou reaberto); 526644: não está mais pendente (já emitido, cancelado ou reaberto); 526646: não está mais pendente (já emitido, cancelado ou reaberto); 526653: não está mais pendente (já emitido, cancelado ou reaberto); 526656: não está mais pendente (já emitido, cancelado ou reaberto); 526708: não está mais pendente (já emitido, cancelado ou reaberto); 526715: não está mais pendente (já emitido, cancelado ou reaberto); 526724: não está mais pendente (já emitido, cancelado ou reaberto); 526755: não está mais pendente (já emitido, cancelado ou reaberto); 526764: não está mais pendente (já emitido, cancelado ou reaberto); 526789: não está mais pendente (já emitido, cancelado ou reaberto); 526823: não está mais pendente (já emitido, cancelado ou reaberto); 526837: não está mais pendente (já emitido, cancelado ou reaberto); 526846: não está mais pendente (já emitido, cancelado ou reaberto); 526859: não está mais pendente (já emitido, cancelado ou reaberto); 526903: não está mais pendente (já emitido, cancelado ou reaberto); 526922: não está mais pendente (já emitido, cancelado ou reaberto); 526934: não está mais pendente (já emitido, cancelado ou reaberto); 526937: não está mais pendente (já emitido, cancelado ou reaberto); 526949: não está mais pendente (já emitido, cancelado ou reaberto); 526956: não está mais pendente (já emitido, cancelado ou reaberto); 527048: não está mais pendente (já emitido, cancelado ou reaberto); 527107: não está mais pendente (já emitido, cancelado ou reaberto); 527172: não está mais pendente (já emitido, cancelado ou reaberto); 527192: não está mais pendente (já emitido, cancelado ou reaberto); 527216: não está mais pendente (já emitido, cancelado ou reaberto); 527246: não está mais pendente (já emitido, cancelado ou reaberto); 527260: não está mais pendente (já emitido, cancelado ou reaberto); 527320: não está mais pendente (já emitido, cancelado ou reaberto); 527336: não está mais pendente (já emitido, cancelado ou reaberto); 527343: não está mais pendente (já emitido, cancelado ou reaberto); 527416: não está mais pendente (já emitido, cancelado ou reaberto); 527434: não está mais pendente (já emitido, cancelado ou reaberto); 527464: não está mais pendente (já emitido, cancelado ou reaberto); 527490: não está mais pendente (já emitido, cancelado ou reaberto); 527494: não está mais pendente (já emitido, cancelado ou reaberto); 527531: não está mais pendente (já emitido, cancelado ou reaberto); 527552: não está mais pendente (já emitido, cancelado ou reaberto); 527566: não está mais pendente (já emitido, cancelado ou reaberto); 527567: não está mais pendente (já emitido, cancelado ou reaberto); 527575: não está mais pendente (já emitido, cancelado ou reaberto); 527594: não está mais pendente (já emitido, cancelado ou reaberto); 527602: não está mais pendente (já emitido, cancelado ou reaberto); 527690: não está mais pendente (já emitido, cancelado ou reaberto); 527706: não está mais pendente (já emitido, cancelado ou reaberto); 527778: não está mais pendente (já emitido, cancelado ou reaberto); 527781: não está mais pendente (já emitido, cancelado ou reaberto); 527828: não está mais pendente (já emitido, cancelado ou reaberto); 527863: não está mais pendente (já emitido, cancelado ou reaberto); 527890: não está mais pendente (já emitido, cancelado ou reaberto); 527942: não está mais pendente (já emitido, cancelado ou reaberto); 527955: não está mais pendente (já emitido, cancelado ou reaberto); 527977: não está mais pendente (já emitido, cancelado ou reaberto); 527982: não está mais pendente (já emitido, cancelado ou reaberto); 527983: não está mais pendente (já emitido, cancelado ou reaberto); 528016: não está mais pendente (já emitido, cancelado ou reaberto); 528061: não está mais pendente (já emitido, cancelado ou reaberto); 528063: não está mais pendente (já emitido, cancelado ou reaberto); 528065: não está mais pendente (já emitido, cancelado ou reaberto); 528068: não está mais pendente (já emitido, cancelado ou reaberto); 528071: não está mais pendente (já emitido, cancelado ou reaberto); 528102: não está mais pendente (já emitido, cancelado ou reaberto); 528132: não está mais pendente (já emitido, cancelado ou reaberto); 528141: não está mais pendente (já emitido, cancelado ou reaberto); 528161: não está mais pendente (já emitido, cancelado ou reaberto); 528163: não está mais pendente (já emitido, cancelado ou reaberto); 528203: não está mais pendente (já emitido, cancelado ou reaberto); 528240: não está mais pendente (já emitido, cancelado ou reaberto); 528342: não está mais pendente (já emitido, cancelado ou reaberto); 528352: não está mais pendente (já emitido, cancelado ou reaberto); 528361: não está mais pendente (já emitido, cancelado ou reaberto); 528370: não está mais pendente (já emitido, cancelado ou reaberto); 528450: não está mais pendente (já emitido, cancelado ou reaberto); 528582: não está mais pendente (já emitido, cancelado ou reaberto); 528672: não está mais pendente (já emitido, cancelado ou reaberto); 528935: não está mais pendente (já emitido, cancelado ou reaberto); 528958: não está mais pendente (já emitido, cancelado ou reaberto); 528985: não está mais pendente (já emitido, cancelado ou reaberto); 528989: não está mais pendente (já emitido, cancelado ou reaberto); 529028: não está mais pendente (já emitido, cancelado ou reaberto); 529031: não está mais pendente (já emitido, cancelado ou reaberto); 529038: não está mais pendente (já emitido, cancelado ou reaberto); 529057: não está mais pendente (já emitido, cancelado ou reaberto); 529059: não está mais pendente (já emitido, cancelado ou reaberto); 529064: não está mais pendente (já emitido, cancelado ou reaberto); 529067: não está mais pendente (já emitido, cancelado ou reaberto); 529069: não está mais pendente (já emitido, cancelado ou reaberto); 529080: não está mais pendente (já emitido, cancelado ou reaberto); 529088: não está mais pendente (já emitido, cancelado ou reaberto); 529095: não está mais pendente (já emitido, cancelado ou reaberto); 529099: não está mais pendente (já emitido, cancelado ou reaberto); 529108: não está mais pendente (já emitido, cancelado ou reaberto); 529110: não está mais pendente (já emitido, cancelado ou reaberto); 529111: não está mais pendente (já emitido, cancelado ou reaberto); 529118: não está mais pendente (já emitido, cancelado ou reaberto); 529129: não está mais pendente (já emitido, cancelado ou reaberto); 529130: não está mais pendente (já emitido, cancelado ou reaberto); 529132: não está mais pendente (já emitido, cancelado ou reaberto); 529149: não está mais pendente (já emitido, cancelado ou reaberto); 529153: não está mais pendente (já emitido, cancelado ou reaberto); 529172: não está mais pendente (já emitido, cancelado ou reaberto); 529189: não está mais pendente (já emitido, cancelado ou reaberto); 529228: não está mais pendente (já emitido, cancelado ou reaberto); 529240: não está mais pendente (já emitido, cancelado ou reaberto); 529245: não está mais pendente (já emitido, cancelado ou reaberto); 529246: não está mais pendente (já emitido, cancelado ou reaberto); 529269: não está mais pendente (já emitido, cancelado ou reaberto); 529280: não está mais pendente (já emitido, cancelado ou reaberto); 529283: não está mais pendente (já emitido, cancelado ou reaberto); 529286: não está mais pendente (já emitido, cancelado ou reaberto); 529294: não está mais pendente (já emitido, cancelado ou reaberto); 529303: não está mais pendente (já emitido, cancelado ou reaberto); 529304: não está mais pendente (já emitido, cancelado ou reaberto); 529330: não está mais pendente (já emitido, cancelado ou reaberto); 529331: não está mais pendente (já emitido, cancelado ou reaberto); 529337: não está mais pendente (já emitido, cancelado ou reaberto); 529350: não está mais pendente (já emitido, cancelado ou reaberto); 529356: não está mais pendente (já emitido, cancelado ou reaberto); 529370: não está mais pendente (já emitido, cancelado ou reaberto); 529381: não está mais pendente (já emitido, cancelado ou reaberto); 529413: não está mais pendente (já emitido, cancelado ou reaberto); 529420: não está mais pendente (já emitido, cancelado ou reaberto); 529423: não está mais pendente (já emitido, cancelado ou reaberto); 529437: não está mais pendente (já emitido, cancelado ou reaberto); 529458: não está mais pendente (já emitido, cancelado ou reaberto); 529463: não está mais pendente (já emitido, cancelado ou reaberto); 529467: não está mais pendente (já emitido, cancelado ou reaberto); 529478: não está mais pendente (já emitido, cancelado ou reaberto); 529484: não está mais pendente (já emitido, cancelado ou reaberto); 529486: não está mais pendente (já emitido, cancelado ou reaberto); 529487: não está mais pendente (já emitido, cancelado ou reaberto); 529491: não está mais pendente (já emitido, cancelado ou reaberto); 529504: não está mais pendente (já emitido, cancelado ou reaberto); 529508: não está mais pendente (já emitido, cancelado ou reaberto); 529509: não está mais pendente (já emitido, cancelado ou reaberto); 529514: não está mais pendente (já emitido, cancelado ou reaberto); 529518: não está mais pendente (já emitido, cancelado ou reaberto); 529535: não está mais pendente (já emitido, cancelado ou reaberto); 529541: não está mais pendente (já emitido, cancelado ou reaberto); 529545: não está mais pendente (já emitido, cancelado ou reaberto); 529552: não está mais pendente (já emitido, cancelado ou reaberto); 529578: não está mais pendente (já emitido, cancelado ou reaberto); 529587: não está mais pendente (já emitido, cancelado ou reaberto); 529588: não está mais pendente (já emitido, cancelado ou reaberto); 529591: não está mais pendente (já emitido, cancelado ou reaberto); 529603: não está mais pendente (já emitido, cancelado ou reaberto)"
+   ]
+  }
+ ]
+}

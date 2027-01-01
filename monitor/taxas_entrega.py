@@ -111,6 +111,7 @@ def main() -> int:
     t.add_argument("--valor", type=float, required=True)
     t.add_argument("--incluir-zero", action="store_true", help="também muda bairro com taxa 0,00")
     t.add_argument("--incluir-excecao", action="store_true", help="também muda bairro fora do app (exceção)")
+    t.add_argument("--so-abaixo", action="store_true", help="só muda bairro com taxa MENOR que o valor (não baixa os mais caros)")
     v = sub.add_parser("voltar")
     v.add_argument("--arquivo", required=True)
     for p in (t, v):
@@ -130,8 +131,10 @@ def main() -> int:
         elif a.cmd == "trocar":
             for nome in ([a.loja] if a.loja else list(LOJAS)):
                 L = Loja(nome)
-                alvo = {x["id"]: a.valor for x in ler(L.api)
-                        if (a.incluir_zero or float(x["fee"] or 0) > 0) and (a.incluir_excecao or x["show_in_app"])}
+                bairros = sorted(ler(L.api), key=lambda x: not x["show_in_app"])      # primeiro os do app
+                alvo = {x["id"]: a.valor for x in bairros
+                        if (a.incluir_zero or float(x["fee"] or 0) > 0) and (a.incluir_excecao or x["show_in_app"])
+                        and not (a.so_abaixo and float(x["fee"] or 0) >= a.valor)}
                 aplicar(L, alvo, a.confirmar)
         else:
             dados = json.loads(Path(a.arquivo).read_text(encoding="utf-8"))

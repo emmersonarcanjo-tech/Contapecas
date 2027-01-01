@@ -1,6 +1,6 @@
 {
  "loja": "Pizzaria",
- "lido_em": "2027-01-01T16:25-03:00",
+ "lido_em": "2027-01-01T20:28-03:00",
  "operacional": {
   "uma_taxa_por_endereco": false,
   "accept_delivery": true,
@@ -418,7 +418,9 @@
    "driver_fee_canais": null,
    "free_shipping_min": null,
    "show_in_app": false,
-   "outros_nomes": [],
+   "outros_nomes": [
+    "PARQUE ECOLÓGICO"
+   ],
    "outro_nome_de": null,
    "repetido_de": null
   },
@@ -2058,7 +2060,7 @@
    "free_shipping_min": null,
    "show_in_app": false,
    "outros_nomes": [],
-   "outro_nome_de": null,
+   "outro_nome_de": "BAIRRO PARQUE ECOLOGICO",
    "repetido_de": null
   },
   {
